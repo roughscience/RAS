@@ -1,4 +1,4 @@
-function S = read(SIO, filename)
+function [S, h] = read(SIO, filename)
 
 arguments
     SIO SurfaceIO
@@ -10,15 +10,13 @@ extension = lower(nameSplit{end});
 
 switch extension
     case 'sur'
-        % data = readSurf(filename, noprint);
-        % data = read_sur(filename);
-        S = SIO.read_sur(filename);
+        [S, h] = SIO.read_sur(filename);
     case 'dat'
-        % data = readzygo(filename, noprint);
+        [S, h] = SIO.read_zygodat(filename);
     case 'al3d'
-        % data = readalicona(filename, noprint);
+        [S, h] = SIO.read_al3d(filename);
     case 'opd'
-        % data = readbruker(filename, noprint);
+        [S, h] = SIO.read_opd(filename);
     case 'txt'
-        % data = readSurf(filename, noprint);
+        [S, h] = SIO.read_txt(filename);
 end

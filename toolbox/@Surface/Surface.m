@@ -80,29 +80,11 @@ classdef Surface
                 S.dz = 1;
                 S.Z = nan;
                 S.Zunit = "µm";
+                S.NMPpercent = 100 .* sum(isnan(S.Z), 'all') ...
+                        ./ (S.Ny .* S.Nx);
                 
             else
                 if ischar(varargin{1}) || isstring(varargin{1})
-                    % filename = varargin{1};
-                    % % data = readsurface(filename, true);
-                    % data = readsurface2(filename);
-                    % % % SIO = SurfaceIO;
-                    % % % S = SIO.read(filename);
-                    % % % disp(S);
-                    % % Assign imported values to properties
-                    % S.File = string(data.File) + "_";
-                    % S.Nx = data.Nx;
-                    % S.x0 = data.x0;
-                    % S.dx = data.dx .* 1000;
-                    % S.Xunit = "µm";
-                    % S.Ny = data.Ny;
-                    % S.y0 = data.y0;
-                    % S.dy = data.dy .* 1000;
-                    % S.Yunit = 'µm';
-                    % S.dz = data.dz;
-                    % S.Z = data.Z .* 1000;
-                    % S.Zunit = 'µm';
-                    % S.NMPpercent = 0;
                     filename = varargin{1};
                     SIO = SurfaceIO;
                     S = SIO.read(filename);
@@ -129,7 +111,8 @@ classdef Surface
                     S.dz = 1;
                     S.Z = nan(S.Ny, S.Nx);
                     S.Zunit = "µm";
-                    S.NMPpercent = 0;
+                    S.NMPpercent = 100 .* sum(isnan(S.Z), 'all') ...
+                        ./ (S.Ny .* S.Nx);
                 end
             end
 
