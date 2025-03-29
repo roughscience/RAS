@@ -27,7 +27,7 @@ classdef Surface
 %  
 % Output
 %
-%     S     Surface object (Surface)
+%     S      Surface object (Surface)
 %
 % Example 1
 %
@@ -67,42 +67,45 @@ classdef Surface
     methods
         function S = Surface(varargin)
             % Surface class constructor
-            % Import topography
-            % If no string is provided, a file selection window opens
-            % if nargin < 1
-            %     data = readsurface(true);
             if nargin == 0
                 S.File = "";
                 S.Nx = 1;
                 S.x0 = 0;
                 S.dx = 1;
-                S.Xunit = 'µm';
+                S.Xunit = "µm";
                 S.Ny = 1;
                 S.y0 = 0;
                 S.dy = 1;
-                S.Yunit = 'µm';
+                S.Yunit = "µm";
                 S.dz = 1;
                 S.Z = nan;
-                S.Zunit = 'µm';
+                S.Zunit = "µm";
                 
             else
                 if ischar(varargin{1}) || isstring(varargin{1})
+                    % filename = varargin{1};
+                    % % data = readsurface(filename, true);
+                    % data = readsurface2(filename);
+                    % % % SIO = SurfaceIO;
+                    % % % S = SIO.read(filename);
+                    % % % disp(S);
+                    % % Assign imported values to properties
+                    % S.File = string(data.File) + "_";
+                    % S.Nx = data.Nx;
+                    % S.x0 = data.x0;
+                    % S.dx = data.dx .* 1000;
+                    % S.Xunit = "µm";
+                    % S.Ny = data.Ny;
+                    % S.y0 = data.y0;
+                    % S.dy = data.dy .* 1000;
+                    % S.Yunit = 'µm';
+                    % S.dz = data.dz;
+                    % S.Z = data.Z .* 1000;
+                    % S.Zunit = 'µm';
+                    % S.NMPpercent = 0;
                     filename = varargin{1};
-                    % data = readsurface(filename, true);
-                    data = readsurface2(filename);
-                    % Assign imported values to properties
-                    S.File = string(data.File) + "_";
-                    S.Nx = data.Nx;
-                    S.x0 = data.x0;
-                    S.dx = data.dx .* 1000;
-                    S.Xunit = 'µm';
-                    S.Ny = data.Ny;
-                    S.y0 = data.y0;
-                    S.dy = data.dy .* 1000;
-                    S.Yunit = 'µm';
-                    S.dz = data.dz;
-                    S.Z = data.Z .* 1000;
-                    S.Zunit = 'µm';
+                    SIO = SurfaceIO;
+                    S = SIO.read(filename);
 
                 elseif isnumeric(varargin{1})
 
@@ -114,7 +117,7 @@ classdef Surface
                     end
                     S.x0 = 0;
                     S.dx = 1;
-                    S.Xunit = 'µm';
+                    S.Xunit = "µm";
                     if isscalar(varargin{1})
                         S.Ny = varargin{1};
                     else
@@ -122,14 +125,15 @@ classdef Surface
                     end
                     S.y0 = 0;
                     S.dy = 1;
-                    S.Yunit = 'µm';
+                    S.Yunit = "µm";
                     S.dz = 1;
                     S.Z = nan(S.Ny, S.Nx);
-                    S.Zunit = 'µm';
+                    S.Zunit = "µm";
+                    S.NMPpercent = 0;
                 end
             end
 
-            S.NMPpercent = 100 .* sum(isnan(S.Z), 'all') ./ (S.Ny .* S.Nx);
+            % S.NMPpercent = 100 .* sum(isnan(S.Z), 'all') ./ (S.Ny .* S.Nx);
 
         end
         
@@ -147,7 +151,7 @@ classdef Surface
         %% Surface processing
         S = fill(S)
         S = resample(S, targetSize)
-        [S, formSurface, planeCoeff] = removeform(S, order)
+        [S, Sform, formCoeff] = removeform(S, order)
         [S, SHP] = gaussianfilter(S, scales)
 
         %% Surface analysis
