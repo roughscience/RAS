@@ -221,6 +221,20 @@ classdef SurfaceTest < matlab.unittest.TestCase
         %     testCase.verifyEqual(actSolution, expSolution);
         % end
 
+        function fillSurface(testCase)
+            % Test mrdivide method with numeric value
+            actSolution = Surface([480, 640]);
+            actSolution.Z(:) = 1;
+            actSolution.NMPpercent = 0;
+            expSolution = actSolution;
+            actSolution.Z(1:2:end, 1:2:end) = NaN;
+            actSolution.NMPpercent = 100 ...
+                .* sum(isnan(actSolution.Z), 'all') ...
+                ./ (actSolution.Ny .* actSolution.Nx);
+            actSolution = actSolution.fill();
+            testCase.verifyEqual(actSolution.Z, expSolution.Z);
+        end
+
     end
 
 end

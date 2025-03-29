@@ -39,6 +39,9 @@ function S = fill(S)
 
 % Replace NaN with values depending on neighboring points
 % S.Z = inpaint_nans(S.Z);
+NMPMask = isnan(S.Z);
+S.Z(NMPMask) = 0;
+S.Z = inpaintCoherent(S.Z, NMPMask);
 
 % Update non-measured points percentage
 S.NMPpercent = 100 .* sum(isnan(S.Z), 'all') ./ (S.Ny .* S.Nx);
