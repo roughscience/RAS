@@ -67,6 +67,8 @@ classdef Surface
     methods
         function S = Surface(varargin)
             % Surface class constructor
+            
+            % Create empty Surface instance if no input
             if nargin == 0
                 S.File = "";
                 S.Nx = 1;
@@ -84,13 +86,15 @@ classdef Surface
                         ./ (S.Ny .* S.Nx);
                 
             else
+                % Read data and store results in Surface instance if ...
+                % input is a file name
                 if ischar(varargin{1}) || isstring(varargin{1})
                     filename = varargin{1};
-                    SIO = SurfaceIO;
+                    SIO = SurfaceIO();
                     S = SIO.read(filename);
 
+                % Create an empty Surface instance if input is size  
                 elseif isnumeric(varargin{1})
-
                     S.File = "";
                     if isscalar(varargin{1})
                         S.Nx = varargin{1};
@@ -115,8 +119,6 @@ classdef Surface
                         ./ (S.Ny .* S.Nx);
                 end
             end
-
-            % S.NMPpercent = 100 .* sum(isnan(S.Z), 'all') ./ (S.Ny .* S.Nx);
 
         end
         

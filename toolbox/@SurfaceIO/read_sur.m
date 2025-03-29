@@ -5,9 +5,6 @@ arguments
     filename string {mustBeFile} 
 end
 
-% Create empty Surface instance
-S = Surface();
-
 %% Core .sur file reading
 % Open file to read
 fid = fopen(filename, "r");
@@ -160,7 +157,7 @@ h.measurementDuration = fread(fid, 1, 'float32'); % in seconds
 % If the file is compressed ("DSCOMPRESSED" signature), the field specify
 % the length of the compressed data.
 % /324/
-if strcmp(h.signature,'DIGITAL SURF')
+if strcmp(h.signature, 'DIGITAL SURF')
     h.cprDataSize         = 0;
     freadChar(fid, 10);      %  obsolete, for file position indicator
 else
@@ -276,6 +273,9 @@ Z = Z * h.zSpacing;
 
 fclose(fid);
 
+% Create empty Surface instance
+S = Surface();
+
 % Fill Surface instance with header and data
 [~, filename] = fileparts(filename);
 S.File = string(filename) + "_";
@@ -299,13 +299,13 @@ function str = freadChar(fid, bytes)
 %read char array until first '\0'
 
 str = char(fread(fid, bytes, 'char')');
-tmp = strfind((str),(char(0)));
+tmp = strfind((str), (char(0)));
 
 if ~isempty(tmp)
     str = str(1:tmp(1));
 end
 
 %fix encoding
-str = strrep(str,'æ','µ');
+str = strrep(str, 'æ', 'µ');
 
 end
