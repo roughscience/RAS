@@ -1,5 +1,5 @@
 function S = plus(S, value)
-% Surface - Create Surface object
+% plus - Create Surface object
 %
 % Syntax
 %
@@ -39,7 +39,7 @@ function S = plus(S, value)
 %     % Create an empty surface object 
 %     S = Surface(512);
 %
-% See also: Profile
+% See also: Surface
 %
 % References: 
 %

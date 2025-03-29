@@ -36,7 +36,7 @@ function S = rdivide(S, value)
 %     A = Surface('Abrasion.sur');
 %     Sresult = A ./ 2;
 %
-% See also: plus, minus, mdivide
+% See also: plus, minus, mrdivide
 %
 % References: 
 %

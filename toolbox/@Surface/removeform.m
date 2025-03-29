@@ -1,0 +1,101 @@
+function [S, Sform, formCoeff] = removeform(S, order)
+% removeform - Remove form from Surface instance
+%
+% Syntax
+%
+%     [S, Sform, planeCoeff] = removeform(S, order)
+%
+% Description
+%
+%     removeform removes the form of a Surface instance. Form is also
+%     calculated if second output argument is asked. Regression
+%     coefficients from form can be obtained if second output argument is
+%     asked.
+%
+% Input arguments
+%
+%     S      Surface object (Surface)
+%     order  Regression order of the Surface form
+%
+% Parameter name/value pairs   {default}
+% 
+%     None
+%  
+% Output
+%
+%     S         Surface object (Surface)
+%     Sform     Surface object (Surface)
+%     formCoeff Surface object (Surface)
+%
+% Example 1
+%
+%     % Create a surface object from file
+%     S = Surface('Abrasion.sur');
+%
+% Example 2
+%
+%     % Create an empty surface object 
+%     S = Surface(512);
+%
+% See also: Surface
+%
+% References: 
+%
+%     None
+%
+% Author: R. Guibert
+% Date: 29/03/2025
+
+arguments
+    S Surface
+    order {mustBeGreaterThanOrEqual(order,1), ...
+        mustBeLessThanOrEqual(order, 5)} = 1
+
+end
+
+% Deactivate warning as non-measured points can be present (NaN)
+if any(isnan(S.Z), 'all')
+    warning('off', 'curvefit:prepareFittingData:removingNaNAndInf');
+end
+
+% Create a mesh grid
+xx = linspace(0, S.dx * (S.Nx - 1), S.Nx)';
+yy = linspace(0, S.dy * (S.Ny - 1), S.Ny)';
+[X, Y, Z] = prepareSurfaceData(xx, yy, S.Z);
+
+% Select fit type depending on order input
+switch order
+    case 0
+        ft = fittype('poly00');
+    case 1
+        ft = fittype('poly11');
+    case 2
+        ft = fittype('poly22');
+    case 3
+        ft = fittype('poly33');
+    case 4
+        ft = fittype('poly44');
+    case 5
+        ft = fittype('poly55');
+end
+
+% Fit model to data
+planeFit = fit([X, Y], Z, ft);
+
+% Generate form Surface instance
+[XX, YY] = meshgrid(xx, yy);
+Sform = S;
+Sform.Z = planeFit(XX, YY);
+
+% Remove form from original Surface instance
+S = S - Sform;
+
+% Get form regression coefficients
+if nargout >= 3
+    formCoeff = coeffvalues(planeFit);
+end
+
+% Reactivate warning as non-measured points can be present (NaN)
+if any(isnan(S.Z), 'all')
+    warning('on', 'curvefit:prepareFittingData:removingNaNAndInf');
+end

@@ -222,7 +222,7 @@ classdef SurfaceTest < matlab.unittest.TestCase
         % end
 
         function fillSurface(testCase)
-            % Test mrdivide method with numeric value
+            % Test fill method
             actSolution = Surface([480, 640]);
             actSolution.Z(:) = 1;
             actSolution.NMPpercent = 0;
@@ -233,6 +233,30 @@ classdef SurfaceTest < matlab.unittest.TestCase
                 ./ (actSolution.Ny .* actSolution.Nx);
             actSolution = actSolution.fill();
             testCase.verifyEqual(actSolution.Z, expSolution.Z);
+        end
+
+        function removeformSurface(testCase)
+            % Test removeform method
+            actSolution = Surface(10);
+            x = 1:10;
+            X = meshgrid(x);
+            actSolution.Z = 10 .* X - 5;
+            originalSurface = actSolution;
+            expSolution.Z = zeros(10);
+            [actSolution, actSolutionForm, actSolutionCoeff] = ...
+                actSolution.removeform(1);
+            testCase.verifyEqual(actSolution.Z, expSolution.Z, ...
+                "AbsTol", 1E-6);
+            testCase.verifyEqual(actSolutionForm.Z, ...
+                originalSurface.Z - actSolution.Z);
+            testCase.verifyEqual(actSolutionCoeff, [5 10 0], ...
+                "AbsTol", 1E-6);
+
+            % Test input validation
+            testCase.verifyError(@() actSolution.removeform(7), ...
+                "MATLAB:validators:mustBeLessThanOrEqual");
+            testCase.verifyError(@() actSolution.removeform(-1), ...
+                "MATLAB:validators:mustBeGreaterThanOrEqual");
         end
 
     end
