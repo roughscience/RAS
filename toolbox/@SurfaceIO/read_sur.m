@@ -1,4 +1,43 @@
 function [S, h] = read_sur(SIO, filename)
+% read - Read data from a surface topography file
+%
+% Syntax
+%
+%     [S, h] = read_sur(SIO, filename)
+%
+% Description
+%
+%     read_sur reads a topography file from a Digital Surf .sur file 
+%     and import data into a Surface instance
+%
+% Input arguments
+%
+%     SIO      SurfaceIO object (SurfaceIO)
+%     filename string
+%
+% Parameter name/value pairs   {default}
+% 
+%     None
+%  
+% Output
+%
+%     S      Surface object (Surface)
+%
+% Example 1
+%
+%     % Create a SurfaceIO instance
+%     filename = sandblasting.sur
+%     S = SIO.read_sur(filename);
+%
+%
+% See also: Surface, read
+%
+% References: 
+%
+%     None
+%
+% Author: R. Guibert
+% Date: 29/03/2025
 
 arguments
     SIO SurfaceIO
@@ -23,12 +62,12 @@ h.signature           = freadChar(fid, 12);
 % 0 for PC 257($0101) for a MAC
 h.format              = fread(fid, 1, 'int16');
 % Number of objects
-h.objNum              = fread(fid, 1, 'int16'); % Number of objects
+h.objNum              = fread(fid, 1, 'int16');
 if h.objNum>1
     warning("Multiple objects case not currently implemented.");
 end
 % Mountains .sur format version
-h.version             = fread(fid, 1, 'int16'); % Surf format version
+h.version             = fread(fid, 1, 'int16');
 
 % Object type
 TxTconv={'1: Profile', ...
@@ -71,9 +110,11 @@ h.acquisitionType     = TxTconv{fread(fid, 1, 'int16') + 1};
 % Range type
 TxTconv={'0: normal','1: high range (with Z stage)'};
 h.rangeType           = TxTconv{fread(fid, 1, 'int16') + 1};
-% Special points /86/  0: normal,1: saturations and non-measured points are handled.
+% Special points /86/  0: normal,1: saturations and non-measured points 
+% are handled.
 % Zmin and Zmax are set, the high saturation is coded as Zmax+1,
-% the low saturation is coded as Zmin-1 and the non-measured points are coded as Zmin-2
+% the low saturation is coded as Zmin-1 and the non-measured points are 
+% coded as Zmin-2
 TxTconv={'0: Normal', ...
          '1: Saturations and non-measured points handled'};
 h.specialPoints       = TxTconv{fread(fid, 1, 'int16') + 1};
@@ -81,8 +122,10 @@ h.specialPoints       = TxTconv{fread(fid, 1, 'int16') + 1};
 TxTconv={'0: relative heights', ...
          '1: absolute heights'};
 h.typeHeights         = TxTconv{fread(fid, 1, 'int16') + 1};
-h.gaugeResolution     = fread(fid, 1, 'float32'); % Introduce in 2001
-h.WSize               = freadChar(fid, 4); % Size in point of W (spectral) axis
+% Introduce in 2001
+h.gaugeResolution     = fread(fid, 1, 'float32');
+% Size in point of W (spectral) axis
+h.WSize               = freadChar(fid, 4);
 
 % 16 or 32 bits signed point format /98/
 h.pointsFmt           = fread(fid, 1, 'int16');
@@ -131,38 +174,52 @@ h.xUnitRatio          = fread(fid, 1, 'float32');
 h.yUnitRatio          = fread(fid, 1, 'float32');
 h.zUnitRatio          = fread(fid, 1, 'float32');
 
-h.imprint             = fread(fid, 1, 'int16'); % must be 0 /288/
+% must be 0 /288/
+h.imprint             = fread(fid, 1, 'int16'); 
+
 % Has the map been inverted after the measurement?
-% 0: not inverted,                          1: height inversion
-% 2: left-right flip with height inversion, 3: top-bottom flip and height inversion.
+% 0: not inverted,
+% 1: height inversion,
+% 2: left-right flip with height inversion,
+% 3: top-bottom flip and height inversion
 h.inverted            = fread(fid,1,'int16');
 % Has the map been levelled after the measurement?
-% 0: no, 1: yes using the Least Square method, 2: yes using the Minimum Zone method
+% 0: no,
+% 1: yes using the Least Square method,
+% 2: yes using the Minimum Zone method
 h.levelled            = fread(fid,1,'int16');
 
-freadChar(fid,12);       % obsolete, must be 0
+% obsolete, must be 0
+freadChar(fid,12);       
 
 % Starting time of measurement
 % /306/
 h.startSeconds        = fread(fid, 1, 'int16');
 h.startMinutes        = fread(fid, 1, 'int16');
-h.startHours          = fread(fid, 1, 'int16'); % must be between 0 and 23
+% must be between 0 and 23
+h.startHours          = fread(fid, 1, 'int16'); 
 h.startDays           = fread(fid, 1, 'int16');
 h.startMonths         = fread(fid, 1, 'int16');
-h.startYears          = fread(fid, 1, 'int16'); % must be on 4 digits
-h.startWeekDay        = fread(fid, 1, 'int16'); % must be 0
-h.measurementDuration = fread(fid, 1, 'float32'); % in seconds
+% must be on 4 digits
+h.startYears          = fread(fid, 1, 'int16');
+% must be 0
+h.startWeekDay        = fread(fid, 1, 'int16');
+% in seconds
+h.measurementDuration = fread(fid, 1, 'float32'); 
 
-% If the file is uncompressed ("DIGITAL SURF" signature), the field is obsolete.
+% If the file is uncompressed ("DIGITAL SURF" signature), the field is 
+% obsolete
 % If the file is compressed ("DSCOMPRESSED" signature), the field specify
 % the length of the compressed data.
 % /324/
 if strcmp(h.signature, 'DIGITAL SURF')
+    %  obsolete, for file position indicator
     h.cprDataSize         = 0;
-    freadChar(fid, 10);      %  obsolete, for file position indicator
+    freadChar(fid, 10);      
 else
+    % obsolete, for file position indicator
     h.cprDataSize         = fread(fid, 1, 'uint32');
-    freadChar(fid, 6);       % obsolete, for file position indicator
+    freadChar(fid, 6);       
 end
 % Size of the comment zone after the SURF header. Must be 0 if no comment.
 h.commentSize         = fread(fid, 1, 'int16');
@@ -187,7 +244,8 @@ h.tOffset             = fread(fid, 1, 'float32');
 h.tAxisName           = deblank(freadChar(fid, 13));
 % Unit in which the T Spacing is expressed. (used only with series)
 h.tStepUnit           = deblank(freadChar(fid, 13));
-% Area of the length defined in fieldname 'commentSize', with printable ASCII characters.
+% Area of the length defined in fieldname 'commentSize', with printable
+% ASCII characters.
 % This area does not exist if fieldname 'commentSize' is 0.
 % /512/
 h.comment             = freadChar(fid, h.commentSize);
@@ -198,7 +256,6 @@ h.private             = freadChar(fid, h.privateSize);
 %% Datapoints zone
 % /512 + Header.comment + Header.private/
 pointsFmt = sprintf('int%2d', h.pointsFmt);
-%Z=zeros(Header.yPoints,Header.xPoints);
 if strcmp(h.signature, 'DIGITAL SURF')
     % Read uncompressed datapoints and reshape into 2D Matrix
     [Z, counts] = fread(fid, [h.xPoints, h.yPoints], pointsFmt);
@@ -219,24 +276,17 @@ else
         if counts ~= zipDatLength
             warning("Read "+ counts + ...
                 " points on a total of " + zipDatLength);
-            % fprintf(2,'WARNING: read %d points on a total of %d.\n',...
-            %     counts,zipDatLength);
         end
         Z = zlibdecode(zipdat);
         if length(Z) ~= rawDatLength
             warning("unzip " + length(Z) + ...
                 " points on a total of " + rawDatLength);
-            % fprintf(2,'WARNING: unzip %d points on a total of %d.\n',...
-            %     length(Z),rawDatLength);
         end
         % Altitude data (no scale)
         Z = double(typecast(Z, pointsFmt)');
     else
         error("Compressed Surf file with multiple" ...
             + " streams not yet implemented")
-        % ErrTxt=['Compressed Surf file with multiple',...
-        %     ' streams not yet implemented.\n'];
-        % fprintf(2,ErrTxt);
     end
 end
 
@@ -253,7 +303,7 @@ if sum(indSatH)>0
 end
 
 Z(indSatH) = NaN;
-%
+
 indSatL = Z == h.zMin - 1;
 
 if sum(indSatL)>0
@@ -261,7 +311,7 @@ if sum(indSatL)>0
 end
 
 Z(indSatL) = NaN;
-%
+
 indNM = Z == h.zMin - 2;
 
 Z(indNM) = NaN;
@@ -269,8 +319,6 @@ Z(indNM) = NaN;
 Z = reshape(Z, [h.xPoints, h.yPoints])'; % Old version
 % Scale datapoints without Offset
 Z = Z * h.zSpacing;
-%    Z=flipud(Z);
-
 fclose(fid);
 
 % Create empty Surface instance
@@ -296,7 +344,7 @@ end
 
 %% Helper function
 function str = freadChar(fid, bytes)
-%read char array until first '\0'
+% Read char array until first '\0'
 
 str = char(fread(fid, bytes, 'char')');
 tmp = strfind((str), (char(0)));
@@ -305,7 +353,7 @@ if ~isempty(tmp)
     str = str(1:tmp(1));
 end
 
-%fix encoding
+% Fix encoding
 str = strrep(str, 'æ', 'µ');
 
 end

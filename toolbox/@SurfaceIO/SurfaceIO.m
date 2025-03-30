@@ -1,4 +1,40 @@
 classdef SurfaceIO
+% SurfaceIO - Create SurfaceIO object
+%
+% Syntax
+%
+%     SIO = SurfaceIO
+%
+% Description
+%
+%     SurfaceIO creates an interface that can read and write topography
+%     files
+%
+% Input arguments
+%
+%     None
+%
+% Parameter name/value pairs   {default}
+% 
+%     None
+%  
+% Output
+%
+%     SIO      SurfaceIO object (SurfaceIO)
+%
+% Example 1
+%
+%     % Create a SurfaceIO instance
+%     SIO = SurfaceIO
+%
+% See also: Surface
+%
+% References: 
+%
+%     None
+%
+% Author: R. Guibert
+% Date: 29/03/2025
 
     methods
         %% Constructor

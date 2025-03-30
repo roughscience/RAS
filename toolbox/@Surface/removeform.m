@@ -49,7 +49,7 @@ function [S, Sform, formCoeff] = removeform(S, order)
 arguments
     S Surface
     order {mustBeGreaterThanOrEqual(order,1), ...
-        mustBeLessThanOrEqual(order, 5)} = 1
+        mustBeLessThanOrEqual(order, 5), mustBeInteger} = 1
 
 end
 

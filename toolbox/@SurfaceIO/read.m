@@ -1,24 +1,76 @@
 function [S, h] = read(SIO, filename)
+% read - Read data from a surface topography file
+%
+% Syntax
+%
+%     [S, h] = read(SIO, filename)
+%
+% Description
+%
+%     read reads a topography file and import data into a Surface instance
+%
+% Input arguments
+%
+%     SIO      SurfaceIO object (SurfaceIO)
+%     filename string
+%
+% Parameter name/value pairs   {default}
+% 
+%     None
+%
+% Output
+%
+%     S      Surface object (Surface)
+%
+% Example 1
+%
+%     % Create a SurfaceIO instance
+%     filename = sandblasting.sur
+%     S = SIO.read(filename);
+%
+% Example 2
+%
+%     % Create a SurfaceIO instance
+%     filename = steelsurface.al3d
+%     S = SIO.read(filename);
+%
+% See also: Surface, read_sur
+%
+% References: 
+%
+%     None
+%
+% Author: R. Guibert
+% Date: 29/03/2025
 
 arguments
     SIO SurfaceIO
     filename string {mustBeFile} 
 end
 
+% Determine file extension
 nameSplit = strsplit(filename, '.');
 extension = string(lower(nameSplit{end}));
 
+% Select the suitable read method depending on detected file extension
 switch extension
     case "sur"
+        % Read Digital Surf .sur file
         [S, h] = SIO.read_sur(filename);
     case "dat"
+        % Read Zygo .dat file
         [S, h] = SIO.read_zygodat(filename);
     case "al3d"
+        % Read Alicona .al3D file
         [S, h] = SIO.read_al3d(filename);
     case "opd"
+        % Read Bruker .opd file
         [S, h] = SIO.read_opd(filename);
     case "txt"
+        % Read .txt file
         [S, h] = SIO.read_txt(filename);
     otherwise
+        % Raise error if used file format is not supported
         error("File format not supported for reading");
+
 end
