@@ -24,13 +24,13 @@ function [S, h] = read(SIO, filename)
 %
 % Example 1
 %
-%     % Create a SurfaceIO instance
+%     % Read a Digital Surf .sur file
 %     filename = sandblasting.sur
 %     S = SIO.read(filename);
 %
 % Example 2
 %
-%     % Create a SurfaceIO instance
+%     % Read an Alicona .al3d file
 %     filename = steelsurface.al3d
 %     S = SIO.read(filename);
 %

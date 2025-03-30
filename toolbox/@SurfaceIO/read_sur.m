@@ -25,10 +25,9 @@ function [S, h] = read_sur(SIO, filename)
 %
 % Example 1
 %
-%     % Create a SurfaceIO instance
+%     % Read a Digital Surf .sur file
 %     filename = sandblasting.sur
 %     S = SIO.read_sur(filename);
-%
 %
 % See also: Surface, read
 %
