@@ -59,6 +59,7 @@ h = struct;
 h.magic_number       = fread(fid, 1,  'int32',   0, 'b');
 h.header_format      = fread(fid, 1,  'int16',   0, 'b');
 h.header_size        = fread(fid, 1,  'int32',   0, 'b');
+
 % /!\ This is for Durango, who gives a wrong header_size
 % header size can be 4096 (newer versions) or 834 (older versions)
 if h.header_size ~= 4096
@@ -118,7 +119,7 @@ h.part_name          = fread(fid, 40, '*char'         )';
 h.codev_type         = fread(fid, 1,  'int16',   0, 'b');
 h.phase_avg_count    = fread(fid, 1,  'int16',   0, 'b');
 h.sub_sys_err        = fread(fid, 1,  'int16',   0, 'b');
-                          fread(fid, 16, 'int8'           ); % not used
+                          fread(fid, 16, 'int8'           ); % Not used
 h.part_ser_num       = fread(fid, 40, '*char'         )';
 h.refractive_index   = fread(fid, 1,  'float32', 0, 'b');
 h.rem_tilt_bias      = fread(fid, 1,  'int16',   0, 'b');
@@ -162,11 +163,11 @@ h.cam_split_trans_y  = fread(fid, 1,  'int16',   0, 'l');
 h.material_a         = fread(fid, 24, '*char'         )';
 h.material_b         = fread(fid, 24, '*char'         )';
 h.cam_split_unused   = fread(fid, 1,  'int16',   0, 'l');
-                          fread(fid, 1,  'int16',   0, 'l'); % not used
+                          fread(fid, 1,  'int16',   0, 'l'); % Not used
 h.dmi_ctr_x          = fread(fid, 1,  'float32', 0, 'l');
 h.dmi_ctr_y          = fread(fid, 1,  'float32', 0, 'l');
 h.sph_dist_corr      = fread(fid, 1,  'int16',   0, 'l');
-                          fread(fid, 1,  'int16',   0, 'l'); % not used
+                          fread(fid, 1,  'int16',   0, 'l'); % Not used
 h.sph_dist_part_na   = fread(fid, 1,  'float32', 0, 'l');
 h.sph_dist_part_radius=fread(fid, 1,  'float32', 0, 'l');
 h.sph_dist_cal_na    = fread(fid, 1,  'float32', 0, 'l');
@@ -185,7 +186,7 @@ h.ftp_roll_pos       = fread(fid, 1,  'float32', 0, 'l');
 h.min_mod_pct        = fread(fid, 1,  'float32', 0, 'l');
 h.max_inten          = fread(fid, 1,  'int32',   0, 'l');
 h.ring_of_fire       = fread(fid, 1,  'int16',   0, 'l');
-                          fread(fid, 1,  'int8',    0, 'l'); % not used
+                          fread(fid, 1,  'int8',    0, 'l'); % Not used
 h.rc_orientation     = fread(fid, 1,  '*char'         )';
 h.rc_distance        = fread(fid, 1,  'float32', 0, 'l');
 h.rc_angle           = fread(fid, 1,  'float32', 0, 'l');
@@ -209,11 +210,11 @@ h.flash_phase_cd_mask =fread(fid, 1,  'float32', 0, 'l');
 h.flash_phase_alias_ma=fread(fid, 1,  'float32', 0, 'l');
 h.flash_ogase_filter = fread(fid, 1,  'float32', 0, 'l');
 h.scan_direction     = fread(fid, 1,  'int8'           );
-                          fread(fid, 3,  'int8'           ); % not used
+                          fread(fid, 3,  'int8'           ); % Bot used
 h.ftpsi_res_factor   = fread(fid, 1,  'int32',   0, 'l');
-                          fread(fid, 16, 'int8'           ); % not used
+                          fread(fid, 16, 'int8'           ); % Bot used
 
-% for MetroPro versions < 8.1.1 the header size is 834 bytes
+% For MetroPro versions < 8.1.1 the header size is 834 bytes
 % for higher versions the header size is 4096 bytes
 fseek(fid, h.header_size, -1);
 if h.swinfo.vers.maj <= 8 && h.swinfo.vers.min <= 1 ...
@@ -223,10 +224,7 @@ else
     fseek(fid, 4096, -1);
 end
 
-
-%
-%%% INTENSITY DATA %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%
+% Process intensity data
 BAD = 65535;
 ndata = h.ac_width * h.ac_height * h.ac_n_buckets;
 h.IntensityData = [];
@@ -243,9 +241,7 @@ if ndata>0
     h.IntensityData(idx) = NaN;
 end
 
-%
-%%% PHASE DATA %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%
+% Process phase data
 BAD = 2147183640;
 ndata = h.cn_width * h.cn_height;
 h.PhaseData = [];
@@ -266,7 +262,7 @@ fclose(fid);
 
 %% Process maps
 
-% scale PhaseData
+% Scale PhaseData
 switch h.phase_res
     case 0
         res = 4096;
@@ -278,11 +274,11 @@ switch h.phase_res
         res = 1;
 end
         
-% phase data in waves
+% Convert phase data in waves
 phasemap = h.PhaseData * h.intf_scale_factor ...
     * h.obliquity_factor / res;
 
-% phase data in meters
+% Convert phase data in meters
 phasemap = phasemap * h.wavelength_in;
 
 phasemap = rot90(phasemap,1);
@@ -290,7 +286,7 @@ phasemap = flipud(phasemap);
 
 dx = h.lateral_res;
 
-% intensity data (if present)
+% Process intensity data (if present)
 if ~isempty(h.IntensityData)
     buckets = zeros(size(h.IntensityData,2), ...
         size(h.IntensityData,1), ...
@@ -304,6 +300,7 @@ if ~isempty(h.IntensityData)
 
 end
 
+% Rotate and flip maps
 intensityMap = h.IntensityData;
 intensityMap = rot90(intensityMap, 1);
 intensityMap = flipud(intensityMap);
