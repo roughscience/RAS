@@ -53,6 +53,7 @@ S.dz = S.dz ./ 1000;
 S.Xunit = 'mm';
 S.Yunit = 'mm';
 S.Zunit = 'mm';
+S.Z = S.Z ./ 1000;
 
 % Convert file name string to char
 S.File = char(S.File);

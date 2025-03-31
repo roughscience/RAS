@@ -36,10 +36,12 @@ function write(S, varargin)
 if nargin == 2
     % If yes, use input filename
     filename = varargin{1};
+
 elseif nargin == 3
     % If no, use S.File field for file name
     filename = char(S.File);
     filename = string([filename(1:end-1), '.sur']);
+    
 end
 
 % Create a SurfaceIO instance

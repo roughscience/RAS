@@ -335,7 +335,7 @@ S.y0 = h.yOffset;
 S.dy = h.ySpacing .* 1000;
 S.Yunit = "µm";
 S.dz = h.zSpacing .* 1000;
-S.Z = Z;
+S.Z = Z .* 1000;
 S.Zunit = "µm";
 S.NMPpercent = 100 .* sum(isnan(S.Z), 'all') ./ (S.Ny .* S.Nx);
 

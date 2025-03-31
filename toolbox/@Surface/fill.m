@@ -38,7 +38,6 @@ function S = fill(S)
 % Date: 17/03/2025
 
 % Replace NaN with values depending on neighboring points
-% S.Z = inpaint_nans(S.Z);
 NMPMask = isnan(S.Z);
 S.Z(NMPMask) = 0;
 S.Z = inpaintCoherent(S.Z, NMPMask);
