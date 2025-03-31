@@ -1,5 +1,5 @@
 function [S, h] = read_sur(SIO, filename)
-% read - Read data from a surface topography file
+% read_sur - Read data from a Digital Surf .sur file
 %
 % Syntax
 %

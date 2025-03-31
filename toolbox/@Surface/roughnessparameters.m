@@ -70,9 +70,9 @@ if isnan(S.Z)
     results.Sdq = NaN;
     results.Sdr = NaN;
     % results.Ssc = Nan;
+
 else
     % If no, do calculations
-
     % Compute gradients
     [Gdx, Gdy] = gradient(S.Z, S.dy, S.dx);
 
@@ -86,4 +86,5 @@ else
     
     % Cdx = gradient(Gdx, obj.dy, obj.dx);
     % Cdy = gradient(Gdy, obj.dy, obj.dx);
+    
 end
