@@ -137,7 +137,7 @@ classdef Surface
         S = fill(S)
         S = resample(S, targetSize)
         [S, Sform, formCoeff] = removeform(S, order)
-        [S, SHP] = gaussianfilter(S, scales)
+        [SLP, SHP] = gaussianfilter(S, scales)
 
         %% Surface analysis
         results = roughnessparameters(S)

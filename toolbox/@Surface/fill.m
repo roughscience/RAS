@@ -1,5 +1,5 @@
 function S = fill(S)
-% fill - Fill non-measured points in Surface class
+% fill - Fill non-measured points in Surface instance
 %
 % Syntax
 %
@@ -26,7 +26,6 @@ function S = fill(S)
 %
 %     % Fill non-measured points
 %     S = S.fill();
-%
 %
 % See also: Surface
 %
