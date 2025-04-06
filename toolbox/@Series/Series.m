@@ -1,4 +1,56 @@
 classdef Series
+% Series - Create Series object
+%
+% Syntax
+%
+%     SE = Series
+%     SE = Series(Surface())
+%     SE = Series(filenames)
+%     SE = Series()
+%
+% Description
+%
+%     Series creates a series object for the manipulation of multiple maps
+%     to facilitate data manipulation and analysis of roughness. Series can
+%     either import data from file or variable.
+%
+% Input arguments
+%
+%     varargin{1}   Empty, Surface instance, Series instance or String
+%
+% Parameter name/value pairs   {default}
+% 
+%     None
+%  
+% Output
+%
+%     SE      Series object (Series)
+%
+% Example 1
+%
+%     % Create an empty Series
+%     SE = Series();
+%
+% Example 2
+%
+%     % Create a Series from a Surface instance
+%     S = Surface();
+%     SE = Series(S);
+%
+% Example 3
+%
+%     % Create a Series from a string
+%     filename = "Abrasion.sur";
+%     SE = Series(filename);
+%
+% See also: Surface, Profile
+%
+% References: 
+%
+%     None
+%
+% Author: R. Guibert
+% Date: 06/04/2025
 
     properties
         data cell
@@ -6,10 +58,6 @@ classdef Series
 
     methods
         function SE = Series(varargin)
-
-            % if nargin == 0
-            % end
-
             if nargin > 0
                 input = varargin{1};
                 if isa(input, "Surface") || isa(input, "Series")
@@ -26,6 +74,8 @@ classdef Series
                 end
 
             end
+
+        end
 
 
 
@@ -51,7 +101,6 @@ classdef Series
             %     obj.data = {inputs};
             % end
 
-        end
         % 
         % function obj = Series(inputs, varargin)
         %     if strcmpi(inputs, 'list')
@@ -79,10 +128,12 @@ classdef Series
         % end
 
         %% Series processing
-        obj = run(obj, func, varargin)
+        SE = run(SE, func, varargin)
         
         %% Data management
         % obj = addData(obj, newdata);
+        SE = push(SE, newdata)
+        SE = pop(SE)
         
         %% Series plotting
         % h = plot(obj);

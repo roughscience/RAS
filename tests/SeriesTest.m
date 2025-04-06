@@ -53,7 +53,25 @@ classdef SeriesTest < matlab.unittest.TestCase
             testCase.verifyClass(actSolution.data{1}.data{1}, 'Surface');
         end
 
-        
+        function pushTest(testCase)
+            % Test push method
+            S = Surface();
+            SE = Series();
+            actSolution = SE.push(S);
+            testCase.verifyEqual(numel(actSolution.data), 1);
+            testCase.verifyClass(actSolution.data{1}, 'Surface');
+        end
+
+        function popTest(testCase)
+            % Test pop method
+            S = Surface();
+            SE = Series();
+            actSolution = SE.push(S);
+            actSolution = actSolution.pop();
+            testCase.verifyEmpty(actSolution.data);
+        end
+
+
 
 
     end
