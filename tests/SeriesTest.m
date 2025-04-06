@@ -71,9 +71,6 @@ classdef SeriesTest < matlab.unittest.TestCase
             testCase.verifyEmpty(actSolution.data);
         end
 
-
-
-
     end
 
 end

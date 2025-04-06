@@ -1,4 +1,48 @@
 function SE = run(SE, func, varargin)
+% run - Apply function to each element stored in a Series instance
+%
+% Syntax
+%
+%     SE = run(SE, func, varargin)
+%
+% Description
+%
+%     run applies a function to all element in a Series instance. If an
+%     element in a Series instance is a sub-Series instance, run
+%     propagates function recursively to the sub-Series instance
+%
+% Input arguments
+%
+%     SE    Series instance
+%     func  Function to apply
+%
+% Parameter name/value pairs   {default}
+% 
+%     None
+%  
+% Output
+%
+%     SE    Series object (Series)
+%
+% Example 1
+%
+%     % Apply removeform to a Series instance containing Surface instances
+%     S1 = Surface();
+%     S2 = Surface()
+%     SE = Series();
+%     SE = SE.push(S1);
+%     SE = SE.push(S2);
+%     f = @(x) x.removeform(3);
+%     SE = SE.run(f);
+%
+% See also: Series, Surface
+%
+% References: 
+%
+%     None
+%
+% Author: R. Guibert
+% Date: 06/04/2025
 
 % Loop through data stored in the Series instance
 for ii = 1:numel(SE.data)

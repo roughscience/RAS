@@ -37,7 +37,6 @@ function SE = push(SE, newdata)
 %     SE2 = Series();
 %     SE = SE.push(SE2);
 %
-%
 % See also: Series, Surface, pop
 %
 % References: 
