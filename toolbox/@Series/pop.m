@@ -30,8 +30,6 @@ function SE = pop(SE)
 %     SE = SE.push(S);
 %     Se = SE.pop();
 %
-%
-%
 % See also: Series, Surface, push
 %
 % References: 

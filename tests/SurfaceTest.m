@@ -257,6 +257,8 @@ classdef SurfaceTest < matlab.unittest.TestCase
                 "MATLAB:validators:mustBeLessThanOrEqual");
             testCase.verifyError(@() actSolution.removeform(-1), ...
                 "MATLAB:validators:mustBeGreaterThanOrEqual");
+            testCase.verifyError(@() actSolution.removeform(3.14), ...
+                "MATLAB:validators:mustBeInteger");
         end
 
     end

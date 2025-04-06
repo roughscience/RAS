@@ -30,7 +30,8 @@ zip(filename, "*");
 end
 
 function packageTask(~)
+% Package toolbox in a toolbox installation file
 projectFile = "toolboxPackaging.prj";
-outputFile = fullfile("release", "avalon");
+outputFile = fullfile("release", "RAS");
 matlab.addons.toolbox.packageToolbox(projectFile, outputFile)
 end
