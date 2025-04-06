@@ -6,7 +6,6 @@ classdef SurfaceTest < matlab.unittest.TestCase
 %     Collection of tests for the Surface class.
 %     Only for testing purposes.
 %  
-%
 % See also: Surface
 %
 % References: 

@@ -139,7 +139,7 @@ classdef Series
         % h = plot(obj);
         
         %% Series analysis
-        % results = roughnessparameters(obj)
+        results = roughnessparameters(SE)
 
     end
 

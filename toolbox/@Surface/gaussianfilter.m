@@ -119,7 +119,7 @@ for ii = 1:nScales
 
         % Add prefix and suffix to Surface instance File property
         SHPtemp.File = "gaussian_" + SHPtemp.File + "HP_" ...
-            + string(pad(num2str(scales(ii)), 9, 'left', '0')) + "_";
+            + string(pad(num2str(scales(ii)), 9, 'left', '0'));
 
         if nScales > 1
             % If multiple scales, add current Surface instance to the
