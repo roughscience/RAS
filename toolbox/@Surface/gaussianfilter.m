@@ -22,9 +22,9 @@ function [SLP, SHP] = gaussianfilter(S, scales)
 %  
 % Output
 %
-%     SLP     Surface object (Surface) or Series instance (Series) if
+%     SLP    Surface object (Surface) or Series instance (Series) if
 %     multiple scales
-%     SHP     Surface object (Surface) or Series instance (Series) if
+%     SHP    Surface object (Surface) or Series instance (Series) if
 %     multiple scales
 %
 % Example 1
@@ -48,6 +48,11 @@ function [SLP, SHP] = gaussianfilter(S, scales)
 % Author: R. Guibert
 % Date: 06/04/2025
 
+arguments
+    S Surface
+    scales double {mustBeNonnegative, mustBeGreaterThan(scales, 0)}
+end
+
 % Determine lowest lateral resolutions
 lowestResolution = min([S.dx, S.dy]);
 
@@ -60,7 +65,7 @@ for ii = 1:numel(kernelSizes)
         kernelSizes(ii) = kernelSizes(ii) + 1;
 
     end
-    
+
 end
 
 % Determine number of scales to apply
