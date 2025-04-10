@@ -1,19 +1,19 @@
 classdef (Abstract) Studiable3D < Studiable
 
     properties
-        File
-        Nx
-        x0
-        dx
-        Xunit
-        Ny
-        y0
-        dy
-        Yunit
-        dz
-        Z
-        Zunit
-        NMPpercent
+        File string
+        Nx double
+        x0 double
+        dx double
+        Xunit string
+        Ny double
+        y0 double
+        dy double
+        Yunit string
+        dz double
+        Z double
+        Zunit string
+        NMPpercent double
     end
 
     methods
