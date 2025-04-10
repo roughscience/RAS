@@ -1,5 +1,5 @@
 function [SLP, SHP] = gaussianfilter(S, scales)
-% gaussianfilter - Apply gaussian filtering to Surface instance
+% gaussianfilter - Apply gaussian filtering to Studiable3D instance
 %
 % Syntax
 %
@@ -7,13 +7,13 @@ function [SLP, SHP] = gaussianfilter(S, scales)
 %
 % Description
 %
-%     gaussianfilter applies a gaussian filter to a Surface instance.
+%     gaussianfilter applies a gaussian filter to a Studiable3D instance.
 %     Multiple scales, i.e., cut-offs can be used. In that case, a Series
 %     instance is returned.
 %
 % Input arguments
 %
-%     S      Surface object (Surface)
+%     S      Studiable3D instance (Studiable3D)
 %     scales Double
 %
 % Parameter name/value pairs   {default}
@@ -22,10 +22,10 @@ function [SLP, SHP] = gaussianfilter(S, scales)
 %  
 % Output
 %
-%     SLP    Surface object (Surface) or Series instance (Series) if
-%     multiple scales
-%     SHP    Surface object (Surface) or Series instance (Series) if
-%     multiple scales
+%     SLP    Studiable3D instance (Studiable3D) or Series instance (Series)
+%     if multiple scales
+%     SHP    Studiable3D instance (Studiable3D) or Series instance (Series)
+%     if multiple scales
 %
 % Example 1
 %
@@ -39,7 +39,7 @@ function [SLP, SHP] = gaussianfilter(S, scales)
 %     data
 %     [SLP, SHP] = S.gaussianfilter([100 200 500]);
 %
-% See also: Surface, Series
+% See also: Studiable3D, Surface, Series
 %
 % References: 
 %

@@ -1,5 +1,6 @@
 function S = times(S, value)
-% times - Implement element-wise matrix multiplication in Surface class
+% times - Implement element-wise matrix multiplication in Studiable3D
+% instance
 %
 % Syntax
 %
@@ -8,12 +9,12 @@ function S = times(S, value)
 %
 % Description
 %
-%     Multiply another Surface instance or a value from a Surface Instance
-%     element-wise
+%     Multiply another Studiable3D instance or a value from a Studiable3D
+%     instance element-wise
 %
 % Input arguments
 %
-%     value  Surface instance or numeric value 
+%     value  Studiable3D instance or numeric value 
 %
 % Parameter name/value pairs   {default}
 % 
@@ -21,11 +22,11 @@ function S = times(S, value)
 %  
 % Output
 %
-%     S     Surface object (Surface)
+%     S     Studiable3D instance (Studiable3D)
 %
 % Example 1
 %
-%     % Multiply by a Surface instance
+%     % Multiply by a Studiable3D instance
 %     A = Surface('Abrasion.sur');
 %     B = A;
 %     Sresult = A .* B;
@@ -45,15 +46,15 @@ function S = times(S, value)
 % Author: R. Guibert
 % Date: 17/03/2025
 
-% Check if value is a Surface instance
-if isa(value, 'Surface')
+% Check if value is the same class as S
+if isa(value, class(S))
     % Check if Z matrice sizes are equal
     if S.Nx == value.Nx && S.Ny == value.Ny
         % Perform element-wise matrix multiplication
         S.Z = S.Z .* value.Z;
     else
         % Raise size error
-        error('Surface objects 1 and 2 have different sizes.')
+        error('Class instances have different sizes.')
     end
 
 % Check if value is a numeric value

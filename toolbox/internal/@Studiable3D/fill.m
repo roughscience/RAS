@@ -1,5 +1,5 @@
 function S = fill(S)
-% fill - Fill non-measured points in Surface instance
+% fill - Fill non-measured points in Studiable3D instance
 %
 % Syntax
 %
@@ -12,7 +12,7 @@ function S = fill(S)
 %
 % Input arguments
 %
-%     S     Surface object (Surface)
+%     S     Studiable3D instance (Studiable3D)
 %
 % Parameter name/value pairs   {default}
 % 
@@ -20,14 +20,14 @@ function S = fill(S)
 %  
 % Output
 %
-%     S     Surface object (Surface)
+%     S     Studiable3D instance (Studiable3D)
 %
 % Example 1
 %
 %     % Fill non-measured points
 %     S = S.fill();
 %
-% See also: Surface
+% See also: Studiable3D, Surface
 %
 % References: 
 %

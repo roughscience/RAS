@@ -121,30 +121,13 @@ classdef Surface < Studiable3D
             end
 
         end
-        
-        % %% Arithmetic Operators
-        % S = plus(S, value)
-        % S = minus(S, value)
-        % S = times(S, value)
-        % S = mtimes(S, value)
-        % S = rdivide(S, value)
-        % S = mrdivide(S, value)
 
         %% Plotting
         h = plot(S)
-       
-        %% Surface processing
-        % S = fill(S)
-        % S = resample(S, targetSize)
-        % [S, Sform, formCoeff] = removeform(S, order)
-        % [SLP, SHP] = gaussianfilter(S, scales)
 
         %% Surface analysis
         results = roughnessparameters(S)
 
-        % %% Conversion
-        % mat = tomatrix(S)
-        
         %% Export
         write(S, varargin)
 

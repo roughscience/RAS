@@ -1,5 +1,5 @@
 function [S, Sform, formCoeff] = removeform(S, order)
-% removeform - Remove form from Surface instance
+% removeform - Remove form from Studiable3D instance
 %
 % Syntax
 %
@@ -7,14 +7,14 @@ function [S, Sform, formCoeff] = removeform(S, order)
 %
 % Description
 %
-%     removeform removes the form of a Surface instance. Form is also
+%     removeform removes the form of a Studiable3D instance. Form is also
 %     calculated if second output argument is asked. Regression
 %     coefficients from form can be obtained if second output argument is
 %     asked.
 %
 % Input arguments
 %
-%     S      Surface object (Surface)
+%     S      Studiable3D instance (Studiable3D)
 %     order  Regression order of the Surface form
 %
 % Parameter name/value pairs   {default}
@@ -23,9 +23,9 @@ function [S, Sform, formCoeff] = removeform(S, order)
 %  
 % Output
 %
-%     S         Surface object (Surface)
-%     Sform     Surface object (Surface)
-%     formCoeff Surface object (Surface)
+%     S         Studiable3D instance (Studiable3D)
+%     Sform     Studiable3D instance (Studiable3D)
+%     formCoeff Studiable3D instance (Studiable3D)
 %
 % Example 1
 %
@@ -37,7 +37,7 @@ function [S, Sform, formCoeff] = removeform(S, order)
 %     % Create an empty surface object 
 %     S = Surface(512);
 %
-% See also: Surface
+% See also: Studiable3D, Surface
 %
 % References: 
 %
@@ -47,7 +47,7 @@ function [S, Sform, formCoeff] = removeform(S, order)
 % Date: 29/03/2025
 
 arguments
-    S Surface
+    S Studiable3D
     order {mustBeGreaterThanOrEqual(order,1), ...
         mustBeLessThanOrEqual(order, 5), mustBeInteger} = 1
 

@@ -1,5 +1,5 @@
 function mat = tomatrix(S)
-% tomatrix - Implement tomatrix in Surface class
+% tomatrix - Implement tomatrix in Studiable3D instance
 %
 % Syntax
 %
@@ -7,8 +7,8 @@ function mat = tomatrix(S)
 %
 % Description
 %
-%     Convert Surface instance to matrix. Only keeps Z matrix in Surface
-%     instance
+%     Convert Surface instance to matrix. Only keeps Z matrix in
+%     Studiable3D instance
 %
 % Input arguments
 %
@@ -20,14 +20,13 @@ function mat = tomatrix(S)
 %  
 % Output
 %
-%     S     Surface object (Surface)
+%     S     Studiable3D instance (Studiable3D)
 %
 % Example 1
 %
-%     % Resample Surface instance
+%     % Convert Studiable3D instance to matrix
 %     S = Surface('Abrasion.sur');
 %     mat = S.tomatrix();
-%
 %
 % See also: Surface, removeform
 %
@@ -38,5 +37,5 @@ function mat = tomatrix(S)
 % Author: R. Guibert
 % Date: 17/03/2025
 
-% Extract S.Z matrix
+% Extract S.Z matrix from Studiable3D
 mat = S.Z;

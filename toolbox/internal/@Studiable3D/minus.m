@@ -1,5 +1,5 @@
 function S = minus(S, value)
-% minus - Implement substraction in Surface class
+% minus - Implement substraction in Studiable3D instance
 %
 % Syntax
 %
@@ -12,7 +12,7 @@ function S = minus(S, value)
 %
 % Input arguments
 %
-%     value  Surface instance or numeric value 
+%     value  Studiable3D instance or numeric value 
 %
 % Parameter name/value pairs   {default}
 % 
@@ -20,7 +20,7 @@ function S = minus(S, value)
 %  
 % Output
 %
-%     S     Surface object (Surface)
+%     S     Studiable3D instance (Studiable3D)
 %
 % Example 1
 %
@@ -49,15 +49,15 @@ function S = minus(S, value)
 %     value {mustBeA(value, "Surface") || mustBeNumeric}
 % end
 
-% Check if value is a Surface instance
-if isa(value, 'Surface')
+% Check if value is the same class as S
+if isa(value, class(S))
     % Check if Z matrice sizes are equal
     if S.Nx == value.Nx && S.Ny == value.Ny
         % Perform substraction
         S.Z = S.Z - value.Z;
     else
         % Raise size error
-        error('Surface objects 1 and 2 have different sizes.')
+        error('Class instances have different sizes.')
     end
 
 % Check if value is a numeric value

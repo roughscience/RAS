@@ -1,5 +1,5 @@
 function S = resample(S, targetSize)
-% resample - Implement resample in Surface class
+% resample - Implement resample in Studiable3D instance
 %
 % Syntax
 %
@@ -7,7 +7,7 @@ function S = resample(S, targetSize)
 %
 % Description
 %
-%     Resample a Surface instance to target size and update sampling
+%     Resample a Studiable3D instance to target size and update sampling
 %     intervals
 %
 % Input arguments
@@ -20,21 +20,21 @@ function S = resample(S, targetSize)
 %  
 % Output
 %
-%     S     Surface object (Surface)
+%     S     Studiable3D instance (Studiable3D)
 %
 % Example 1
 %
-%     % Resample Surface instance
+%     % Resample a Studiable3D instance
 %     A = Surface('Abrasion.sur');
 %     Sresult = A.resample(512);
 %
 % Example 2
 %
-%     % Resample Surface instance
+%     % Resample a Studiable3D instance
 %     A = Surface('Abrasion.sur');
 %     Sresult = A.resample([480, 640]);
 %
-% See also: Surface, removeform
+% See also: Studiable3D, Surface, removeform
 %
 % References: 
 %
@@ -43,7 +43,7 @@ function S = resample(S, targetSize)
 % Author: R. Guibert
 % Date: 17/03/2025
 
-% Get current size of the Surface data
+% Get current size of the Studiable3D data
 currentSize = [S.Ny S.Nx];
 
 % Define target sizes for output
