@@ -3,11 +3,11 @@ function mat = tomatrix(S)
 %
 % Syntax
 %
-%     A = S.resample(targetSize)
+%     mat = tomatrix(S)
 %
 % Description
 %
-%     Convert Surface instance to matrix. Only keeps Z matrix in
+%     Convert Studiable3D instance to matrix. Only keeps Z matrix in
 %     Studiable3D instance
 %
 % Input arguments

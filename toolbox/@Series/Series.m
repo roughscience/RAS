@@ -131,7 +131,6 @@ classdef Series
         SE = run(SE, func, varargin)
         
         %% Data management
-        % obj = addData(obj, newdata);
         SE = push(SE, newdata)
         SE = pop(SE)
         
