@@ -1,4 +1,4 @@
-classdef Surface
+classdef Surface < Studiable3D
 % Surface - Create Surface object
 %
 % Syntax
@@ -48,21 +48,21 @@ classdef Surface
 % Author: R. Guibert
 % Date: 17/03/2025
     
-    properties
-        File
-        Nx
-        x0
-        dx
-        Xunit
-        Ny
-        y0
-        dy
-        Yunit
-        dz
-        Z
-        Zunit
-        NMPpercent
-    end
+    % properties
+    %     File
+    %     Nx
+    %     x0
+    %     dx
+    %     Xunit
+    %     Ny
+    %     y0
+    %     dy
+    %     Yunit
+    %     dz
+    %     Z
+    %     Zunit
+    %     NMPpercent
+    % end
     
     methods
         function S = Surface(varargin)
@@ -122,28 +122,28 @@ classdef Surface
 
         end
         
-        %% Arithmetic Operators
-        S = plus(S, value)
-        S = minus(S, value)
-        S = times(S, value)
-        S = mtimes(S, value)
-        S = rdivide(S, value)
-        S = mrdivide(S, value)
+        % %% Arithmetic Operators
+        % S = plus(S, value)
+        % S = minus(S, value)
+        % S = times(S, value)
+        % S = mtimes(S, value)
+        % S = rdivide(S, value)
+        % S = mrdivide(S, value)
 
         %% Plotting
         h = plot(S)
        
         %% Surface processing
-        S = fill(S)
-        S = resample(S, targetSize)
-        [S, Sform, formCoeff] = removeform(S, order)
-        [SLP, SHP] = gaussianfilter(S, scales)
+        % S = fill(S)
+        % S = resample(S, targetSize)
+        % [S, Sform, formCoeff] = removeform(S, order)
+        % [SLP, SHP] = gaussianfilter(S, scales)
 
         %% Surface analysis
         results = roughnessparameters(S)
 
-        %% Conversion
-        mat = tomatrix(S)
+        % %% Conversion
+        % mat = tomatrix(S)
         
         %% Export
         write(S, varargin)
