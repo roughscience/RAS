@@ -1,5 +1,5 @@
 classdef Series
-% Series - Create Series object
+% Series - Create Series instance
 %
 % Syntax
 %
@@ -10,13 +10,13 @@ classdef Series
 %
 % Description
 %
-%     Series creates a series object for the manipulation of multiple maps
-%     to facilitate data manipulation and analysis of roughness. Series can
-%     either import data from file or variable.
+%     Series creates a Series instance for the manipulation of multiple
+%     maps to facilitate data manipulation and analysis of roughness.
+%     Series can either import data from file or variable.
 %
 % Input arguments
 %
-%     varargin{1}   Empty, Surface instance, Series instance or String
+%     varargin{1}   Empty, Studiable instance, Series instance or String
 %
 % Parameter name/value pairs   {default}
 % 
@@ -24,7 +24,7 @@ classdef Series
 %  
 % Output
 %
-%     SE      Series object (Series)
+%     SE      Series instance (Series)
 %
 % Example 1
 %
@@ -60,7 +60,7 @@ classdef Series
         function SE = Series(varargin)
             if nargin > 0
                 input = varargin{1};
-                if isa(input, "Surface") || isa(input, "Series")
+                if isa(input, "Studiable") || isa(input, "Series")
                     SE.data = {input};
 
                 elseif isa(input, "string")
