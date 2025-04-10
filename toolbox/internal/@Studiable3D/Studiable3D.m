@@ -1,4 +1,4 @@
-classdef Studiable3D < Studiable
+classdef (Abstract) Studiable3D < Studiable
 
     properties
         File

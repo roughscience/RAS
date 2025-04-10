@@ -1,4 +1,4 @@
-classdef Studiable
+classdef (Abstract) Studiable
 
 
 end
