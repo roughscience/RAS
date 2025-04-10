@@ -48,7 +48,9 @@ for ii = 1:numel(SE.data)
     temptable = SE.data{ii}.roughnessparameters();
 
     % Add file name to the table
-    temptable.File(:) = SE.data{ii}.File + "_";
+    if isprop(SE.data{ii}, "File")
+        temptable.File(:) = SE.data{ii}.File + "_";
+    end
 
     % Append data to the result table
     results = [results; temptable];
