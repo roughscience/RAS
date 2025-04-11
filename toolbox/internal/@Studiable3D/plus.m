@@ -29,7 +29,7 @@ function S = plus(S, value)
 %
 % Example 2
 %
-%      Add a Studiable3D instance
+%     % Add a value
 %     S = S + 5;
 %
 % See also: Studiable3D, Surface
@@ -54,4 +54,5 @@ if isa(value, class(S))
 elseif isnumeric(value)
     % Perform addition
     S.Z = S.Z + value;
+    
 end

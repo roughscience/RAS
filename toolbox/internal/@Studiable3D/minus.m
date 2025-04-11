@@ -8,7 +8,8 @@ function S = minus(S, value)
 %
 % Description
 %
-%     Subtract another Surface instance or a value from a Surface Instance
+%     Subtract another Studiable3D instance or a value from a Studiable3D
+%     instance
 %
 % Input arguments
 %

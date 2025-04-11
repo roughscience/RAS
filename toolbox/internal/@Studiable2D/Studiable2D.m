@@ -1,4 +1,4 @@
-classdef (Abstract) Studiable2D
+classdef (Abstract) Studiable2D < Studiable
 
     properties
         File string
@@ -14,12 +14,12 @@ classdef (Abstract) Studiable2D
 
     methods
         %% Arithmetic Operators
-        S = plus(S, value)
-        S = minus(S, value)
-        S = times(S, value)
-        S = mtimes(S, value)
-        S = rdivide(S, value)
-        S = mrdivide(S, value)
+        P = plus(P, value)
+        P = minus(P, value)
+        P = times(P, value)
+        P = mtimes(P, value)
+        P = rdivide(P, value)
+        P = mrdivide(P, value)
 
         %% Surface processing
         % S = fill(S)
@@ -28,7 +28,7 @@ classdef (Abstract) Studiable2D
         % [SLP, SHP] = gaussianfilter(S, scales)
 
         %% Conversion
-        mat = tomatrix(S)
+        mat = tomatrix(P)
     end
 
 end
