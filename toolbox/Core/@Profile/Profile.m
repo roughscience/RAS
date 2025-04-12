@@ -66,8 +66,8 @@ classdef Profile < Studiable2D
                 % input is a file name
                 if ischar(varargin{1}) || isstring(varargin{1})
                     filename = varargin{1};
-                    % PIO = ProfileIO();
-                    % P = PIO.read(filename);
+                    PIO = ProfileIO();
+                    P = PIO.read(filename);
 
                 % Create an empty Profile instance if input is size  
                 elseif isnumeric(varargin{1})
