@@ -8,7 +8,7 @@ function [P, h] = read_pro(PIO, filename)
 % Description
 %
 %     read_pro reads a profile topography file from a Digital Surf .pro
-%     file and import data into a Profile instance
+%     file and imports data into a Profile instance
 %
 % Input arguments
 %

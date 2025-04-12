@@ -7,7 +7,7 @@ function [S, h] = read(SIO, filename)
 %
 % Description
 %
-%     read reads a topography file and import data into a Surface instance
+%     read reads a topography file and imports data into a Surface instance
 %
 % Input arguments
 %

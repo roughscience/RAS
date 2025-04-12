@@ -7,7 +7,7 @@ function [P, h] = read(PIO, filename)
 %
 % Description
 %
-%     read reads a profile topography file and import data into a Profile
+%     read reads a profile topography file and imports data into a Profile
 %     instance
 %
 % Input arguments

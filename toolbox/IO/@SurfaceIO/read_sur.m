@@ -8,7 +8,7 @@ function [S, h] = read_sur(SIO, filename)
 % Description
 %
 %     read_sur reads a topography file from a Digital Surf .sur file 
-%     and import data into a Surface instance
+%     and imports data into a Surface instance
 %
 % Input arguments
 %

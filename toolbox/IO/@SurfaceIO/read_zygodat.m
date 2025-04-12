@@ -8,7 +8,7 @@ function [S, h] = read_zygodat(SIO, filename)
 % Description
 %
 %     read_zygodat reads a topography file from a Zygo .dat file 
-%     and import data into a Surface instance
+%     and imports data into a Surface instance
 %
 % Input arguments
 %
