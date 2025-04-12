@@ -107,10 +107,10 @@ fwrite(fid, [P.dx, 1E-3, P.dz], 'float32');
 xName = ['X' char(ones(1, 15) * 32)];
 yName = ['Y' char(ones(1, 15) * 32)];
 zName = ['Z' char(ones(1, 15) * 32)];
-xStepUnit = [P.Xunit char(ones(1, 16 - length(P.Xunit)) * 32)];
+xStepUnit = [char(P.Xunit) char(ones(1, 16 - length(char(P.Xunit))) * 32)];
 % Duplicate xStepUnit into yStepUnit for file compatiblity
-yStepUnit = [P.Xunit char(ones(1, 16 - length(P.Xunit)) * 32)];
-zStepUnit = [P.Zunit char(ones(1, 16 - length(P.Zunit)) * 32)];
+yStepUnit = [char(P.Xunit) char(ones(1, 16 - length(char(P.Xunit))) * 32)];
+zStepUnit = [char(P.Zunit) char(ones(1, 16 - length(char(P.Zunit))) * 32)];
 fwrite(fid,[xName, yName, zName, xStepUnit, yStepUnit, zStepUnit, ...
    xStepUnit, yStepUnit, zStepUnit], 'char');
 xyzUnitRatio = [1, 1, 1];

@@ -5,14 +5,14 @@ classdef (Abstract) Studiable3D < Studiable
         Nx double
         x0 double
         dx double
-        Xunit
+        Xunit string
         Ny double
         y0 double
         dy double
-        Yunit
+        Yunit string
         dz double
         Z double
-        Zunit
+        Zunit string
         NMPpercent double
     end
 
