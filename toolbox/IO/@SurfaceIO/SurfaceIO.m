@@ -1,5 +1,5 @@
 classdef SurfaceIO
-% SurfaceIO - Create SurfaceIO object
+% SurfaceIO - Create SurfaceIO instance
 %
 % Syntax
 %
@@ -20,7 +20,7 @@ classdef SurfaceIO
 %  
 % Output
 %
-%     SIO      SurfaceIO object (SurfaceIO)
+%     SIO      SurfaceIO instance (SurfaceIO)
 %
 % Example 1
 %

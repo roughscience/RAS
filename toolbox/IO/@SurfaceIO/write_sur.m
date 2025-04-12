@@ -11,8 +11,8 @@ function write_sur(SIO, S, filename)
 %
 % Input arguments
 %
-%     SIO      SurfaceIO object (SurfaceIO)
-%     S        Surface object (Surface)
+%     SIO      SurfaceIO instance (SurfaceIO)
+%     S        Surface instance (Surface)
 %     filename string
 %
 % Parameter name/value pairs   {default}
@@ -28,7 +28,7 @@ function write_sur(SIO, S, filename)
 %     % Write a Surface instance S into a Digital Surf .sur file
 %     S = Surface(512);
 %     S.Z = rand(512);
-%     filename = sandblasting.sur
+%     filename = "sandblasting.sur"
 %     SIO.write(S, filename);
 %
 % See also: Surface, write

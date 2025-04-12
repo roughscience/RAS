@@ -11,7 +11,7 @@ function [S, h] = read(SIO, filename)
 %
 % Input arguments
 %
-%     SIO      SurfaceIO object (SurfaceIO)
+%     SIO      SurfaceIO instance (SurfaceIO)
 %     filename string
 %
 % Parameter name/value pairs   {default}
@@ -20,18 +20,18 @@ function [S, h] = read(SIO, filename)
 %
 % Output
 %
-%     S      Surface object (Surface)
+%     S      Surface instance (Surface)
 %
 % Example 1
 %
 %     % Read a Digital Surf .sur file
-%     filename = sandblasting.sur
+%     filename = "sandblasting.sur"
 %     S = SIO.read(filename);
 %
 % Example 2
 %
 %     % Read an Alicona .al3d file
-%     filename = steelsurface.al3d
+%     filename = "steelsurface.al3d"
 %     S = SIO.read(filename);
 %
 % See also: Surface, read_sur
