@@ -28,7 +28,7 @@ function write_pro(PIO, P, filename)
 %     % Write a Profile instance P into a Digital Surf .pro file
 %     P = Profile(512);
 %     P.Z = rand(512,1);
-%     filename = "sandblasting.sur"
+%     filename = "skin.pro"
 %     PIO.write(P, filename);
 %
 % See also: Profile, write
@@ -48,10 +48,8 @@ end
 
 % Convert values from µm to mm for file writing
 P.dx = P.dx ./ 1000;
-% S.dy = S.dy ./ 1000;
 P.dz = P.dz ./ 1000;
 P.Xunit = 'mm';
-% S.Yunit = 'mm';
 P.Zunit = 'mm';
 P.Z = P.Z ./ 1000;
 
