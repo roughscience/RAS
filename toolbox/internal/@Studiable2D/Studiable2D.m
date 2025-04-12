@@ -5,10 +5,10 @@ classdef (Abstract) Studiable2D < Studiable
         Nx double
         x0 double
         dx double
-        Xunit string
+        Xunit
         dz double
         Z double
-        Zunit string
+        Zunit
         NMPpercent double
     end
 

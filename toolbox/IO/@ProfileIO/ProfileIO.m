@@ -49,5 +49,8 @@ classdef ProfileIO
         %% Specific reading functions
         [P, h] = read_pro(SIO, filename)
 
+        %% Specific writing functions
+        write_pro(PIO, P, filename)
+
     end
 end

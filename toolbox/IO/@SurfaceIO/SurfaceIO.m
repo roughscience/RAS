@@ -50,5 +50,7 @@ classdef SurfaceIO
         [S, h] = read_sur(SIO, filename)
         [S, h] = read_zygodat(SIO, filename)
 
+        %% Specific writing functions
+
     end
 end
