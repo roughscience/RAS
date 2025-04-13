@@ -49,8 +49,10 @@ for ii = 1:numel(SE.data)
     % Check if data are a Surface instance
     if isa(SE.data{ii}, "Studiable")
         % Apply function to the Surface instance
-        SE.data{ii} = func(SE.data{ii}, varargin{:});
-
+        % SE.data{ii} = func(SE.data{ii}, varargin{:});
+        res = func(SE.data{ii}, varargin{:});
+        SE.data{ii} = res;
+        % func(SE.data{ii}, varargin{:});
     % Recursive loop through data stored inside the Series instance
     elseif isa(SE.data{ii}, "Series")
         % Extract data in the Series instance

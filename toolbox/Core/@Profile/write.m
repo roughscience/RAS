@@ -1,4 +1,4 @@
-function write(P, varargin)
+function P = write(P, varargin)
 % write - Write data into a profile topography file
 %
 % Syntax
@@ -38,9 +38,8 @@ if nargin == 2
     filename = varargin{1};
 
 elseif nargin == 1
-    % If no, use S.File field for file name
-    filename = char(S.File);
-    filename = string([filename(1:end-1), '.sur']);
+    % If no, use P.File field for file name
+    filename = P.File + ".pro";
     
 end
 
@@ -48,4 +47,4 @@ end
 PIO = ProfileIO();
 
 % Write Profile instance into file
-PIO.write(P, filename);
+P = PIO.write(P, filename);

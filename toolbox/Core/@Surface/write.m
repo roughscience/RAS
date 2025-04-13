@@ -1,4 +1,4 @@
-function write(S, varargin)
+function S  = write(S, varargin)
 % write - Write data into a surface topography file
 %
 % Syntax
@@ -39,8 +39,7 @@ if nargin == 2
 
 elseif nargin == 1
     % If no, use S.File field for file name
-    filename = char(S.File);
-    filename = string([filename(1:end-1), '.sur']);
+    filename = S.File + ".sur";
     
 end
 
@@ -48,4 +47,4 @@ end
 SIO = SurfaceIO();
 
 % Write Surface instance into file
-SIO.write(S, filename);
+S = SIO.write(S, filename);

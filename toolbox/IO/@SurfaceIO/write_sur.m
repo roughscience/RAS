@@ -1,4 +1,4 @@
-function write_sur(SIO, S, filename)
+function S = write_sur(SIO, S, filename)
 % write_sur - Write data into a Digital Surf .sur file
 %
 % Syntax

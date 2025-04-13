@@ -140,6 +140,9 @@ classdef Series
         %% Series analysis
         results = roughnessparameters(SE)
 
+        %% Data read and write
+        % SE = write(SE, varargin)
+
     end
 
 end

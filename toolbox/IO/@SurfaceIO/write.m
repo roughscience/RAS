@@ -1,4 +1,4 @@
-function write(SIO, S, filename)
+function S = write(SIO, S, filename)
 % write - Write data into a surface topography file
 %
 % Syntax
@@ -54,7 +54,7 @@ extension = string(lower(nameSplit{end}));
 switch extension
     case "sur"
         % Write data in a Digital Surf .sur file
-        SIO.write_sur(S, filename);
+        S = SIO.write_sur(S, filename);
     otherwise
         % Raise error if used file format is not supported
         error("File format not supported for writing");

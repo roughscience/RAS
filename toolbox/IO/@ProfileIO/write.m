@@ -1,4 +1,4 @@
-function write(PIO, P, filename)
+function P = write(PIO, P, filename)
 % write - Write data into a profile topography file
 %
 % Syntax
@@ -54,7 +54,7 @@ extension = string(lower(nameSplit{end}));
 switch extension
     case "pro"
         % Write data in a Digital Surf .pro file
-        PIO.write_pro(P, filename);
+        P = PIO.write_pro(P, filename);
     otherwise
         % Raise error if used file format is not supported
         error("File format not supported for writing");

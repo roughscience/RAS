@@ -1,4 +1,4 @@
-function write_pro(PIO, P, filename)
+function P = write_pro(PIO, P, filename)
 % write_pro - Write data into a Digital Surf .pro file
 %
 % Syntax
