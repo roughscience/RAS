@@ -329,7 +329,7 @@ P = Profile();
 
 % Fill Profile instance with header and data
 [~, filename] = fileparts(filename);
-P.File = string(filename) + "_";
+P.File = string(filename);
 P.Nx = h.xPoints;
 P.x0 = h.xOffset;
 P.dx = h.xSpacing .* 1000;
