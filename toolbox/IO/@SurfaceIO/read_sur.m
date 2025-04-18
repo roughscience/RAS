@@ -271,12 +271,12 @@ else
     if nStream == 1
         rawDatLength = fread(fid, 1, 'uint32');
         zipDatLength = fread(fid, 1, 'uint32');
-        [zipdat,counts]=fread(fid, zipDatLength, 'uint8=>uint8');
+        [zipdat,counts] = fread(fid, zipDatLength, 'uint8=>uint8');
         if counts ~= zipDatLength
-            warning("Read "+ counts + ...
+            warning("Read " + counts + ...
                 " points on a total of " + zipDatLength);
         end
-        Z = zlibdecode(zipdat);
+        Z = decodeZLib(zipdat);
         if length(Z) ~= rawDatLength
             warning("unzip " + length(Z) + ...
                 " points on a total of " + rawDatLength);
@@ -354,5 +354,19 @@ end
 
 % Fix encoding
 str = strrep(str, 'æ', 'µ');
+
+end
+
+function output = decodeZLib(input)
+% Decode input using zlib
+
+% Initialize buffer
+buffer = java.io.ByteArrayOutputStream();
+zlib = java.util.zip.InflaterOutputStream(buffer);
+
+% Decode input
+zlib.write(input, 0, numel(input));
+zlib.close();
+output = typecast(buffer.toByteArray(), 'uint8')';
 
 end
