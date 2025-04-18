@@ -325,7 +325,7 @@ S = Surface();
 
 % Fill Surface instance with header and data
 [~, filename] = fileparts(filename);
-S.File = string(filename) + "_";
+S.File = string(filename);
 S.Nx = h.xPoints;
 S.x0 = h.xOffset;
 S.dx = h.xSpacing .* 1000;
