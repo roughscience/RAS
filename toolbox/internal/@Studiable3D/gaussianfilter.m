@@ -100,7 +100,7 @@ for ii = 1:nScales
     SLPtemp.Z = imgaussfilt(S.Z, sigma, 'FilterSize', kernelSize);
 
     % Add prefix and suffix to Surface instance File property
-    SLPtemp.File = "gaussian_" + SLPtemp.File + "LP_" ...
+    SLPtemp.File = "gaussian_" + SLPtemp.File + "_LP_" ...
         + string(pad(num2str(scales(ii)), 9, 'left', '0'));
     
     if nScales > 1
@@ -118,7 +118,7 @@ for ii = 1:nScales
         SHPtemp = SHPtemp - SLPtemp;
 
         % Add prefix and suffix to Surface instance File property
-        SHPtemp.File = "gaussian_" + SHPtemp.File + "HP_" ...
+        SHPtemp.File = "gaussian_" + SHPtemp.File + "_HP_" ...
             + string(pad(num2str(scales(ii)), 9, 'left', '0'));
 
         if nScales > 1
