@@ -314,7 +314,7 @@ S = Surface();
 
 % Fill Surface instance with header and data
 [~, filename] = fileparts(filename);
-S.File = string(filename) + "_";
+S.File = string(filename);
 S.Nx = h.ac_width;
 S.x0 = h.ac_org_x .* 1E6;
 S.dx = h.lateral_res .* 1E6;
