@@ -49,6 +49,7 @@ classdef SurfaceIO
         %% Specific reading functions
         [S, h] = read_sur(SIO, filename)
         [S, h] = read_zygodat(SIO, filename)
+        [S, h] = read_al3d(SIO, filename)
 
         %% Specific writing functions
 
