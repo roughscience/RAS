@@ -341,7 +341,7 @@ S.NMPpercent = 100 .* sum(isnan(S.Z), 'all') ./ (S.Ny .* S.Nx);
 
 end
 
-%% Helper function
+%% Helper functions
 function str = freadChar(fid, bytes)
 % Read char array until first '\0'
 
