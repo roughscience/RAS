@@ -20,6 +20,7 @@ classdef (Abstract) Studiable2D < Studiable
         P = mtimes(P, value)
         P = rdivide(P, value)
         P = mrdivide(P, value)
+        P = uminus(P)
 
         %% Surface processing
         % S = fill(S)

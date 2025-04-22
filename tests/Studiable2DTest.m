@@ -160,6 +160,15 @@ classdef Studiable2DTest < matlab.unittest.TestCase
         %     testCase.verifyEqual(actSolution, expSolution);
         % end
 
+        function unaryMinus(testCase)
+            actSolution = Profile(480);
+            actSolution.Z(:) = 4;
+            expSolution = actSolution;
+            actSolution = - actSolution;
+            expSolution.Z = - expSolution.Z;
+            testCase.verifyEqual(actSolution, expSolution);
+        end
+
     end
 
 end

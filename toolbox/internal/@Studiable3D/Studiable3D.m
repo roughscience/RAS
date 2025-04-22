@@ -24,6 +24,7 @@ classdef (Abstract) Studiable3D < Studiable
         S = mtimes(S, value)
         S = rdivide(S, value)
         S = mrdivide(S, value)
+        S = uminus(S)
 
          %% Surface processing
         S = fill(S)

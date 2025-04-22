@@ -220,6 +220,15 @@ classdef SurfaceTest < matlab.unittest.TestCase
         %     testCase.verifyEqual(actSolution, expSolution);
         % end
 
+        function unaryMinus(testCase)
+            actSolution = Surface([480, 640]);
+            actSolution.Z(:) = 4;
+            expSolution = actSolution;
+            actSolution = - actSolution;
+            expSolution.Z = - expSolution.Z;
+            testCase.verifyEqual(actSolution, expSolution);
+        end
+
         function fillSurface(testCase)
             % Test fill method
             actSolution = Surface([480, 640]);
