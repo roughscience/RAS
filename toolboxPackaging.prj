@@ -1,5 +1,5 @@
 <deployment-project plugin="plugin.toolbox" plugin-version="1.0">
-  <configuration file="C:\Users\Robin\Documents\Lab\RAS\ToolboxPackagingConfiguration.prj" location="C:\Users\Robin\Documents\Lab\RAS" name="ToolboxPackagingConfiguration" target="target.toolbox" target-name="Package Toolbox">
+  <configuration file="C:\Users\Robin\Documents\Lab\RAS\toolboxPackaging.prj" location="C:\Users\Robin\Documents\Lab\RAS" name="toolboxPackaging" target="target.toolbox" target-name="Package Toolbox">
     <param.appname>RAS</param.appname>
     <param.authnamewatermark>Robin Guibert</param.authnamewatermark>
     <param.email />
@@ -47,7 +47,8 @@ release
 tests
 ToolboxPackagingConfiguration.prj
 resources
-.gitattributes</param.exclude.filters>
+.gitattributes
+derived</param.exclude.filters>
     <param.exclude.pcodedmfiles>true</param.exclude.pcodedmfiles>
     <param.examples />
     <param.demosxml />
