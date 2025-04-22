@@ -15,7 +15,7 @@ This toolbox contains multiple toolsets for the analysis of maps.
 
 ### Map processing
 
-'''matlab
+```matlab
 
     A = Surface("Abrasion.sur");
     A = A.removeform(3).fill().removeform(3);
@@ -29,4 +29,4 @@ This toolbox contains multiple toolsets for the analysis of maps.
     results = SE.roughnessparameters();
     writetable(results, 'out.csv', 'delimiter', ';');
 
-'''
+```
