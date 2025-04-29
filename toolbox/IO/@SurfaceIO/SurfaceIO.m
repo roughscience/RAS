@@ -52,6 +52,6 @@ classdef SurfaceIO
         [S, h] = read_al3d(SIO, filename)
 
         %% Specific writing functions
-
+        S = write_sur(SIO, S, filename)
     end
 end
