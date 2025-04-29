@@ -22,7 +22,7 @@ function SE = run(SE, func, varargin)
 %  
 % Output
 %
-%     SE    Series object (Series)
+%     SE    Series instance (Series)
 %
 % Example 1
 %
