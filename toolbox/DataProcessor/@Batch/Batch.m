@@ -37,16 +37,20 @@ classdef Batch
 % Date: 29/04/2025
 
     properties
-        files string
+        files (:,1) string
 
     end
 
     methods
         function B = Batch(varargin)
             if nargin == 1
-                B.files = filesystem.search(varargin{1});
+                FS = FileSystem(varargin{1});
+                B.files = FS.files;
             end
         end
+
+        %% Batch processing
+        B = run(B, func, varargin)
 
     end
 
