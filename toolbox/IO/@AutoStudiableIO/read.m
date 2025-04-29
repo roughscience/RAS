@@ -48,7 +48,7 @@ extension = string(lower(nameSplit{end}));
 
 % Select the suitable read method depending on detected file extension
 switch extension
-    case ["sur", "dat", "al3d", "opd", "txt"]
+    case {"sur"; "dat"; "al3d"; "opd"; "txt"}
         SIO = SurfaceIO();
         [S, h] = SIO.read(filename);
     case "pro"

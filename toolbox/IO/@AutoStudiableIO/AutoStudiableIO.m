@@ -25,7 +25,7 @@ classdef AutoStudiableIO
 % Example 1
 %
 %     % Create a AutoStudiableIO instance
-%     ASIO = AutoStudiableIO
+%     ASIO = AutoStudiableIO();
 %
 % See also: Surface, Profile
 %
