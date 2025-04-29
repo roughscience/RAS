@@ -44,8 +44,38 @@ classdef Batch
     methods
         function B = Batch(varargin)
             if nargin == 1
-                FS = FileSystem(varargin{1});
-                B.files = FS.files;
+                % Check if input is a FileSystem instance
+                if isa(varargin{1}, "FileSystem")
+
+                    % Get file names from the FileSystem instance
+                    FS = varargin{1};
+                    B.files = FS.files;
+                
+                % Check if input is a string or a char
+                elseif isstring(varargin{1}) ...
+                        || ischar(varargin{1})
+
+                    % Check number of elements is 1
+                    if numel(varargin{1}) == 1
+                        request = varargin{1};
+
+                        % Search for files
+                        FS = FileSystem(request);
+
+                        % Get file names from the FileSystem instance
+                        B.files = FS.files;
+
+                    % Check number of elements is higher than 1
+                    elseif numel(varargin{1}) > 1
+                        % Copy file names from input
+                        B.files = varargin{1};
+
+                    end
+
+                else
+                    % Raise error in input is not from suitable type
+                    error("Wrong input type.")
+                end
             end
         end
 
