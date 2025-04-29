@@ -53,6 +53,10 @@ arguments
     scales double {mustBeNonnegative, mustBeGreaterThan(scales, 0)}
 end
 
+% Validate scales and remove scales outside of the scale range of the
+% Studiable3D instance
+scales = S.validatescale(scales);
+
 % Determine lowest lateral resolutions
 lowestResolution = min([S.dx, S.dy]);
 

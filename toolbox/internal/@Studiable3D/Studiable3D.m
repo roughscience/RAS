@@ -35,6 +35,9 @@ classdef (Abstract) Studiable3D < Studiable
         %% Conversion
         mat = tomatrix(S)
 
+        %% Data validation
+        scales = validatescale(S, scales)
+
     end
 
 end
