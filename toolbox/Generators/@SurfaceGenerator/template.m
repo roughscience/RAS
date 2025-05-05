@@ -1,4 +1,41 @@
 function S = template(SG)
+% template - Create an empty Surface instance based on SurfaceGenerator 
+% properties
+%
+% Syntax
+%
+%     S = template(SG)
+%
+% Description
+%
+%     template creates an empty Surface instance used by SurfaceGenerator
+%     methods
+%
+% Input arguments
+%
+%     SG    Surface instance (Surface)
+%
+% Parameter name/value pairs   {default}
+% 
+%     None
+%  
+% Output
+%
+%     S     Studiable3D instance (Studiable3D)
+%
+% Example 1
+%
+%     % Prepare Surface instance
+%     S = SG.template;
+%
+% See also: Studiable3DGenerator, Surface
+%
+% References: 
+%
+%     None
+%
+% Author: R. Guibert
+% Date: 05/05/2025
 
 arguments
     SG SurfaceGenerator

@@ -1,5 +1,5 @@
 classdef SurfaceGenerator < Studiable3DGenerator
-% SurfaceGenerator - Create SurfaceGenerator instance
+% SurfaceGenerator - Create a SurfaceGenerator instance
 %
 % Syntax
 %
@@ -57,9 +57,11 @@ classdef SurfaceGenerator < Studiable3DGenerator
                 case 1
                     SG.Nx = dimension;
                     SG.Ny = dimension;
+                    
                 case 2
                     SG.Nx = dimension(2);
                     SG.Ny = dimension(1);
+
                 otherwise
                     error("Number of elements in dimension input " ...
                         + "argument must be 1 or 2.")
@@ -73,6 +75,7 @@ classdef SurfaceGenerator < Studiable3DGenerator
                     SG.dx = resolution;
                     SG.dy = resolution;
                     SG.dz = 1;
+
                 case 2
                     SG.dx = resolution(2);
                     SG.dy = resolution(1);
