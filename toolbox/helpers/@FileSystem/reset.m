@@ -19,7 +19,7 @@ function FS = reset(FS)
 %  
 % Output
 %
-%     FS   FileSystem (File System instance)
+%     FS   FileSystem instance (FileSystem)
 %
 % Example 1
 %

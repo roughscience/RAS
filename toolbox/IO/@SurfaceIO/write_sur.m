@@ -46,17 +46,20 @@ arguments
     filename string 
 end
 
+% Create temporary Surface instance for unit conversion
+Swrite = S;
+
 % Convert values from µm to mm for file writing
-S.dx = S.dx ./ 1000;
-S.dy = S.dy ./ 1000;
-S.dz = S.dz ./ 1000;
-S.Xunit = 'mm';
-S.Yunit = 'mm';
-S.Zunit = 'mm';
-S.Z = S.Z ./ 1000;
+Swrite.dx = S.dx ./ 1000;
+Swrite.dy = S.dy ./ 1000;
+Swrite.dz = S.dz ./ 1000;
+Swrite.Xunit = 'mm';
+Swrite.Yunit = 'mm';
+Swrite.Zunit = 'mm';
+Swrite.Z = S.Z ./ 1000;
 
 % Convert file name string to char
-S.File = char(S.File);
+Swrite.File = char(S.File);
 
 %% Core .sur file writing
 
@@ -66,7 +69,7 @@ S.File = char(S.File);
 %% Write uncompressed binary Surf file.
 
 % Prepare Z data
-Zint = S.Z' / S.dz;
+Zint = Swrite.Z' / Swrite.dz;
 Zint = round(Zint(:));
 ind = isnan(Zint);
 zMin = min(Zint);
@@ -99,17 +102,21 @@ fwrite(fid, Wsize,'char');
 pointsFmt = 32;
 fwrite(fid, pointsFmt, 'int16');
 % Write zMin, zMax, xPoints, yPoints, totalNumberOfPoints
-fwrite(fid, [zMin, zMax, S.Nx, S.Ny, S.Nx * S.Ny], 'int32');
+fwrite(fid, [zMin, zMax, Swrite.Nx, Swrite.Ny, Swrite.Nx * Swrite.Ny], ...
+    'int32');
 % Write xSpacing, ySpacing, zSpacing
-fwrite(fid, [S.dx, S.dy, S.dz], 'float32');
+fwrite(fid, [Swrite.dx, Swrite.dy, Swrite.dz], 'float32');
 % Write x, y, z name - x, y, z step units - x, y, z length units
 % (same as step)
 xName = ['X' char(ones(1, 15) * 32)];
 yName = ['Y' char(ones(1, 15) * 32)];
 zName = ['Z' char(ones(1, 15) * 32)];
-xStepUnit = [char(S.Xunit) char(ones(1, 16 - length(char(S.Xunit))) * 32)];
-yStepUnit = [char(S.Yunit) char(ones(1, 16 - length(char(S.Yunit))) * 32)];
-zStepUnit = [char(S.Zunit) char(ones(1, 16 - length(char(S.Zunit))) * 32)];
+xStepUnit = [char(Swrite.Xunit) ...
+    char(ones(1, 16 - length(char(Swrite.Xunit))) * 32)];
+yStepUnit = [char(Swrite.Yunit) ...
+    char(ones(1, 16 - length(char(Swrite.Yunit))) * 32)];
+zStepUnit = [char(Swrite.Zunit) ...
+    char(ones(1, 16 - length(char(Swrite.Zunit))) * 32)];
 fwrite(fid,[xName, yName, zName, xStepUnit, yStepUnit, zStepUnit, ...
    xStepUnit, yStepUnit, zStepUnit], 'char');
 xyzUnitRatio = [1, 1, 1];
