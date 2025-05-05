@@ -45,13 +45,13 @@ classdef FileSystem
     end
 
     methods
-        function FS = FileSystem(request, fullPath)
+        function FS = FileSystem(request, options)
             arguments
                 request string = "";
-                fullPath logical = false
+                options.fullPath logical = false
             end
 
-            FS.fullPath = fullPath;
+            FS.fullPath = options.fullPath;
 
             if ~strcmp(request, "")
                 FS = FS.addFiles(request);
