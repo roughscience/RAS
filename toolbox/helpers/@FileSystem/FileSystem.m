@@ -5,6 +5,7 @@ classdef FileSystem
 %
 %     FS = FileSystem
 %     FS = FileSystem(request)
+%     FS = FileSystem(request, fullPath = true)
 %
 % Description
 %
@@ -51,13 +52,16 @@ classdef FileSystem
                 options.fullPath logical = false
             end
 
+            % Set the fullPath properties
             FS.fullPath = options.fullPath;
 
+            % If request is provided, add files to the FileSystem instance
             if ~strcmp(request, "")
                 FS = FS.addFiles(request);
             end
         end
 
+        %% File listing methods
         FS = addFiles(FS, request)
         FS = removeFiles(FS, request)
         FS = reset(FS)
