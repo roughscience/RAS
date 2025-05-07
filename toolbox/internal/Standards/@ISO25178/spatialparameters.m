@@ -1,4 +1,4 @@
-function [Sal, Str] = correlationparameters(S, s)
+function parameters = spatialparameters(S, s)
 
 arguments
     S Studiable3D
@@ -26,8 +26,8 @@ column = column - midpos(2);
 distperim = sqrt((row .* S.dy).^2 + (column .* S.dx).^2);
 
 % Determine shortest distance, i.e., Sal roughness parameter
-Sal = min(distperim);
+parameters.Sal = min(distperim);
 
 % Compute shortest distance over largest distance, i.e., Str roughness
 % parameter
-Str = Sal ./ max(distperim);
+parameters.Str = parameters.Sal ./ max(distperim);

@@ -1,4 +1,36 @@
 classdef (Abstract) Studiable2D < Studiable
+% Studiable2D - Abstract class for inheritance of 2D-based studiable
+% classes
+%
+% Syntax
+%
+%     None
+%
+% Description
+%
+%     Studiable3D is an abstract class made to be inherited by 2D-based
+%     studiable classes such as the Profile class
+%
+% Input arguments
+%
+%     None
+%
+% Parameter name/value pairs   {default}
+% 
+%     None
+%  
+% Output
+%
+%     None
+%
+% See also: Profile
+%
+% References: 
+%
+%     None
+%
+% Author: R. Guibert
+% Date: 15/04/2025
 
     properties
         File string
@@ -22,7 +54,7 @@ classdef (Abstract) Studiable2D < Studiable
         P = mrdivide(P, value)
         P = uminus(P)
 
-        %% Surface processing
+        %% Profile processing
         % S = fill(S)
         % S = resample(S, targetSize)
         % [S, Sform, formCoeff] = removeform(S, order)

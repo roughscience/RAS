@@ -12,7 +12,7 @@ function results = roughnessparameters(S)
 %
 % Input arguments
 %
-%     S     Surface object (Surface)
+%     S     Surface instance (Surface)
 %
 % Parameter name/value pairs   {default}
 % 
@@ -43,55 +43,22 @@ end
 % Initialize result table
 results = table;
 
-% Compute Sa
-results.Sa = mean(mean(abs(S.Z), 'omitnan'), 'omitnan');
+% Compute height parameters
+parameters = ISO25178.heightparameters(S);
+results.Sa = parameters.Sa;
+results.Sp = parameters.Sp;
+results.Sv = parameters.Sv;
+results.Sz = parameters.Sz;
+results.Sq = parameters.Sq;
+results.Ssk = parameters.Ssk;
+results.Sku = parameters.Sku;
 
-% Compute Sp
-results.Sp = abs(max(max(S.Z, [], 'omitnan'), [], 'omitnan'));
-
-% Compute Sv
-results.Sv = abs(min(min(S.Z, [], 'omitnan'), [], 'omitnan'));
-
-% Compute Sz
-results.Sz = results.Sp + results.Sv;
-
-% Compute Sq
-results.Sq = sqrt(sum(sum(S.Z .* S.Z, 'omitnan'), 'omitnan') ...
-               ./ numel(find(~isnan(S.Z))));
-
-% Compute Ssk
-results.Ssk = sum(sum(S.Z .* S.Z .* S.Z, 'omitnan'), 'omitnan') ...
-                ./ (numel(find(~isnan(S.Z))) .* results.Sq .^3);
-
-% Compute Sku
-results.Sku = sum(sum(S.Z .* S.Z .* S.Z .* S.Z , 'omitnan'), ...
-    'omitnan') ./ (numel(find(~isnan(S.Z))) .* results.Sq .^ 4);
-
-% Check if there are non-measured points
-if isnan(S.Z)
-    % If yes, Sdq, Sdr and Ssc cannot be computed
-    results.Sdq = NaN;
-    results.Sdr = NaN;
-    % results.Ssc = Nan;
-
-else
-    % If no, do calculations
-    % Compute gradients
-    [Gdx, Gdy] = gradient(S.Z, S.dy, S.dx);
-
-    % Compute Sdq
-    results.Sdq = sqrt(sqrt(mean(mean(Gdx .^ 2 + Gdy .^ 2, ...
-        'omitnan'), 'omitnan')));
-
-    % Compute Sdr
-    results.Sdr = 100 * mean(mean(sqrt(1 + Gdx .^ 2 + Gdy .^ 2) - 1, ...
-        'omitnan'), 'omitnan');
-    
-    % Cdx = gradient(Gdx, obj.dy, obj.dx);
-    % Cdy = gradient(Gdy, obj.dy, obj.dx);
-    
-end
+% Compute hybrid parameters
+parameters = ISO25178.hybridparameters(S);
+results.Sdq = parameters.Sdq;
+results.Sdr = parameters.Sdr;
 
 % Compute Sal and Str
-[results.Sal, results.Str] = ISO25178.correlationparameters(...
-                             S.autocorrelation);
+parameters = ISO25178.spatialparameters(S.autocorrelation);
+results.Sal = parameters.Sal;
+results.Str = parameters.Str;
