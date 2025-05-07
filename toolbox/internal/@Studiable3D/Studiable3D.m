@@ -31,6 +31,7 @@ classdef (Abstract) Studiable3D < Studiable
         S = resample(S, targetSize)
         [S, Sform, formCoeff] = removeform(S, order)
         [SLP, SHP] = gaussianfilter(S, scales)
+        S = autocorrelation(S)
 
         %% Conversion
         mat = tomatrix(S)

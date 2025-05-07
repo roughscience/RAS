@@ -1,0 +1,37 @@
+function S = autocorrelation(S)
+
+arguments
+    S Studiable3D
+end
+
+% Check is non-measured points exist
+if isnan(S.Z)
+    % If yes, autocorrelation fails
+    error("Cannot compute autocorrelation " ...
+        + "due to presence of non-measured points");
+    
+else
+    % Else, compute autocorrelation
+    
+    % Determine number of points in Studiable3D instance
+    totalPoints = S.Ny .* S.Nx;
+    
+    % Go to frequency domain
+    S.Z = fft2(S.Z);
+    
+    % Compute frequency autocorrelation
+    S.Z = S.Z .* conj(S.Z);
+    
+    % Go back to spatial domain
+    S.Z = ifft2(S.Z);
+    
+    % Center spectrum
+    S.Z = fftshift(S.Z);
+    
+    % Get real values from complex matrix
+    S.Z = real(S.Z);
+    
+    % Normalize
+    S.Z = S.Z ./ totalPoints;
+    
+end

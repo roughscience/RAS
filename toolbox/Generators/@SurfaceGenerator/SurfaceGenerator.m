@@ -32,7 +32,7 @@ classdef SurfaceGenerator < Studiable3DGenerator
 % Example 2
 %
 %     % Create a SurfaceGenerator instance
-%     SG = SurfaceGenerator([640 480], [0.1 0.1 0.01];
+%     SG = SurfaceGenerator([640 480], [0.1 0.1 0.01]);
 %
 % See also: Studiable3DGenerator, Surface
 %

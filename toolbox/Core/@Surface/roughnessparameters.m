@@ -27,7 +27,6 @@ function results = roughnessparameters(S)
 %     % Compute roughness parameters
 %     result = S.roughnessparameters();
 %
-%
 % See also: Surface
 %
 % References: 
@@ -36,6 +35,10 @@ function results = roughnessparameters(S)
 %
 % Author: R. Guibert
 % Date: 31/03/2025
+
+arguments
+    S Surface
+end
 
 % Initialize result table
 results = table;
@@ -88,3 +91,7 @@ else
     % Cdy = gradient(Gdy, obj.dy, obj.dx);
     
 end
+
+% Compute Sal and Str
+[results.Sal, results.Str] = ISO25178.correlationparameters(...
+                             S.autocorrelation);
