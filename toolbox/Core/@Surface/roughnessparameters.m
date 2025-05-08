@@ -58,7 +58,7 @@ parameters = ISO25178.hybridparameters(S);
 results.Sdq = parameters.Sdq;
 results.Sdr = parameters.Sdr;
 
-% Compute Sal and Str
+% Compute spatial parameters
 parameters = ISO25178.spatialparameters(S.autocorrelation);
 results.Sal = parameters.Sal;
 results.Str = parameters.Str;

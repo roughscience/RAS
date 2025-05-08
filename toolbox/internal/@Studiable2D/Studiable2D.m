@@ -55,7 +55,7 @@ classdef (Abstract) Studiable2D < Studiable
         P = uminus(P)
 
         %% Profile processing
-        % S = fill(S)
+        P = fill(P)
         % S = resample(S, targetSize)
         % [S, Sform, formCoeff] = removeform(S, order)
         % [SLP, SHP] = gaussianfilter(S, scales)

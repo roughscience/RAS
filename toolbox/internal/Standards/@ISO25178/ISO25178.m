@@ -1,5 +1,5 @@
 classdef (Abstract) ISO25178
-% ISO25178 - Static class for computation the ISO 25178-2 standard
+% ISO25178 - Static class for computation of the ISO 25178-2 standard
 % parameters
 %
 % Syntax

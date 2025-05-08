@@ -1,5 +1,9 @@
 function parameters = hybridparameters(S)
 
+arguments
+    S Studiable3D
+end
+
 % Check if there are non-measured points
 if isnan(S.Z)
     % If yes, Sdq, Sdr cannot be computed
