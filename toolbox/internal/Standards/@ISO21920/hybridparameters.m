@@ -12,10 +12,12 @@ if isnan(P.Z)
 
 else
     Gdx = gradient(P.Z, P.dx);
+    Gd = gradient(P.Z);
 
-    % parameters.Rdq = rms(rad2deg(atan2(Gdx))); % NOK
+    % % parameters.Rdq = rms(rad2deg(atan2(Gdx))); % NOK
+    % parameters.Rdq = rms(atan(P.Z));
 
-    parameters.Pdl = sum(sqrt(P.dx .^2 + (P.Z(2:end) - P.Z(1:end-1)).^2)); % OK
+    parameters.Rdl = sum(sqrt(P.dx .^2 + (P.Z(2:end) - P.Z(1:end-1)).^2)); % OK
     % % If no, do calculations
     % % Compute gradients
     % [Gdx, Gdy] = gradient(S.Z, S.dy, S.dx);
@@ -24,8 +26,9 @@ else
     % parameters.Sdq = sqrt(sqrt(mean(Gdx .^ 2 + Gdy .^ 2, ...
     %                  'all', 'omitnan')));
     % 
-    % % Compute Sdr
+    % Compute Sdr
     % parameters.Rdr = 100 * mean(sqrt(1 + Gdx .^ 2) - 1, ...
     %                        'all', 'omitnan'); % NOK
-    % 
+    % parameters.Rdr = parameters.Rdl/(P.Nx - 1) .* P.dx;  % NOK
+
 end

@@ -37,7 +37,8 @@ classdef (Abstract) ISO25178
             parameters = heightparameters(S)
             parameters = hybridparameters(S)
             parameters = spatialparameters(S, s)
-
+            parameters = functionalparameters(AFC, p, q)
+            
         end
 
 end

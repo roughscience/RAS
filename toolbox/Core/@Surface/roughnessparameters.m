@@ -62,3 +62,18 @@ results.Sdr = parameters.Sdr;
 parameters = ISO25178.spatialparameters(S.autocorrelation);
 results.Sal = parameters.Sal;
 results.Str = parameters.Str;
+
+% Compute functional parameters
+parameters = ISO25178.functionalparameters(S);
+results.Sk = parameters.Sk;
+results.Smr = parameters.Smr;
+results.Smc = parameters.Smc;
+results.Sdc = parameters.Sdc;
+results.Smrk1 = parameters.Smrk1;
+results.Smrk2 = parameters.Smrk2;
+results.Spk = parameters.Spk;
+results.Svk = parameters.Svk;
+results.Vmp = parameters.Vmp;
+results.Vmc = parameters.Vmc;
+results.Vvv = parameters.Vvv;
+results.Vvc = parameters.Vvc;
