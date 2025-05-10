@@ -1,4 +1,41 @@
 function parameters = spatialparameters(S, s)
+% spatialparameters - Compute spatial parameters of a Studiable3D instance
+%
+% Syntax
+%
+%     parameters = spatialparameters(S, s)
+%
+% Description
+%
+%     heightparameters computes roughness spatial parameters according to
+%     ISO 25 178-2 and stores results in a structure
+%
+% Input arguments
+%
+%     S     Studiable3D instance (Studiable3D)
+%     s     Real > 0 and < 1 (default = 0.2)
+%
+% Parameter name/value pairs   {default}
+% 
+%     None
+%  
+% Output
+%
+%     parameters  Structure
+%
+% Example 1
+%
+%     % Compute roughness spatial parameters
+%     result = ISO25178.spatialparameters(S);
+%
+% See also: ISO25178, Surface, roughnessparameters
+%
+% References: 
+%
+%     None
+%
+% Author: R. Guibert
+% Date: 10/05/2025
 
 arguments
     S Studiable3D

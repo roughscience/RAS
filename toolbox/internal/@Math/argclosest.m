@@ -1,5 +1,48 @@
 function idx = argclosest(data, value)
+% argclosest - Find closest value inside an array
+%
+% Syntax
+%
+%     idx = argclosest(data, value)
+%
+% Description
+%
+%     argclosest finds the closest value inside an array based on minimum
+%     of differences
+%
+% Input arguments
+%
+%     data     Numeric
+%     value    Numeric
+%
+% Parameter name/value pairs   {default}
+% 
+%     None
+%  
+% Output
+%
+%     idx     Integer
+%
+% Example 1
+%
+%     % Find value
+%     idx = argclosest([1 5 9 15], 8.5);
+%
+% See also: Math
+%
+% References: 
+%
+%     None
+%
+% Author: R. Guibert
+% Date: 10/05/2025
 
+arguments
+    data {mustBeNumeric}
+    value (1,1) {mustBeNumeric}
+end
+
+% Find index of the closest value in the data array
 [~, idx] = min(abs(data - value));
 
 end

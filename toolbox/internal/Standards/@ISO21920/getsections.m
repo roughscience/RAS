@@ -1,4 +1,42 @@
 function sections = getsections(P, options)
+% getsections - Split the Z field of a Studiable2D instance into multiple
+% sections
+%
+% Syntax
+%
+%     sections = getsections(P, options)
+%
+% Description
+%
+%     getsections splits the Z field of a Studiable2D instance into
+%     multiple according to ISO 21 920-2 and stores results in a cell
+%
+% Input arguments
+%
+%     P                         Studiable2D instance (Studiable2D)
+%     evaluationSectionNumber   Integer (default = 5)
+%
+% Parameter name/value pairs   {default}
+% 
+%     None
+%  
+% Output
+%
+%     sections  Cell of doubles
+%
+% Example 1
+%
+%     % Compute roughness height parameters
+%     result = ISO21920.getsections(S, 5);
+%
+% See also: ISO21920, Profile, roughnessparameters
+%
+% References: 
+%
+%     None
+%
+% Author: R. Guibert
+% Date: 10/05/2025
 
 arguments
     P Profile
@@ -18,6 +56,7 @@ if options.evaluationSectionNumber == 1
 else
     % If evaluationSection is greater than 1, split profile
     for ii = 1:options.evaluationSectionNumber
+        % Determine indexes for array extraction
         rowbegin = 1 + (ii - 1) .* sectionLength;
         rowend = rowbegin + sectionLength - 1;
 

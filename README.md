@@ -35,7 +35,7 @@ Note: Those files will not be added automatically to your MATLAB path.
 To ease development, opening the RAS.prj file will add all files to your MATLAB path.
 Closing the RAS.prj file will remove all files from your MATLAB path.
 
-You can also add permanently the toolbox to your MATLAB path by using the Set Path menu from the MATLAB IDE and by adding all folders and sub-folders form the toolbox directory.
+You can also add permanently the toolbox to your MATLAB path by using the Set Path menu from the MATLAB IDE and by adding all folders and sub-folders from the toolbox directory.
 
 ## How to use this toolbox ?
 

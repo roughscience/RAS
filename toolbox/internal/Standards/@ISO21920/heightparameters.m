@@ -1,4 +1,41 @@
 function parameters = heightparameters(P, options)
+% heightparameters - Compute height parameters of a Studiable2D instance
+%
+% Syntax
+%
+%     parameters = heightparameters(P, options)
+%
+% Description
+%
+%     heightparameters computes roughness height parameters according to
+%     ISO 21 920-2 and stores results in a structure
+%
+% Input arguments
+%
+%     P                         Studiable2D instance (Studiable2D)
+%     evaluationSectionNumber   Integer (default = 5)
+%
+% Parameter name/value pairs   {default}
+% 
+%     None
+%  
+% Output
+%
+%     parameters  Structure
+%
+% Example 1
+%
+%     % Compute roughness height parameters
+%     result = ISO21920.heightparameters(S);
+%
+% See also: ISO21920, Profile, roughnessparameters
+%
+% References: 
+%
+%     None
+%
+% Author: R. Guibert
+% Date: 10/05/2025
 
 arguments
     P Studiable2D

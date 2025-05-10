@@ -4,7 +4,7 @@ arguments
     S Studiable3D
 end
 
-% Check is non-measured points exist
+% Check if non-measured points exist
 if isnan(S.Z)
     % If yes, autocorrelation fails
     error("Cannot compute autocorrelation " ...

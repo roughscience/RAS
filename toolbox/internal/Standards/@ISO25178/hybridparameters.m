@@ -1,4 +1,40 @@
 function parameters = hybridparameters(S)
+% heightparameters - Compute hybrid parameters of a Studiable3D instance
+%
+% Syntax
+%
+%     parameters = hybridparameters(S)
+%
+% Description
+%
+%     hybridparameters computes roughness hybrid parameters according to
+%     ISO 25 178-2 and stores results in a structure
+%
+% Input arguments
+%
+%     S     Studiable3D instance (Studiable3D)
+%
+% Parameter name/value pairs   {default}
+% 
+%     None
+%  
+% Output
+%
+%     parameters  Structure
+%
+% Example 1
+%
+%     % Compute roughness hybrid parameters
+%     result = ISO25178.hybridparameters(S);
+%
+% See also: ISO25178, Surface, roughnessparameters
+%
+% References: 
+%
+%     None
+%
+% Author: R. Guibert
+% Date: 10/05/2025
 
 arguments
     S Studiable3D
