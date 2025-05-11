@@ -57,11 +57,14 @@ results.Rq = parameters.Rq;
 results.Rsk = parameters.Rsk;
 results.Rku = parameters.Rku;
 
-% % Compute hybrid parameters
-% parameters = ISO21920.hybridparameters(S);
+% Compute hybrid parameters
+parameters = ISO21920.hybridparameters(P);
 % results.Rdq = parameters.Rdq;
-% results.Rdr = parameters.Rdr;
-% 
+% results.Rda = parameters.Rda;
+results.Rdt = parameters.Rdt;
+results.Rdl = parameters.Rdl;
+results.Rdr = parameters.Rdr;
+
 % % Compute spatial parameters
-% parameters = ISO21920.spatialparameters(S.autocorrelation);
+% parameters = ISO21920.spatialparameters(P.autocorrelation);
 % results.Ral = parameters.Ral;

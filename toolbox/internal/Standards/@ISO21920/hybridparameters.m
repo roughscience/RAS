@@ -47,28 +47,37 @@ if isnan(P.Z)
     parameters.Rdr = NaN;
 
 else
-    % Compute gradient along X-axis
-    Gdx = gradient(P.Z, P.dx);
+    % Compute local slopes along X-axis in °
+    localslopes = rad2deg(atan(diff(P.Z) ./ P.dx));
+
+    % Compute the evaluation length of the Profile instance
+    evaluationLength = (P.Nx - 1) .* P.dx;
+
+    %% WIP
+    % localslopes = rad2deg(atan(diff(P.Z)));
+
+    % parameters.Rdq = rms(rad2deg(atan(diff(P.Z) ./ P.dx))); % NOK --> Should be 7.04°
+    % parameters.Rdqrms = rms(localslopes);
+    % parameters.Rdqrms2 = rms(1./(P.Nx .* P.dx) .* sum(localslopes.^2));
+    % 
+    % parameters.Rdq = sqrt(sum(localslopes .* localslopes) ./ P.Nx ./ P.dx);
+    % 
+    % parameters.Rdq = sqrt(1 .* sum(localslopes .* localslopes));
+    % 
+    % parameters.Rda = mean(abs(localslopes)); % NOK --> Should be 4.41°, currently 4.3264
+    % parameters.Rda = mean(localslopes); % NOK
+    % parameters.Rda2 = 1./ (numel(localslopes) - 10) .* sum(abs(localslopes));
+
+    %% Validated parameters
+    
+    % Compute Rdt
+    parameters.Rdt = max(abs(localslopes));
 
     % Compute Rdl
     parameters.Rdl = sum( ...
         sqrt(P.dx .^2 + (P.Z(2:end) - P.Z(1:end-1)).^2));
 
-    %% WIP
-    % % parameters.Rdq = rms(rad2deg(atan2(Gdx))); % NOK
-    % parameters.Rdq = rms(atan(P.Z));
-
-    % % If no, do calculations
-    % % Compute gradients
-    % [Gdx, Gdy] = gradient(S.Z, S.dy, S.dx);
-    % 
-    % % Compute Sdq
-    % parameters.Sdq = sqrt(sqrt(mean(Gdx .^ 2 + Gdy .^ 2, ...
-    %                  'all', 'omitnan')));
-    % 
-    % Compute Sdr
-    % parameters.Rdr = 100 * mean(sqrt(1 + Gdx .^ 2) - 1, ...
-    %                        'all', 'omitnan'); % NOK
-    % parameters.Rdr = parameters.Rdl/(P.Nx - 1) .* P.dx;  % NOK
+    % Compute Rdr
+    parameters.Rdr = 100 .* (parameters.Rdl ./ evaluationLength - 1);
 
 end
