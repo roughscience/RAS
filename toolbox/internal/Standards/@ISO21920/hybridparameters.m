@@ -12,7 +12,7 @@ function parameters = hybridparameters(P)
 %
 % Input arguments
 %
-%     P                         Studiable2D instance (Studiable2D)
+%     P           Studiable2D instance (Studiable2D)
 %
 % Parameter name/value pairs   {default}
 % 
@@ -25,7 +25,7 @@ function parameters = hybridparameters(P)
 % Example 1
 %
 %     % Compute roughness hybrid parameters
-%     result = ISO21920.hybridparameters(S);
+%     result = ISO21920.hybridparameters(P);
 %
 % See also: ISO21920, Profile, roughnessparameters
 %
@@ -42,8 +42,11 @@ end
 
 % Check if there are non-measured points
 if isnan(P.Z)
-    % If yes, Sdq, Sdr cannot be computed
+    % If yes, hybrid parameters cannot be computed
     parameters.Rdq = NaN;
+    parameters.Rda = NaN;
+    parameters.Rdt = NaN;
+    parameters.Rdl = NaN;
     parameters.Rdr = NaN;
 
 else
@@ -53,22 +56,25 @@ else
     % Compute the evaluation length of the Profile instance
     evaluationLength = (P.Nx - 1) .* P.dx;
 
-    %% WIP
-    % localslopes = rad2deg(atan(diff(P.Z)));
+    % Compute the 7-point formula to estimate slopes as per
+    % the ISO 21920-2 standard
+    deltaISize = P.Nx - 6;
+    deltaI = zeros(deltaISize - 6, 1); 
+    kernel = [-1 9 -45 0 45 -9 1];
+    for ii = 4:P.Nx - 4
+        subset = P.Z(ii-3:ii+3);
+        deltaI(ii-3) = sum(subset .* kernel) ./ (60 .* P.dx);
+    end
 
-    % parameters.Rdq = rms(rad2deg(atan(diff(P.Z) ./ P.dx))); % NOK --> Should be 7.04°
-    % parameters.Rdqrms = rms(localslopes);
-    % parameters.Rdqrms2 = rms(1./(P.Nx .* P.dx) .* sum(localslopes.^2));
-    % 
-    % parameters.Rdq = sqrt(sum(localslopes .* localslopes) ./ P.Nx ./ P.dx);
-    % 
-    % parameters.Rdq = sqrt(1 .* sum(localslopes .* localslopes));
-    % 
-    % parameters.Rda = mean(abs(localslopes)); % NOK --> Should be 4.41°, currently 4.3264
-    % parameters.Rda = mean(localslopes); % NOK
-    % parameters.Rda2 = 1./ (numel(localslopes) - 10) .* sum(abs(localslopes));
+    % Compute Rdq
+    parameters.Rdq = sqrt((1 ./ (deltaISize)) .* sum(deltaI .* deltaI));
+    % Convert Rdq from radians to °
+    parameters.Rdq = rad2deg(parameters.Rdq);
 
-    %% Validated parameters
+    % Compute Rda
+    parameters.Rda = mean(abs(deltaI));
+    % Convert Rda from radians to °
+    parameters.Rda = rad2deg(parameters.Rda);
     
     % Compute Rdt
     parameters.Rdt = max(abs(localslopes));

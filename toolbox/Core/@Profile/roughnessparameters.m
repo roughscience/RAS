@@ -59,8 +59,8 @@ results.Rku = parameters.Rku;
 
 % Compute hybrid parameters
 parameters = ISO21920.hybridparameters(P);
-% results.Rdq = parameters.Rdq;
-% results.Rda = parameters.Rda;
+results.Rdq = parameters.Rdq;
+results.Rda = parameters.Rda;
 results.Rdt = parameters.Rdt;
 results.Rdl = parameters.Rdl;
 results.Rdr = parameters.Rdr;
