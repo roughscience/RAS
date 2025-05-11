@@ -49,7 +49,7 @@ function [SLP, SHP] = gaussianfilter(S, scales)
 % Date: 06/04/2025
 
 arguments
-    S Surface
+    S Studiable3D
     scales double {mustBeNonnegative, mustBeGreaterThan(scales, 0)}
 end
 

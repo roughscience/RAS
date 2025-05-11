@@ -40,7 +40,7 @@ function scales = validatescale(S, scales)
 % Date: 29/04/2025
 
 arguments
-    S Surface
+    S Studiable3D
     scales double {mustBeNonnegative, mustBeGreaterThan(scales, 0)}
 end
 
