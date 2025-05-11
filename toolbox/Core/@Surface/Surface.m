@@ -31,12 +31,12 @@ classdef Surface < Studiable3D
 %
 % Example 1
 %
-%     % Create a surface instance from file
+%     % Create a Surface instance from file
 %     S = Surface('Abrasion.sur');
 %
 % Example 2
 %
-%     % Create an empty surface instance
+%     % Create an empty Surface instance
 %     S = Surface(512);
 %
 % See also: Studiable3D, Profile
@@ -70,7 +70,7 @@ classdef Surface < Studiable3D
                         ./ (S.Ny .* S.Nx);
                 
             else
-                % Read data and store results in Surface instance if ...
+                % Read data and store results in Surface instance if
                 % input is a file name
                 if ischar(varargin{1}) || isstring(varargin{1})
                     filename = varargin{1};
@@ -114,6 +114,9 @@ classdef Surface < Studiable3D
 
         %% Export
         S = write(S, varargin)
+
+        %% Other class converters
+        R = toRefletance(S, angles, D)
 
     end
 end
