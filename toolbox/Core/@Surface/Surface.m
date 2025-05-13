@@ -106,9 +106,6 @@ classdef Surface < Studiable3D
 
         end
 
-        %% Plotting
-        h = plot(S)
-
         %% Surface analysis
         results = roughnessparameters(S)
 

@@ -89,14 +89,11 @@ classdef Profile < Studiable2D
 
         end
 
-        %% Plotting
-        % h = plot(P)
-
         %% Profile analysis
         results = roughnessparameters(P)
 
         %% Export
-        % write(P, varargin)
+        write(P, varargin)
 
     end
 end

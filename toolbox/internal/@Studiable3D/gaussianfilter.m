@@ -78,7 +78,7 @@ nScales = numel(scales);
 % Initialize first ouput argument
 if nScales > 1
     % If multiple scales, output is a Series instance. Otherwise, output is
-    % a Surface instance
+    % a Studiable3D instance
     SLP = Series();
     if nargout > 1
         % Same if second output argument is asked
@@ -103,16 +103,16 @@ for ii = 1:nScales
     % Apply gaussian filter and get low-pass filtered data
     SLPtemp.Z = imgaussfilt(S.Z, sigma, 'FilterSize', kernelSize);
 
-    % Add prefix and suffix to Surface instance File property
+    % Add prefix and suffix to Studiable3D instance File property
     SLPtemp.File = "gaussian_" + SLPtemp.File + "_LP_" ...
         + string(pad(num2str(scales(ii)), 9, 'left', '0'));
     
     if nScales > 1
-        % If multiple scales, add current Surface instance to the output
-        % Series
+        % If multiple scales, add current Studiable3D instance to the
+        % output Series
         SLP = SLP.push(SLPtemp);
     else
-        % Otherwise, output is a Surface instance
+        % Otherwise, output is a Studiable3D instance
         SLP = SLPtemp;
 
     end
@@ -130,7 +130,7 @@ for ii = 1:nScales
             % output Series
             SHP = SHP.push(SHPtemp);
         else
-            % Otherwise, output is a Surface instance
+            % Otherwise, output is a Studiable3D instance
             SHP = SHPtemp;
 
         end

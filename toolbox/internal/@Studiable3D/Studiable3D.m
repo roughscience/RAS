@@ -58,13 +58,20 @@ classdef (Abstract) Studiable3D < Studiable
         S = mrdivide(S, value)
         S = uminus(S)
 
-         %% Surface processing
+        %% Surface processing
         S = fill(S)
         S = resample(S, targetSize)
         [S, Sform, formCoeff] = removeform(S, order)
         [SLP, SHP] = gaussianfilter(S, scales)
+        Soutput = patchwork(S, scales, options)
         S = autocorrelation(S)
 
+        %% Data update
+        S = update(S, Z)
+
+        %% Plotting
+        h = plot(S)
+        
         %% Conversion
         mat = tomatrix(S)
 

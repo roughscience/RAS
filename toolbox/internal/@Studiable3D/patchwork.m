@@ -1,0 +1,131 @@
+function Soutput = patchwork(S, scales, options)
+% patchwork - Apply gaussian filtering to Studiable3D instance
+%
+% Syntax
+%
+%     Soutput = patchwork(S, scales, options)
+%
+% Description
+%
+%     patchwork creates a patchwork Studiable3D instance.
+%     Multiple scales, i.e., cut-offs can be used. In that case, a Series
+%     instance is returned.
+%
+% Input arguments
+%
+%     S      Studiable3D instance (Studiable3D)
+%     scales Double
+%     method String {"linear", "cubic", "spline"}
+%     keepDimension logical
+%
+% Parameter name/value pairs   {default}
+% 
+%     None
+%  
+% Output
+%
+%     Soutput    Studiable3D instance (Studiable3D) or Series instance (Series)
+%     if multiple scales
+%
+% Example 1
+%
+%     % Compute patchwork at scale 100 µm
+%     S = S.patchwork(100);
+%
+% Example 2
+%
+%     % Compute patchwork at scale 100 µm, 200 µm and 500 µm
+%     Soutput = S.patchwork([100 200 500]);
+%
+% See also: Studiable3D, Surface, Series
+%
+% References: 
+%
+%     None
+%
+% Author: R. Guibert
+% Date: 13/05/2025
+
+arguments
+    S Studiable3D
+    scales double {mustBeNonnegative, mustBeGreaterThan(scales, 0)}
+    options.method string ...
+        {mustBeMember(options.method, ["linear", "cubic", "spline"])} ...
+        = "linear"
+    options.keepDimension logical = false
+end
+
+% Validate scales and remove scales outside of the scale range of the
+% Studiable3D instance
+scales = S.validatescale(scales);
+
+% Determine lowest lateral resolutions
+lowestResolution = min([S.dx, S.dy]);
+
+% Convert scales in pixels 
+scalePixelNumber = round(scales ./ lowestResolution);
+
+% Determine number of scales to apply
+nScales = numel(scales);
+
+% Save resolution from base Studiable3D
+Nx = S.Nx;
+Ny = S.Ny;
+
+% Get meshgrid at input Studiable3D resolution
+[Xgrid, Ygrid] = meshgrid(1:S.Nx, 1:S.Ny);
+
+% Initialize first ouput argument
+if nScales > 1
+    % If multiple scales, output is a Series instance. Otherwise, output is
+    % a Studiable3D instance
+    Soutput = Series();
+
+end
+
+% Loop through scales
+for ii = 1:nScales
+
+    % Get current scale value
+    currentScale = scales(ii);
+
+    % Get meshgrid at output scale
+    [Xscaled, Yscaled] = meshgrid(1:scalePixelNumber(ii):Nx, ...
+                                  1:scalePixelNumber(ii):Ny);
+ 
+    % Interpolate data to create a patchwork
+    interpolatedZ = interp2(Xgrid, Ygrid, S.Z, ...
+        Xscaled, Yscaled, options.method);
+
+    % If output Studiable3D should be of the same dimension as original
+    if options.keepDimension
+        % Interpolate data to create a patchwork at original dimensions
+        interpolatedZ = interp2(Xscaled, Yscaled, interpolatedZ, ...
+                                Xgrid, Ygrid, "linear");
+
+    end
+
+    % Update Studiable3D with generated patchwork
+    Stemp = S.update(interpolatedZ);
+
+    % Adjust resolution if dimensions are changed
+    if ~options.keepDimension
+        Stemp.dx = currentScale;
+        Stemp.dy = currentScale;
+    end
+
+    % Add operation data to file name
+    Stemp.File = "patchwork_" + S.File + "_" ...
+        + string(pad(num2str(currentScale), 9, 'left', '0'));
+
+    if nScales > 1
+        % If multiple scales, add current Studiable3D instance to the
+        % output Series
+        Soutput = Soutput.push(Stemp);
+    else
+        % Otherwise, output is a Studiable3D instance
+        Soutput = Stemp;
+
+    end
+
+end
