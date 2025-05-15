@@ -8,7 +8,7 @@ function S = fill(S)
 % Description
 %
 %     fill replaces non-measured points, represented by NaN, with value
-%     computed from neighboring points.
+%     computed from neighboring points
 %
 % Input arguments
 %

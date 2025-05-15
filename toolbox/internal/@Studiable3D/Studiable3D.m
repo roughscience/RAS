@@ -68,6 +68,7 @@ classdef (Abstract) Studiable3D < Studiable
 
         %% Data update
         S = update(S, Z)
+        S = randompick(S, npick, length, options)
 
         %% Plotting
         h = plot(S)

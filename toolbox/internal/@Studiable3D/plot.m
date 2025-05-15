@@ -7,7 +7,7 @@ end
 figure;
 ha = gca;
 S.Z = flipud(S.Z);
-% h = surf(S.Z);
+
 xx = (0:S.Nx-1) .* S.dx;
 yy = (0:S.Ny-1) .* S.dy;
 h = surface(ha, xx, yy, S.Z);
