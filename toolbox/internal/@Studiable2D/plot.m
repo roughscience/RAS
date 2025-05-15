@@ -11,7 +11,7 @@ ha = gca;
 xx = (0:P.Nx - 1) .* P.dx;
 
 % Plot Z field as a line
-h = line(xx, P.Z - mean(P.Z));
+h = line(xx, P.Z);
 
 % Set line width
 h.LineWidth = 1.5;
