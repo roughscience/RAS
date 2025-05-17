@@ -57,18 +57,23 @@ switch extension
     case "sur"
         % Read Digital Surf .sur file
         [S, h] = SIO.read_sur(filename);
+
     case "dat"
         % Read Zygo .dat file
         [S, h] = SIO.read_zygodat(filename);
+
     case "al3d"
         % Read Alicona .al3D file
         [S, h] = SIO.read_al3d(filename);
+
     case "opd"
         % Read Bruker .opd file
         [S, h] = SIO.read_opd(filename);
-    case "txt"
-        % Read .txt file
-        [S, h] = SIO.read_txt(filename);
+
+    % case "txt"
+    %     % Read .txt file
+    %     [S, h] = SIO.read_txt(filename);
+        
     otherwise
         % Raise error if used file format is not supported
         error("File format not supported for reading");
