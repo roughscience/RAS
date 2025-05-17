@@ -1,9 +1,9 @@
-function [S, h] = read(ASIO, filename)
+function [S, h] = read(filename)
 % read - Read data from a studiable file
 %
 % Syntax
 %
-%     [S, h] = read(ASIO, filename)
+%     [S, h] = read(filename)
 %
 % Description
 %
@@ -11,7 +11,6 @@ function [S, h] = read(ASIO, filename)
 %
 % Input arguments
 %
-%     ASIO      AutoStudiableIO instance (AutoStudiableIO)
 %     filename string
 %
 % Parameter name/value pairs   {default}
@@ -26,7 +25,7 @@ function [S, h] = read(ASIO, filename)
 %
 %     % Read a Digital Surf .sur file
 %     filename = "sandblasting.sur"
-%     S = ASIO.read(filename);
+%     S = AutoStudiableIO.read(filename);
 %
 % See also: AutoStudiableIO
 %
@@ -38,7 +37,6 @@ function [S, h] = read(ASIO, filename)
 % Date: 29/04/2025
 
 arguments
-    ASIO AutoStudiableIO
     filename string {mustBeFile} 
 end
 
@@ -48,12 +46,14 @@ extension = string(lower(nameSplit{end}));
 
 % Select the suitable read method depending on detected file extension
 switch extension
+    % Read surface
     case {"sur"; "dat"; "al3d"; "opd"; "txt"}
-        SIO = SurfaceIO();
-        [S, h] = SIO.read(filename);
+        [S, h] = SurfaceIO.read(filename);
+
+    % Read profile
     case "pro"
-        PIO = ProfileIO();
-        [S, h] = PIO.read(filename);
+        [S, h] = ProfileIO.read(filename);
+
     otherwise
         % Raise error if used file format is not supported
         error("File format not supported for reading");

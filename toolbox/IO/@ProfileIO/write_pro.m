@@ -1,9 +1,9 @@
-function P = write_pro(PIO, P, filename)
+function P = write_pro(P, filename)
 % write_pro - Write data into a Digital Surf .pro file
 %
 % Syntax
 %
-%     write_pro(PIO, P, filename)
+%     write_pro(P, filename)
 %
 % Description
 %
@@ -11,7 +11,6 @@ function P = write_pro(PIO, P, filename)
 %
 % Input arguments
 %
-%     PIO      ProfileIO instance (ProfileIO)
 %     P        Profile instance (Profile)
 %     filename string
 %
@@ -29,7 +28,7 @@ function P = write_pro(PIO, P, filename)
 %     P = Profile(512);
 %     P.Z = rand(512,1);
 %     filename = "skin.pro"
-%     PIO.write(P, filename);
+%     ProfileIO.write(P, filename);
 %
 % See also: Profile, write
 %
@@ -41,7 +40,6 @@ function P = write_pro(PIO, P, filename)
 % Date: 29/03/2025
 
 arguments
-    PIO ProfileIO
     P Profile
     filename string 
 end

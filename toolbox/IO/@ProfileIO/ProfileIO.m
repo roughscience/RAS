@@ -1,5 +1,6 @@
-classdef ProfileIO
-% ProfileIO - Create ProfileIO instance
+classdef (Abstract) ProfileIO
+% ProfileIO - Provide methods for profile topography file reading and
+% writing
 %
 % Syntax
 %
@@ -7,8 +8,8 @@ classdef ProfileIO
 %
 % Description
 %
-%     ProfileIO creates an interface that can read and write topographic
-%     profile files
+%     ProfileIO provides methods that can read and write profile
+%     topography files
 %
 % Input arguments
 %
@@ -20,12 +21,7 @@ classdef ProfileIO
 %  
 % Output
 %
-%     PIO      ProfileIO instance (ProfileIO)
-%
-% Example 1
-%
-%     % Create a ProfileIO instance
-%     PIO = ProfileIO
+%     None
 %
 % See also: Profile
 %
@@ -36,21 +32,16 @@ classdef ProfileIO
 % Author: R. Guibert
 % Date: 12/04/2025
 
-    methods
-        %% Constructor
-        function PIO = ProfileIO
-
-        end
-
+    methods (Static)
         %% Main functions
-        [P, h] = read(PIO, filename)
-        write(PIO, P, filename)
+        [P, h] = read(filename)
+        write(P, filename)
 
         %% Specific reading functions
-        [P, h] = read_pro(SIO, filename)
+        [P, h] = read_pro(filename)
 
         %% Specific writing functions
-        write_pro(PIO, P, filename)
+        write_pro(P, filename)
 
     end
 end

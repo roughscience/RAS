@@ -1,9 +1,9 @@
-function S = write_sur(SIO, S, filename)
+function S = write_sur(S, filename)
 % write_sur - Write data into a Digital Surf .sur file
 %
 % Syntax
 %
-%     write_sur(SIO, S, filename)
+%     write_sur(S, filename)
 %
 % Description
 %
@@ -11,7 +11,6 @@ function S = write_sur(SIO, S, filename)
 %
 % Input arguments
 %
-%     SIO      SurfaceIO instance (SurfaceIO)
 %     S        Surface instance (Surface)
 %     filename string
 %
@@ -29,7 +28,7 @@ function S = write_sur(SIO, S, filename)
 %     S = Surface(512);
 %     S.Z = rand(512);
 %     filename = "sandblasting.sur"
-%     SIO.write(S, filename);
+%     SurfaceIO.write_sur(S, filename);
 %
 % See also: Surface, write
 %
@@ -41,7 +40,6 @@ function S = write_sur(SIO, S, filename)
 % Date: 29/03/2025
 
 arguments
-    SIO SurfaceIO
     S Surface
     filename string 
 end
@@ -62,12 +60,10 @@ Swrite.Z = S.Z ./ 1000;
 Swrite.File = char(S.File);
 
 %% Core .sur file writing
-
 % Get filename without extension
 [~, File] = fileparts(char(filename));
 
 %% Write uncompressed binary Surf file.
-
 % Prepare Z data
 Zint = Swrite.Z' / Swrite.dz;
 Zint = round(Zint(:));
@@ -75,6 +71,7 @@ ind = isnan(Zint);
 zMin = min(Zint);
 zMax = max(Zint);
 Zint(ind) = zMin - 2;
+
 % Write beginning of file header
 fid = fopen(filename, 'w');
 signature = 'DIGITAL SURF';
@@ -101,11 +98,14 @@ Wsize = char(ones(1, 4) * 32);
 fwrite(fid, Wsize,'char');
 pointsFmt = 32;
 fwrite(fid, pointsFmt, 'int16');
+
 % Write zMin, zMax, xPoints, yPoints, totalNumberOfPoints
 fwrite(fid, [zMin, zMax, Swrite.Nx, Swrite.Ny, Swrite.Nx * Swrite.Ny], ...
     'int32');
+
 % Write xSpacing, ySpacing, zSpacing
 fwrite(fid, [Swrite.dx, Swrite.dy, Swrite.dz], 'float32');
+
 % Write x, y, z name - x, y, z step units - x, y, z length units
 % (same as step)
 xName = ['X' char(ones(1, 15) * 32)];
@@ -121,29 +121,41 @@ fwrite(fid,[xName, yName, zName, xStepUnit, yStepUnit, zStepUnit, ...
    xStepUnit, yStepUnit, zStepUnit], 'char');
 xyzUnitRatio = [1, 1, 1];
 fwrite(fid, xyzUnitRatio, 'float32');
+
 % Write imprint, inverted, levelled
 fwrite(fid, [0, 0, 0], 'int16');
+
 % Write obsolete blank
 fwrite(fid, char(zeros(1,12)), 'char');
+
 % Write time and date block
 fwrite(fid,[0, 0, 0, 0, 0, 0, 0], 'int16');
 fwrite(fid, 0, 'float32');
+
 % Write obsolete 10 bytes for uncompressed data
 fwrite(fid, char(ones(1, 10) * 32), 'char');
+
 % Write comment and private size
 fwrite(fid, [0, 0], 'int16');
-% Write 128 bytes useable by the client.
+
+% Write 128 bytes useable by the client
 fwrite(fid, char(ones(1, 128) * 32), 'char');
+
 % Write x, y, z offsets
 fwrite(fid, [S.x0, S.y0, 0], 'float32');
+
 % Write series block (not used)
 fwrite(fid, [0, 0], 'float32');
+
 % Write 2 times 13 char
 fwrite(fid, char(ones(1, 13) * 32), 'char');
 fwrite(fid, char(ones(1, 13) * 32), 'char');
+
 % No comment or private area (size is 0)
+
 % Write Z data
 fwrite(fid, Zint, 'int32');
+
 % Close file
 fclose(fid);
 

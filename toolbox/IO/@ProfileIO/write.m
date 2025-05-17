@@ -1,9 +1,9 @@
-function P = write(PIO, P, filename)
+function P = write(P, filename)
 % write - Write data into a profile topography file
 %
 % Syntax
 %
-%     write(PIO, P, filename)
+%     write(P, filename)
 %
 % Description
 %
@@ -11,7 +11,6 @@ function P = write(PIO, P, filename)
 %
 % Input arguments
 %
-%     PIO      ProfileIO instance (ProfileIO)
 %     P        Profile instance (Profile)
 %     filename string
 %
@@ -29,7 +28,7 @@ function P = write(PIO, P, filename)
 %     P = Profile(512);
 %     P.Z = rand(512,1);
 %     filename = "skin.pro"
-%     PIO.write(P, filename);
+%     ProfileIO.write(P, filename);
 %
 % See also: Profile, write_pro
 %
@@ -41,7 +40,6 @@ function P = write(PIO, P, filename)
 % Date: 12/04/2025
 
 arguments
-    PIO ProfileIO
     P Profile
     filename string 
 end
@@ -54,7 +52,8 @@ extension = string(lower(nameSplit{end}));
 switch extension
     case "pro"
         % Write data in a Digital Surf .pro file
-        P = PIO.write_pro(P, filename);
+        P = ProfileIO.write_pro(P, filename);
+
     otherwise
         % Raise error if used file format is not supported
         error("File format not supported for writing");

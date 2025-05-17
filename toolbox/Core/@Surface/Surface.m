@@ -74,8 +74,7 @@ classdef Surface < Studiable3D
                 % input is a file name
                 if ischar(varargin{1}) || isstring(varargin{1})
                     filename = varargin{1};
-                    SIO = SurfaceIO();
-                    S = SIO.read(filename);
+                    S = SurfaceIO.read(filename);
 
                 % Create an empty Surface instance if input is size  
                 elseif isnumeric(varargin{1})

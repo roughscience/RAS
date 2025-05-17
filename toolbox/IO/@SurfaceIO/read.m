@@ -1,4 +1,4 @@
-function [S, h] = read(SIO, filename)
+function [S, h] = read(filename)
 % read - Read data from a surface topography file
 %
 % Syntax
@@ -27,13 +27,13 @@ function [S, h] = read(SIO, filename)
 %
 %     % Read a Digital Surf .sur file
 %     filename = "sandblasting.sur"
-%     S = SIO.read(filename);
+%     S = SurfaceIO.read(filename);
 %
 % Example 2
 %
 %     % Read an Alicona .al3d file
 %     filename = "steelsurface.al3d"
-%     S = SIO.read(filename);
+%     S = SurfaceIO.read(filename);
 %
 % See also: Surface, read_sur
 %
@@ -45,7 +45,6 @@ function [S, h] = read(SIO, filename)
 % Date: 29/03/2025
 
 arguments
-    SIO SurfaceIO
     filename string {mustBeFile} 
 end
 
@@ -57,23 +56,23 @@ extension = string(lower(nameSplit{end}));
 switch extension
     case "sur"
         % Read Digital Surf .sur file
-        [S, h] = SIO.read_sur(filename);
+        [S, h] = SurfaceIO.read_sur(filename);
 
     case "dat"
         % Read Zygo .dat file
-        [S, h] = SIO.read_zygodat(filename);
+        [S, h] = SurfaceIO.read_zygodat(filename);
 
     case "al3d"
         % Read Alicona .al3D file
-        [S, h] = SIO.read_al3d(filename);
+        [S, h] = SurfaceIO.read_al3d(filename);
 
     case "opd"
         % Read Bruker .opd file
-        [S, h] = SIO.read_opd(filename);
+        [S, h] = SurfaceIO.read_opd(filename);
 
     % case "txt"
     %     % Read .txt file
-    %     [S, h] = SIO.read_txt(filename);
+    %     [S, h] = SurfaceIO.read_txt(filename);
         
     otherwise
         % Raise error if used file format is not supported

@@ -1,5 +1,6 @@
-classdef AutoStudiableIO
-% AutoStudiableIO - Create AutoStudiableIO instance
+classdef (Abstract) AutoStudiableIO
+% AutoStudiableIO - Provide methods for topography file reading and
+% writing
 %
 % Syntax
 %
@@ -7,8 +8,8 @@ classdef AutoStudiableIO
 %
 % Description
 %
-%     AutoStudiableIO creates an interface that can detect file formats
-%     and read studiable files
+%     AutoStudiableIO provides methods that can read and write
+%     topography files
 %
 % Input arguments
 %
@@ -20,12 +21,7 @@ classdef AutoStudiableIO
 %  
 % Output
 %
-%     ASIO      AutoStudiableIO instance (AutoStudiableIO)
-%
-% Example 1
-%
-%     % Create a AutoStudiableIO instance
-%     ASIO = AutoStudiableIO();
+%     None
 %
 % See also: Surface, Profile
 %
@@ -36,14 +32,9 @@ classdef AutoStudiableIO
 % Author: R. Guibert
 % Date: 29/04/2025
 
-    methods
-        %% Constructor
-        function ASIO = AutoStudiableIO
-
-        end
-
+    methods (Static)
         %% Main functions
-        [S, h] = read(ASIO, filename)
+        [S, h] = read(filename)
 
     end
 end

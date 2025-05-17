@@ -1,9 +1,9 @@
-function [S, h] = read_opd(SIO, filename, options)
+function [S, h] = read_opd(filename, options)
 % read_opd - Read data from a Bruker .opd file
 %
 % Syntax
 %
-%     [S, h] = read_opd(SIO, filename, options)
+%     [S, h] = read_opd(filename, options)
 %
 % Description
 %
@@ -12,7 +12,6 @@ function [S, h] = read_opd(SIO, filename, options)
 %
 % Input arguments
 %
-%     SIO      SurfaceIO instance (SurfaceIO)
 %     filename String
 %
 % Parameter name/value pairs   {default}
@@ -29,7 +28,7 @@ function [S, h] = read_opd(SIO, filename, options)
 %
 %     % Read a Bruker .opd file
 %     filename = "sandblasting.opd"
-%     S = SIO.read_opd(filename);
+%     S = SurfaceIO.read_opd(filename);
 %
 % See also: Surface, read
 %
@@ -41,7 +40,6 @@ function [S, h] = read_opd(SIO, filename, options)
 % Date: 17/05/2025
 
 arguments
-    SIO SurfaceIO
     filename string {mustBeFile}
     options.badPixelValue = NaN;
     options.scaleByWavelength = true;

@@ -1,9 +1,9 @@
-function [S, h] = read_zygodat(SIO, filename)
+function [S, h] = read_zygodat(filename)
 % read_zygodat - Read data from a Zygo .dat file
 %
 % Syntax
 %
-%     [S, h] = read_zygodat(SIO, filename)
+%     [S, h] = read_zygodat(filename)
 %
 % Description
 %
@@ -12,7 +12,6 @@ function [S, h] = read_zygodat(SIO, filename)
 %
 % Input arguments
 %
-%     SIO      SurfaceIO instance (SurfaceIO)
 %     filename string
 %
 % Parameter name/value pairs   {default}
@@ -28,7 +27,7 @@ function [S, h] = read_zygodat(SIO, filename)
 %
 %     % Read a Digital Surf .sur file
 %     filename = "sandblasting.dat"
-%     S = SIO.read_zygodat(filename);
+%     S = SurfaceIO.read_zygodat(filename);
 %
 % See also: Surface, read
 %
@@ -40,7 +39,6 @@ function [S, h] = read_zygodat(SIO, filename)
 % Date: 31/03/2025
 
 arguments
-    SIO SurfaceIO
     filename string {mustBeFile} 
 end
 

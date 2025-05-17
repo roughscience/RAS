@@ -1,9 +1,9 @@
-function [P, h] = read(PIO, filename)
+function [P, h] = read(filename)
 % read - Read data from a profile topography file
 %
 % Syntax
 %
-%     [P, h] = read(PIO, filename)
+%     [P, h] = read(filename)
 %
 % Description
 %
@@ -12,7 +12,6 @@ function [P, h] = read(PIO, filename)
 %
 % Input arguments
 %
-%     PIO      ProfileIO instance (ProfileIO)
 %     filename string
 %
 % Parameter name/value pairs   {default}
@@ -28,7 +27,7 @@ function [P, h] = read(PIO, filename)
 %
 %     % Read a Digital Surf .pro file
 %     filename = "skin.pro"
-%     P = PIO.read(filename);
+%     P = ProfileIO.read(filename);
 %
 % See also: Surface, read_sur
 %
@@ -40,7 +39,6 @@ function [P, h] = read(PIO, filename)
 % Date: 29/03/2025
 
 arguments
-    PIO ProfileIO
     filename string {mustBeFile} 
 end
 
@@ -52,7 +50,8 @@ extension = string(lower(nameSplit{end}));
 switch extension
     case "pro"
         % Read Digital Surf .pro file
-        [P, h] = PIO.read_pro(filename);
+        [P, h] = ProfileIO.read_pro(filename);
+        
     otherwise
         % Raise error if used file format is not supported
         error("File format not supported for reading");

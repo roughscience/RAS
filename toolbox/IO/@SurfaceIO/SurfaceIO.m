@@ -1,5 +1,6 @@
-classdef SurfaceIO
-% SurfaceIO - Create SurfaceIO instance
+classdef (Abstract) SurfaceIO
+% SurfaceIO - Provide methods for surface topography file reading and
+% writing
 %
 % Syntax
 %
@@ -7,8 +8,8 @@ classdef SurfaceIO
 %
 % Description
 %
-%     SurfaceIO creates an interface that can read and write topography
-%     files
+%     SurfaceIO provides methods that can read and write surface 
+%     topography files
 %
 % Input arguments
 %
@@ -20,12 +21,7 @@ classdef SurfaceIO
 %  
 % Output
 %
-%     SIO      SurfaceIO instance (SurfaceIO)
-%
-% Example 1
-%
-%     % Create a SurfaceIO instance
-%     SIO = SurfaceIO
+%     None
 %
 % See also: Surface
 %
@@ -36,23 +32,19 @@ classdef SurfaceIO
 % Author: R. Guibert
 % Date: 29/03/2025
 
-    methods
-        %% Constructor
-        function SIO = SurfaceIO
-
-        end
-
+    methods (Static)
         %% Main functions
-        [S, h] = read(SIO, filename)
-        S = write(SIO, S, filename)
+        [S, h] = read(filename)
+        S = write(S, filename)
 
         %% Specific reading functions
-        [S, h] = read_sur(SIO, filename)
-        [S, h] = read_zygodat(SIO, filename)
-        [S, h] = read_al3d(SIO, filename)
-        [S, h] = read_opd(SIO, filename, options)
+        [S, h] = read_sur(filename)
+        [S, h] = read_zygodat(filename)
+        [S, h] = read_al3d(filename)
+        [S, h] = read_opd(filename, options)
 
         %% Specific writing functions
-        S = write_sur(SIO, S, filename)
+        S = write_sur(S, filename)
+        
     end
 end

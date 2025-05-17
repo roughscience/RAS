@@ -1,9 +1,9 @@
-function [S, h] = read_al3d(SIO, filename)
+function [S, h] = read_al3d(filename)
 % read_sur - Read data from an Alicona .al3d file
 %
 % Syntax
 %
-%     [S, h] = read_al3d(SIO, filename)
+%     [S, h] = read_al3d(filename)
 %
 % Description
 %
@@ -12,7 +12,6 @@ function [S, h] = read_al3d(SIO, filename)
 %
 % Input arguments
 %
-%     SIO      SurfaceIO instance (SurfaceIO)
 %     filename string
 %
 % Parameter name/value pairs   {default}
@@ -28,19 +27,18 @@ function [S, h] = read_al3d(SIO, filename)
 %
 %     % Read an Alicona .al3d file
 %     filename = "sandblasting.al3d"
-%     S = SIO.read_al3d(filename);
+%     S = SurfaceIO.read_al3d(filename);
 %
 % See also: Surface, read
 %
 % References: 
 %
-%     Work from Martin Baiker
+%     Martin Baiker's work
 %
 % Author: R. Guibert
 % Date: 19/04/2025
 
 arguments
-    SIO SurfaceIO
     filename string {mustBeFile} 
 end
 
@@ -48,7 +46,7 @@ end
 pathname = fileparts(filename);
 fid = fopen(filename, 'r');
 
-h = struct;
+% Initialize structure
 h = struct;
 
 %% Read the header
@@ -151,13 +149,14 @@ if h.TextureImageOffset > 0
     end
 
     fseek(fid, 0, 'eof');
-    cols    = (ftell(fid) - h.TextureImageOffset)./(amount_of_planes * rows); 
+    cols    = (ftell(fid) - h.TextureImageOffset) ./ ...
+        amount_of_planes * rows); 
 
     fseek(fid, h.TextureImageOffset, 'bof');
     texture_data        = zeros(cols, rows, amount_of_planes, 'uint8');
     for plane = 1:1:amount_of_planes
-        texture_data(:,:,plane) = reshape(fread(fid, cols * rows, 'uint8'), ...
-                                          cols, rows);
+        texture_data(:,:,plane) = reshape(...
+            fread(fid, cols * rows, 'uint8'), cols, rows);
     end                       
 
     texture_data        = texture_data(1:end-(cols - ...

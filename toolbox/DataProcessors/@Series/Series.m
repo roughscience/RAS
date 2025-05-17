@@ -64,9 +64,8 @@ classdef Series
                     SE.data = {input};
 
                 elseif isa(input, "string") || isa(input, "char")
-                    ASIO = AutoStudiableIO();
-                    SE.data = cellfun(@(x) ASIO.read(x), input, ...
-                        'UniformOutput', false);
+                    SE.data = cellfun(@(x) AutoStudiableIO.read(x), ...
+                        input, 'UniformOutput', false);
                 end
 
             end

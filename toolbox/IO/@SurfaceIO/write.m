@@ -1,9 +1,9 @@
-function S = write(SIO, S, filename)
+function S = write(S, filename)
 % write - Write data into a surface topography file
 %
 % Syntax
 %
-%     write(SIO, S, filename)
+%     write(S, filename)
 %
 % Description
 %
@@ -11,7 +11,6 @@ function S = write(SIO, S, filename)
 %
 % Input arguments
 %
-%     SIO      SurfaceIO instance (SurfaceIO)
 %     S        Surface instance (Surface)
 %     filename string
 %
@@ -29,7 +28,7 @@ function S = write(SIO, S, filename)
 %     S = Surface(512);
 %     S.Z = rand(512);
 %     filename = "sandblasting.sur"
-%     SIO.write(S, filename);
+%     SurfaceIO.write(S, filename);
 %
 % See also: Surface, write_sur
 %
@@ -41,7 +40,6 @@ function S = write(SIO, S, filename)
 % Date: 29/03/2025
 
 arguments
-    SIO SurfaceIO
     S Surface
     filename string 
 end
@@ -54,7 +52,7 @@ extension = string(lower(nameSplit{end}));
 switch extension
     case "sur"
         % Write data in a Digital Surf .sur file
-        S = SIO.write_sur(S, filename);
+        S = SurfaceIO.write_sur(S, filename);
     otherwise
         % Raise error if used file format is not supported
         error("File format not supported for writing");

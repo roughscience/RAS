@@ -1,9 +1,9 @@
-function [P, h] = read_pro(PIO, filename)
+function [P, h] = read_pro(filename)
 % read_pro - Read data from a Digital Surf .pro file
 %
 % Syntax
 %
-%     [P, h] = read_pro(PIO, filename)
+%     [P, h] = read_pro(filename)
 %
 % Description
 %
@@ -12,7 +12,6 @@ function [P, h] = read_pro(PIO, filename)
 %
 % Input arguments
 %
-%     PIO      ProfileIO instance (ProfileIO)
 %     filename string
 %
 % Parameter name/value pairs   {default}
@@ -28,7 +27,7 @@ function [P, h] = read_pro(PIO, filename)
 %
 %     % Read a Digital Surf .sur file
 %     filename = "skin.pro"
-%     P = PIO.read_pro(filename);
+%     P = ProfileIO.read_pro(filename);
 %
 % See also: Profile, read
 %
@@ -40,7 +39,6 @@ function [P, h] = read_pro(PIO, filename)
 % Date: 12/04/2025
 
 arguments
-    PIO ProfileIO
     filename string {mustBeFile} 
 end
 

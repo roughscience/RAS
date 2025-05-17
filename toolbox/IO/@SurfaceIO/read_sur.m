@@ -1,9 +1,9 @@
-function [S, h] = read_sur(SIO, filename)
+function [S, h] = read_sur(filename)
 % read_sur - Read data from a Digital Surf .sur file
 %
 % Syntax
 %
-%     [S, h] = read_sur(SIO, filename)
+%     [S, h] = read_sur(filename)
 %
 % Description
 %
@@ -12,7 +12,6 @@ function [S, h] = read_sur(SIO, filename)
 %
 % Input arguments
 %
-%     SIO      SurfaceIO instance (SurfaceIO)
 %     filename string
 %
 % Parameter name/value pairs   {default}
@@ -28,7 +27,7 @@ function [S, h] = read_sur(SIO, filename)
 %
 %     % Read a Digital Surf .sur file
 %     filename = "sandblasting.sur"
-%     S = SIO.read_sur(filename);
+%     S = SurfaceIO.read_sur(filename);
 %
 % See also: Surface, read
 %
@@ -40,7 +39,6 @@ function [S, h] = read_sur(SIO, filename)
 % Date: 29/03/2025
 
 arguments
-    SIO SurfaceIO
     filename string {mustBeFile} 
 end
 
