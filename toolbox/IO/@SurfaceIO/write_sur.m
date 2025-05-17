@@ -48,6 +48,8 @@ end
 Swrite = S;
 
 % Convert values from µm to mm for file writing
+Swrite.x0 = S.x0 ./ 1000;
+Swrite.y0 = S.y0 ./ 1000;
 Swrite.dx = S.dx ./ 1000;
 Swrite.dy = S.dy ./ 1000;
 Swrite.dz = S.dz ./ 1000;
@@ -142,7 +144,7 @@ fwrite(fid, [0, 0], 'int16');
 fwrite(fid, char(ones(1, 128) * 32), 'char');
 
 % Write x, y, z offsets
-fwrite(fid, [S.x0, S.y0, 0], 'float32');
+fwrite(fid, [Swrite.x0, Swrite.y0, 0], 'float32');
 
 % Write series block (not used)
 fwrite(fid, [0, 0], 'float32');
