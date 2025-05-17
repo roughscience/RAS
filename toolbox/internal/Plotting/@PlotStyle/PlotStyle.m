@@ -1,4 +1,5 @@
 classdef (Abstract) PlotStyle
+    
 
     properties
         FontName

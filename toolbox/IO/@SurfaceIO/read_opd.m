@@ -23,6 +23,7 @@ function [S, h] = read_opd(SIO, filename, options)
 % Output
 %
 %     S      Surface instance (Surface)
+%     h      Structure
 %
 % Example 1
 %

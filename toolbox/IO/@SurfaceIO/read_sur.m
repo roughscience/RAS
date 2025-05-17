@@ -22,6 +22,7 @@ function [S, h] = read_sur(SIO, filename)
 % Output
 %
 %     S      Surface instance (Surface)
+%     h      Structure
 %
 % Example 1
 %

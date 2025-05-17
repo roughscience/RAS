@@ -1,4 +1,40 @@
 function h = plot(S)
+% plot - Plot a 3D surface from a Studiable3D instance
+%
+% Syntax
+%
+%     h = plot(S)
+%
+% Description
+%
+%     plot plots a 3D surface from a Studiable3D instance
+%
+% Input arguments
+%
+%     S        Studiable3D instance (Studiable3D)
+%
+% Parameter name/value pairs   {default}
+% 
+%     None
+%  
+% Output
+%
+%     h     Plot handle
+%
+% Example 1
+%
+%     % Plot a Surface instance
+%     S = Surface("Abrasion.sur");
+%     S.plot();
+%
+% See also: Studiable3D, Surface
+%
+% References: 
+%
+%     None
+%
+% Author: R. Guibert
+% Date: 17/05/2025
 
 arguments
     S Studiable3D

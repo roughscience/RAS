@@ -22,6 +22,7 @@ function [P, h] = read_pro(PIO, filename)
 % Output
 %
 %     P      Profile instance (Profile)
+%     h      Structure
 %
 % Example 1
 %

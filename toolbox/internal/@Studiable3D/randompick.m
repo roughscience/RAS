@@ -7,7 +7,7 @@ function S = randompick(S, npick, length, options)
 %
 % Description
 %
-%     randompick randomly picks sub-regions from a Studiable3D instance.
+%     randompick randomly picks sub-regions from a Studiable3D instance
 %
 % Input arguments
 %

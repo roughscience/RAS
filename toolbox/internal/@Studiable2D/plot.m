@@ -1,4 +1,40 @@
 function h = plot(P)
+% plot - Plot data from a Studiable2D instance
+%
+% Syntax
+%
+%     h = plot(P)
+%
+% Description
+%
+%     plot plots data from a Studiable2D instance
+%
+% Input arguments
+%
+%     P        Studiable2D instance (Studiable2D)
+%
+% Parameter name/value pairs   {default}
+% 
+%     None
+%  
+% Output
+%
+%     h     Plot handle
+%
+% Example 1
+%
+%     % Plot a Surface instance
+%     P = Profile("skin.pro");
+%     P.plot();
+%
+% See also: Studiable2D, Profile
+%
+% References: 
+%
+%     None
+%
+% Author: R. Guibert
+% Date: 17/05/2025
 
 arguments
     P Studiable2D
