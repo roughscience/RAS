@@ -150,7 +150,7 @@ if h.TextureImageOffset > 0
 
     fseek(fid, 0, 'eof');
     cols    = (ftell(fid) - h.TextureImageOffset) ./ ...
-        amount_of_planes * rows); 
+        amount_of_planes * rows; 
 
     fseek(fid, h.TextureImageOffset, 'bof');
     texture_data        = zeros(cols, rows, amount_of_planes, 'uint8');
