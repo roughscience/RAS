@@ -62,7 +62,7 @@ derived</param.exclude.filters>
     <param.required.addons />
     <param.matlab.project.id>e32e6e61-9d7f-44c4-963d-a11eca92820b</param.matlab.project.id>
     <param.matlab.project.name>RAS</param.matlab.project.name>
-    <param.release.start>R2019a</param.release.start>
+    <param.release.start>R2019b</param.release.start>
     <param.release.end>latest</param.release.end>
     <param.release.current.only>false</param.release.current.only>
     <param.compatiblity.windows>true</param.compatiblity.windows>
