@@ -40,9 +40,6 @@ function B = run(B, func, varargin)
 % Author: R. Guibert
 % Date: 29/04/2025
 
-% Initialize an AutoStudiable instance
-ASIO = AutoStudiableIO();
-
 % Determine number of files to process
 nFiles = numel(B.files);
 
@@ -53,7 +50,7 @@ for ii = 1:nFiles
     disp("Processing file " + ii + "/" + nFiles + ": " + filename + "...");
 
     % Read data from file
-    data = ASIO.read(filename);
+    data = AutoStudiableIO.read(filename);
 
     % Apply function to the imported data
     func(data, varargin{:});

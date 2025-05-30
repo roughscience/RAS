@@ -43,8 +43,5 @@ elseif nargin == 1
     
 end
 
-% Create a SurfaceIO instance
-SIO = SurfaceIO();
-
 % Write Surface instance into file
-S = SIO.write(S, filename);
+S = SurfaceIO.write(S, filename);
