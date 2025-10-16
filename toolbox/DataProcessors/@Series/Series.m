@@ -64,8 +64,13 @@ classdef Series
                     SE.data = {input};
 
                 elseif isa(input, "string") || isa(input, "char")
-                    SE.data = cellfun(@(x) AutoStudiableIO.read(x), ...
-                        input, 'UniformOutput', false);
+                    files = FileSystem(input).files;
+                    SE.data = arrayfun(@(x) AutoStudiableIO.read(x), ...
+                        files, 'UniformOutput', false);
+
+                elseif isa(input, "FileSystem")
+                    SE.data = arrayfun(@(x) AutoStudiableIO.read(x), ...
+                        input.files, 'UniformOutput', false);
                 end
 
             end
