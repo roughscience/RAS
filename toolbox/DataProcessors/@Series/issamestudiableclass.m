@@ -40,8 +40,8 @@ function result = issamestudiableclass(SE)
 % Author: R. Guibert
 % Date: 17/10/2025
 
-% Get class of all Studiable instances
-classes = SE.getstudiableclass;
+% Get classes of all Studiable instances
+classes = SE.getstudiableclass();
 
 % Check if all Studiable instances shares the same class
 result = all(ismember(classes, classes(1)));

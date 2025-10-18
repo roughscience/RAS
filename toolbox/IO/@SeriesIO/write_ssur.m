@@ -51,29 +51,35 @@ end
 nStudiables = SE.getstudiablenumber();
 importLimitMountains = 32767;
 
+% Check a Studiable instance is in the Series instance
+if nStudiables < 1
+    error("No Studiable instance in the Series instance.");
+
+end
+
 % Check if MountainsMap can import all studiables
 if nStudiables > importLimitMountains
     warning("Number of studiables to save into the series file: " ...
         + nStudiables ...
         + " studiables is too high. MountainsMap only reads the first " ...
         + importLimitMountains ...
-        + " studiables in the series");
+        + " studiables in the series.");
 
 end
 
 % Check if studiables are instances of the same class
 if ~SE.issamestudiableclass()
     error("All studiables must have the same class " ...
-        + "to be written into a file");
+        + "to be written into a file.");
 
 end
 
 % Check if all studiable instances have the same size
-% if ~SE.issamestudiablesize()
-%     error("All studiables must have the same size " ...
-%         + "to be written into a file");
-% 
-% end
+if ~SE.issamestudiablesize()
+    error("All studiables must have the same size " ...
+        + "to be written into a file.");
+
+end
 
 % Get filename without extension
 [~, File] = fileparts(char(filename));

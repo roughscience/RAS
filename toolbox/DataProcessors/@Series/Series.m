@@ -102,6 +102,8 @@ classdef Series
         nStudiable = getnumberstudiable(SE)
         studiableClasses = getstudiableclass(SE)
         result = issamestudiableclass(SE)
+        studiableSizes = getstudiablesize(SE)
+        result = issamestudiablesize(SE)
 
     end
 

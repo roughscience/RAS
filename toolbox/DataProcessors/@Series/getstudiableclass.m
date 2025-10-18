@@ -25,7 +25,7 @@ function studiableClasses = getstudiableclass(SE)
 %
 % Example 1
 %
-%     % Write all Studiable instances from a Series instance
+%     % Get class of all Studiable instances from a Series instance
 %     S = Surface(512);
 %     S.Z = rand(512);
 %     SE = Series(S);
@@ -57,7 +57,7 @@ for ii = 1:numel(SE.data)
             if isa(currentObj.data{jj}, "Studiable")
                 % Apply function to the Studiable instance
                 studiableClasses =  [studiableClasses; ...
-                    class(SE.data{ii})];
+                    class(currentObj.data{ii})];
 
             % Check if data are a Series instance
             elseif isa(currentObj.data{jj}, "Series")
