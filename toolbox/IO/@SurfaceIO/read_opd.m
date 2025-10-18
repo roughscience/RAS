@@ -54,7 +54,7 @@ h.signature = fread(fid, 2, "char");
 
 % Read directory
 blockSize = 24;
-BPF = 1e38;
+BPF = 1e+38;
 directory = readblock(fid);
 
 if ~strcmp(directory.name, 'Directory')
@@ -100,18 +100,19 @@ for ii = 1:nBlocks - 1
             % Get precision
             [precision, phaseSize] = getprecision(fid);
 
-            % If array is large, wait for optimized method
-            if rows * columns > 1E6
-                fIdx = ftell(fid);
-                rows1 = rows;
-                cols1 = columns;
-                prec1 = precision;
-            
-            % Else, read all data in the current array directly
-            else
-                tempArray = fread(fid, [cols rows], prec);
-                
-            end
+            % To be reworked
+            % % If array is large, wait for optimized method
+            % if rows * columns > 1E6
+            %     fIdx = ftell(fid);
+            %     rows1 = rows;
+            %     cols1 = columns;
+            %     prec1 = precision;
+            % 
+            % % Else, read all data in the current array directly
+            % else
+            tempArray = fread(fid, [columns rows], precision);
+            fIdx = 0;
+            % end
         
         % If data are metadata "Wavelength", get value
         case 'Wavelength'
@@ -152,7 +153,7 @@ for ii = 1:nBlocks - 1
                     columns = fread(fid, 1, "short");
                     elementSize = fread(fid, 1, "short");
                     
-                    fseek(fid,rows .* columns .* elementSize, "cof");
+                    fseek(fid, rows .* columns .* elementSize, "cof");
                     
                 otherwise
                     fseek(fid, blocks(ii).length, "cof");
@@ -181,30 +182,32 @@ else
     
 end
 
-% If optimize method is asked
-if fIdx > 0
-    if fseek(fid, fIdx, "bof") == 0
-        % Preallocate array
-        array = ones(cols1, rows1) .* options.badPixelValue;
-        for ii = 1:rows1
-            % Get arrayvalue line by line
-            col = flipud(fread(fid, [cols1 1], prec1));
-
-            % Scale accepted value in array
-            idxGoodValues = col < badValue;
-            array(idxGoodValues, ii) = col(idxGoodValues) * scale;
-            
-        end
-        
-    end
-
-else
-    % Scale accepted value in array
-    idxGoodValues = tempArray < badValue;
-    tempArray(idxGoodValues) = tempArray(idxGoodValues) * scale;
-    array = flipud(tempArray, 1);
+% To be reworked
+% % If optimize method is asked
+% if fIdx > 0
+%     if fseek(fid, fIdx, "bof") == 0
+%         % Preallocate array
+%         array = ones(cols1, rows1) .* options.badPixelValue;
+%         for ii = 1:rows1
+%             % Get arrayvalue line by line
+%             col = flipud(fread(fid, [cols1 1], prec1));
+% 
+%             % Scale accepted value in array
+%             idxGoodValues = col < badValue;
+%             array(idxGoodValues, ii) = col(idxGoodValues) * scale;
+% 
+%         end
+% 
+%     end
+% 
+% else
+% Scale accepted value in array
+idxGoodValues = tempArray < badValue;
+tempArray(idxGoodValues) = tempArray(idxGoodValues) * scale;
+tempArray(~idxGoodValues) = options.badPixelValue;
+array = flipud(tempArray);
     
-end
+% end
 
 % Close file
 fclose(fid);
@@ -225,6 +228,7 @@ S.Ny = arraySize(1);
 S.y0 = 0;
 S.dy = h.aspect * h.pixelSize;
 S.Yunit = "µm";
+S.Z = array;
 S.Z = 1E-3 * array;
 S.dz = (max(S.Z, [], 'all', 'omitnan') ...
         - min(S.Z, [], 'all', 'omitnan')) ...
