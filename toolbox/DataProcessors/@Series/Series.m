@@ -59,15 +59,19 @@ classdef Series
     methods
         function SE = Series(varargin)
             if nargin > 0
+                % Create a Series instance from a Series or a Studiable
+                % instance
                 input = varargin{1};
                 if isa(input, "Studiable") || isa(input, "Series")
                     SE.data = {input};
 
+                % Create a Series instance from filenames
                 elseif isa(input, "string") || isa(input, "char")
                     files = FileSystem(input).files;
                     SE.data = arrayfun(@(x) AutoStudiableIO.read(x), ...
                         files, 'UniformOutput', false);
-
+                
+                % Create a Series instance from a FileSystem instance
                 elseif isa(input, "FileSystem")
                     SE.data = arrayfun(@(x) AutoStudiableIO.read(x), ...
                         input.files, 'UniformOutput', false);
@@ -92,6 +96,12 @@ classdef Series
 
         %% Data read and write
         SE = write(SE, varargin)
+        SE = writestudiable(SE, varargin)
+
+        %% Series information
+        nStudiable = getnumberstudiable(SE)
+        studiableClasses = getstudiableclass(SE)
+        result = issamestudiableclass(SE)
 
     end
 

@@ -27,7 +27,7 @@ function S  = write(S, varargin)
 %     % Write a Surface instance S into a Digital Surf .sur file
 %     S = Surface(512);
 %     S.Z = rand(512);
-%     filename = sandblasting.sur
+%     filename = "sandblasting.sur"
 %     S.write(filename);
 %
 % See also: Surface, write_sur
