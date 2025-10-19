@@ -41,7 +41,8 @@ arguments
 end
 
 % Compute Sa
-parameters.Sa = mean(abs(S.Z), 'all', 'omitnan');
+parameters.Sa = mean(abs(S.Z - mean(S.Z, 'all', 'omitnan')), ...
+    'all', 'omitnan');
 
 % Compute Sp
 parameters.Sp = abs(max(S.Z, [], 'all', 'omitnan'));
