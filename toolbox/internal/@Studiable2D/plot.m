@@ -56,6 +56,9 @@ h.LineWidth = 1.5;
 xlabel(P.Xunit);
 ylabel(P.Zunit);
 
+% Set X-axis limit
+xlim([0 P.dx*(P.Nx - 1)]);
+
 % Display axis ticks
 ha.TickDir = "out";
 ha.XMinorTick = "on";
