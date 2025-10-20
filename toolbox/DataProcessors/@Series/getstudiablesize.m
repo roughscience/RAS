@@ -29,7 +29,7 @@ function studiableSizes = getstudiablesize(SE)
 %     S = Surface(512);
 %     S.Z = rand(512);
 %     SE = Series(S);
-%     studiableClasses = SE.getstudiableclass();
+%     studiableSizes = SE.getstudiablesize();
 %
 % See also: Series
 %

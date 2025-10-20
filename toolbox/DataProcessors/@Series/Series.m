@@ -104,7 +104,14 @@ classdef Series
         result = issamestudiableclass(SE)
         studiableSizes = getstudiablesize(SE)
         result = issamestudiablesize(SE)
+        S = getstudiabletemplate(SE)
 
+        %% Data transformation
+        T = toTensor(SE)
+
+        %% Metrology
+        S = uncertainties(SE)
+        
     end
 
 end
