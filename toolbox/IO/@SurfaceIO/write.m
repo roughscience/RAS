@@ -53,6 +53,11 @@ switch extension
     case "sur"
         % Write data in a Digital Surf .sur file
         S = SurfaceIO.write_sur(S, filename);
+
+    case "stl"
+        % Write data in a .stl file
+        S = SurfaceIO.write_stl(S, filename);
+
     otherwise
         % Raise error if used file format is not supported
         error("File format not supported for writing");

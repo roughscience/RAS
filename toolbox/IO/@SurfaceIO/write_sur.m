@@ -65,7 +65,7 @@ Swrite.File = char(S.File);
 % Get filename without extension
 [~, File] = fileparts(char(filename));
 
-%% Write uncompressed binary Surf file.
+%% Write uncompressed binary Surf file
 % Prepare Z data
 Zint = Swrite.Z' / Swrite.dz;
 Zint = round(Zint(:));

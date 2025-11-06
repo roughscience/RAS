@@ -45,6 +45,7 @@ classdef (Abstract) SurfaceIO
 
         %% Specific writing functions
         S = write_sur(S, filename)
+        S = write_stl(S, filename, fileformat)
         
     end
 end
