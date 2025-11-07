@@ -7,7 +7,7 @@ function S = write_sur(S, filename)
 %
 % Description
 %
-%     write writes a Surface instance into a Digital Surf .sur file
+%     write_sur writes a Surface instance into a Digital Surf .sur file
 %
 % Input arguments
 %
