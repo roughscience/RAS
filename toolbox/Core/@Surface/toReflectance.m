@@ -3,14 +3,14 @@ function R = toReflectance(S, angles, D)
 %
 % Syntax
 %
-%     R = toReflectance(S, angles, D) 
+%     R = S.toReflectance(angles, D) 
 %
 % Description
 %
 %     toReflectance computes a Reflectance instance from a Surface
 %     instance. If multiple set of angles and D are provided, toReflectance
 %     returns a Series instance containing the generated Reflectance
-%     instance
+%     instances
 %
 % Input arguments
 %
@@ -63,6 +63,7 @@ sizeD = size(D);
 if sizeAngles(1) ~= sizeD(1)
     % Raise error if false
     error("First dimensions of angles and D arguments should be equal");
+    
 end
 
 % Replace non-measured points by 0
@@ -74,6 +75,7 @@ S.Z(isnan(S.Z)) = 0;
 % Create Series if inputs first dimension is higher than 1
 if sizeAngles(1) > 1
     R = Series();
+
 end
     
 for ii=1:sizeAngles(1)
@@ -112,6 +114,7 @@ for ii=1:sizeAngles(1)
     if sizeAngles(1) > 1
         % Add Rtemp to Series
         R = R.push(Rtemp);
+
     end
 
 end
@@ -119,5 +122,6 @@ end
 if sizeAngles(1) == 1
     % Rtemp is now output
     R = Rtemp;
+
 end
 

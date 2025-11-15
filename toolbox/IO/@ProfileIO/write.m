@@ -20,7 +20,7 @@ function P = write(P, filename)
 %
 % Output
 %
-%     None
+%     P        Profile instance (Profile)
 %
 % Example 1
 %

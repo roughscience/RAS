@@ -20,7 +20,7 @@ function P = write_pro(P, filename)
 %
 % Output
 %
-%     None
+%     P        Profile instance (Profile)
 %
 % Example 1
 %

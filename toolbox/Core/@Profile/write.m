@@ -43,8 +43,5 @@ elseif nargin == 1
     
 end
 
-% Create a ProfileIO instance
-PIO = ProfileIO();
-
 % Write Profile instance into file
-P = PIO.write(P, filename);
+P = ProfileIO.write(P, filename);
