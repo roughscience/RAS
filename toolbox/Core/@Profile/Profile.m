@@ -71,11 +71,15 @@ classdef Profile < Studiable2D
                 % Create an empty Profile instance if input is size  
                 elseif isnumeric(varargin{1})
                     P.File = "";
+
                     if isscalar(varargin{1})
                         P.Nx = varargin{1};
+
                     else
                         error("First input argument must be a scalar");
+
                     end
+
                     P.x0 = 0;
                     P.dx = 1;
                     P.Xunit = "µm";
@@ -83,7 +87,9 @@ classdef Profile < Studiable2D
                     P.Z = nan(P.Nx, 1);
                     P.Zunit = "µm";
                     P.NMPpercent = 100 .* sum(isnan(P.Z), 'all') ./ P.Nx;
+
                 end
+                
             end
 
         end
@@ -92,7 +98,7 @@ classdef Profile < Studiable2D
         results = roughnessparameters(P)
 
         %% Export
-        write(P, varargin)
+        P = write(P, varargin)
 
     end
 end

@@ -14,7 +14,7 @@ function R = toReflectance(S, angles, D)
 %
 % Input arguments
 %
-%     S       Surface
+%     S       Surface instance (Surface)
 %     angles  Double
 %     D       Double
 %
@@ -24,7 +24,7 @@ function R = toReflectance(S, angles, D)
 %
 % Output
 %
-%     R      Reflectance instance (Reflectance) or Series instance 
+%     R      Reflectance instance (Reflectance) or Series instance (Series)
 %
 % Example 1
 %

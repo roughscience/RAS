@@ -35,13 +35,13 @@ classdef (Abstract) ProfileIO
     methods (Static)
         %% Main functions
         [P, h] = read(filename)
-        write(P, filename)
+        P = write(P, filename)
 
         %% Specific reading functions
         [P, h] = read_pro(filename)
 
         %% Specific writing functions
-        write_pro(P, filename)
+        P = write_pro(P, filename)
 
     end
 end

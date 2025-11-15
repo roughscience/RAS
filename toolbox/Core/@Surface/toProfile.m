@@ -13,7 +13,7 @@ function P = toProfile(S, options)
 %
 % Input arguments
 %
-%     S       Surface
+%     S       Surface instance (Surface)
 %     angles  Double
 %     D       Double
 %
@@ -23,7 +23,7 @@ function P = toProfile(S, options)
 %
 % Output
 %
-%     P      Profile instance (Profile) or Series instance 
+%     P      Profile instance (Profile) or Series instance (Series)
 %
 % Example 1
 %
