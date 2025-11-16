@@ -9,7 +9,7 @@ function [S, Sform, formCoeff] = removeform(S, order)
 %
 %     removeform removes the form of a Studiable3D instance. Form is also
 %     calculated if second output argument is asked. Regression
-%     coefficients from form can be obtained if second output argument is
+%     coefficients from form can be obtained if third output argument is
 %     asked.
 %
 % Input arguments
@@ -25,17 +25,19 @@ function [S, Sform, formCoeff] = removeform(S, order)
 %
 %     S         Studiable3D instance (Studiable3D)
 %     Sform     Studiable3D instance (Studiable3D)
-%     formCoeff Studiable3D instance (Studiable3D)
+%     formCoeff double
 %
 % Example 1
 %
-%     % Create a surface object from file
-%     S = Surface('Abrasion.sur');
+%     % Remove third order form from Surface instance
+%     S = Surface("Abrasion.sur");
+%     S2 = S.removeform(3);
 %
 % Example 2
 %
-%     % Create an empty surface object 
-%     S = Surface(512);
+%     % Remove third order form from Surface instance and get form
+%     S = Surface("Abrasion.sur");
+%     [S2, S2form, fitcoeff] = S.removeform(3);
 %
 % See also: Studiable3D, Surface
 %

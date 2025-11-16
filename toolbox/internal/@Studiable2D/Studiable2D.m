@@ -39,7 +39,7 @@ classdef (Abstract) Studiable2D < Studiable
         dx double
         Xunit string
         dz double
-        Z double
+        Z (:,1) double
         Zunit string
         NMPpercent double
     end
@@ -57,7 +57,7 @@ classdef (Abstract) Studiable2D < Studiable
         %% Profile processing
         P = fill(P)
         % P = resample(P, targetSize)
-        % [P, Pform, formCoeff] = removeform(P, order)
+        [P, Pform, formCoeff] = removeform(P, order)
         % [PLP, PHP] = gaussianfilter(P, scales)
 
         %% Plotting
