@@ -49,12 +49,13 @@ classdef Reflectance < Studiable3D
 % Date: 11/05/2025
 
     properties
-        Stheta double
-        Sphi double
-        Vtheta double
-        Vphi double
-        D double = 18
-        spread double
+        Stheta (1,1) double
+        Sphi (1,1) double
+        Vtheta (1,1) double
+        Vphi (1,1) double
+        D (1,1) double = 18
+        spread (1,1) double
+        
     end
 
     methods
