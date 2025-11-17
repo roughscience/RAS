@@ -59,8 +59,8 @@ else
     % Compute the 7-point formula to estimate slopes as per
     % the ISO 21920-2 standard
     deltaISize = P.Nx - 6;
-    deltaI = zeros(deltaISize - 6, 1); 
-    kernel = [-1 9 -45 0 45 -9 1];
+    deltaI = zeros(deltaISize - 6, 1);
+    kernel = [-1 9 -45 0 45 -9 1].';
     for ii = 4:P.Nx - 4
         subset = P.Z(ii-3:ii+3);
         deltaI(ii-3) = sum(subset .* kernel) ./ (60 .* P.dx);
@@ -68,11 +68,13 @@ else
 
     % Compute Rdq
     parameters.Rdq = sqrt((1 ./ (deltaISize)) .* sum(deltaI .* deltaI));
+
     % Convert Rdq from radians to °
     parameters.Rdq = rad2deg(parameters.Rdq);
 
     % Compute Rda
     parameters.Rda = mean(abs(deltaI));
+    
     % Convert Rda from radians to °
     parameters.Rda = rad2deg(parameters.Rda);
     
