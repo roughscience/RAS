@@ -125,5 +125,8 @@ classdef Reflectance < Studiable3D
 
         end
 
+        %% Plotting methods
+        h = show(S)
+
     end
 end
