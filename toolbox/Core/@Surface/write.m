@@ -20,7 +20,7 @@ function S  = write(S, varargin)
 %
 % Output
 %
-%     None
+%     S        Surface object (Surface)
 %
 % Example 1
 %

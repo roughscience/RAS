@@ -78,15 +78,22 @@ classdef Reflectance < Studiable3D
                 R.Zunit = "µm";
                 R.NMPpercent = 100 .* sum(isnan(R.Z), 'all') ...
                         ./ (R.Ny .* R.Nx);
+
+                % Set values specific to a Reflectance instance
+                R.Stheta = 0;
+                R.Sphi = 0;
+                R.Vtheta = 0;
+                R.Vphi = 0;
+                R.D = 18;
+                R.spread = 2^R.D ./ 2^20;
                 
             else
                 % Read data and store results in Reflance instance if
                 % input is a file name
                 if ischar(varargin{1}) || isstring(varargin{1})
-                    error("Reflectance file reading not yet implemented")
-                    % filename = varargin{1};
-                    % RIO = ReflectanceIO();
-                    % R = RIO.read(filename);
+                    % error("Reflectance file reading not yet implemented")
+                    filename = varargin{1};
+                    R = ReflectanceIO.read(filename);
 
                 % Create an empty Reflectance instance if input is size  
                 elseif isnumeric(varargin{1})
@@ -112,21 +119,25 @@ classdef Reflectance < Studiable3D
                     R.Zunit = "µm";
                     R.NMPpercent = 100 .* sum(isnan(R.Z), 'all') ...
                         ./ (R.Ny .* R.Nx);
+
+                    % Set values specific to a Reflectance instance
+                    R.Stheta = 0;
+                    R.Sphi = 0;
+                    R.Vtheta = 0;
+                    R.Vphi = 0;
+                    R.D = 18;
+                    R.spread = 2^R.D ./ 2^20;
+
                 end
             end
-
-            % Set values specific to a Reflectance instance
-            R.Stheta = 0;
-            R.Sphi = 0;
-            R.Vtheta = 0;
-            R.Vphi = 0;
-            R.D = 18;
-            R.spread = 2^R.D ./ 2^20;
 
         end
 
         %% Plotting methods
         h = show(S)
+
+        %% Export
+        R  = write(R, varargin)
 
     end
 end
