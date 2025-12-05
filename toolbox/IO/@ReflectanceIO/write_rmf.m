@@ -1,5 +1,5 @@
 function R = write_rmf(R, filename)
-% write_sur - Write data into a Digital Surf .sur file
+% write_rmf - Write data into a reflectance map file
 %
 % Syntax
 %
@@ -7,11 +7,11 @@ function R = write_rmf(R, filename)
 %
 % Description
 %
-%     write_sur writes a Surface instance into a Digital Surf .sur file
+%     write_rmf writes a Reflectance instance into a RAS .rmf file
 %
 % Input arguments
 %
-%     S        Surface instance (Surface)
+%     R        Reflectance instance (Reflectance)
 %     filename string
 %
 % Parameter name/value pairs   {default}
@@ -20,56 +20,38 @@ function R = write_rmf(R, filename)
 %
 % Output
 %
-%     None
+%     R        Reflectance instance (Reflectance)
 %
 % Example 1
 %
-%     % Write a Surface instance S into a Digital Surf .sur file
-%     S = Surface(512);
-%     S.Z = rand(512);
-%     filename = "sandblasting.sur"
-%     SurfaceIO.write_sur(S, filename);
+%     % Write a Reflectance instance R into a RAS .rmf file
+%     R = Reflectance(512);
+%     R.Z = rand(512);
+%     filename = "sandblasting.rmf"
+%     ReflectanceIO.write_rmf(R, filename);
 %
-% See also: Surface, write
+% See also: Reflectance, write
 %
 % References: 
 %
 %     None
 %
 % Author: R. Guibert
-% Date: 29/03/2025
+% Date: 04/12/2025
 
 arguments
     R Reflectance
     filename string 
 end
 
-% % Create temporary Surface instance for unit conversion
-% Swrite = S;
-% 
-% % Convert values from µm to mm for file writing
-% Swrite.x0 = S.x0 ./ 1000;
-% Swrite.y0 = S.y0 ./ 1000;
-% Swrite.dx = S.dx ./ 1000;
-% Swrite.dy = S.dy ./ 1000;
-% Swrite.dz = S.dz ./ 1000;
-% Swrite.Xunit = 'mm';
-% Swrite.Yunit = 'mm';
-% Swrite.Zunit = 'mm';
-% Swrite.Z = S.Z ./ 1000;
-% 
-% % Convert file name string to char
-% Swrite.File = char(S.File);
-
-%% Core .sur file writing
+%% Core .rmf file writing
 % Get filename without extension
 [~, File] = fileparts(char(filename));
 
-
-%% Core .rmf file writing
 % Open file to write
 fid = fopen(filename, 'w');
 
+% Write Reflectance instance properties into file
 objName = [File(1:min(128, length(File))) ...
     char(ones(1, 128 - length(File)) * 32)];
 fwrite(fid, objName, 'char');

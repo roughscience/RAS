@@ -1,5 +1,5 @@
 function R  = write(R, varargin)
-% write - Write data into a surface topography file
+% write - Write data into a reflectance map file
 %
 % Syntax
 %
@@ -31,6 +31,13 @@ function R  = write(R, varargin)
 %     R.write(filename);
 %
 % See also: Reflectance, write_rmf
+%
+% References: 
+%
+%     None
+%
+% Author: R. Guibert
+% Date: 05/12/2025
 
 % Check if file name is in input
 if nargin == 2

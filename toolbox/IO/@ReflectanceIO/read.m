@@ -30,7 +30,6 @@ function [R, h] = read(filename)
 %     filename = "steel_roll.rmf"
 %     R = ReflectanceIO.read(filename);
 %
-%
 % See also: Reflectance, read_rmf
 %
 % References: 
