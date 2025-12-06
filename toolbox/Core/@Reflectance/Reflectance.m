@@ -32,12 +32,12 @@ classdef Reflectance < Studiable3D
 % Example 1
 %
 %     % Create a Reflectance instance from file
-%     S = Reflectance('Abrasion.txt');
+%     R = Reflectance("Abrasion.rmf");
 %
 % Example 2
 %
 %     % Create an empty Reflectance instance
-%     S = Reflectance(512);
+%     R = Reflectance(512);
 %
 % See also: Studiable3D, Profile
 %
@@ -91,7 +91,6 @@ classdef Reflectance < Studiable3D
                 % Read data and store results in Reflance instance if
                 % input is a file name
                 if ischar(varargin{1}) || isstring(varargin{1})
-                    % error("Reflectance file reading not yet implemented")
                     filename = varargin{1};
                     R = ReflectanceIO.read(filename);
 

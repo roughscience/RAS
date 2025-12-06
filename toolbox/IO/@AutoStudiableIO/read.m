@@ -54,6 +54,10 @@ switch extension
     case "pro"
         [S, h] = ProfileIO.read(filename);
 
+    % Read reflectance map
+    case "rmf"
+        [S, h] = ReflectanceIO.read(filename);
+
     otherwise
         % Raise error if used file format is not supported
         error("File format not supported for reading");
