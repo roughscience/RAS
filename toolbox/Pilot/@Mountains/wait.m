@@ -1,10 +1,52 @@
 function MNT = wait(MNT)
+% wait - Wait for the Mountains software batch to end reading command file
+%
+% Syntax
+%
+%     MNT.wait()
+%
+% Description
+%
+%     wait waits for the Mountains softwate batch to end reading  the
+%     batch command file.
+%
+% Input arguments
+%
+%     MNT      Mountains instance (Mountains) 
+%
+% Parameter name/value pairs   {default}
+% 
+%     None
+%  
+% Output
+%
+%     MNT      Mountains instance (Mountains)
+%
+% Example 1
+%
+%     % Configure a Mountains instance and run batch
+%     mnt = Mountains(version = "9");
+%     mnt.studiables = mnt.studiables.addFiles("*.sur");
+%     mnt.templates = mnt.templates.addFiles("process.mnt");
+%     mnt.outputs = mnt.outputs.addOutput(...
+%                               StudiableOutput(studiableId = 4));
+%     mnt.run();
+%     mnt.wait();
+%
+% See also: Mountains, StudiableOutput, ImageOutput, ResultOutput
+%
+% References: 
+%
+%     None
+%
+% Author: R. Guibert
+% Date: 10/12/2025
 
 arguments
     MNT Mountains
 end
 
-% Configure file system watcher
+% Configure a file system watcher
 userName = string(getenv("USERNAME"));
 watchedPath = "C:\Users\" + userName + "\AppData\Local\Temp\";
 fileWatcher = System.IO.FileSystemWatcher(watchedPath);
@@ -16,29 +58,34 @@ fileWatcher.addlistener("Created", @eventhandlerChanged);
 unlock = false;
 
 while true
+    % Exit loop if watched file no longer exists
     if unlock
         break;
+
     end
 
+    % Otherwise, wait 1 second
     pause(1);
 
 end
 
-function eventhandlerChanged(source, arg)
-% Nested function
-
-filename = "C:\Users\" ...
-           + string(getenv("USERNAME")) ...
-           + "\AppData\Local\Temp\";
-
-while isfile(filename)
-    pause(1);
-
-end
-
-% Modify shared variable is file no longer exists
-unlock = true;
-
-end
+    function eventhandlerChanged(source, arg)
+    % Nested function
+    
+    % Define watched file name
+    filename = "C:\Users\" ...
+               + string(getenv("USERNAME")) ...
+               + "\AppData\Local\Temp\";
+    
+    % If the file still exists, wait 1 second
+    while isfile(filename)
+        pause(1);
+    
+    end
+    
+    % Modify shared variable is file no longer exists
+    unlock = true;
+    
+    end
 
 end

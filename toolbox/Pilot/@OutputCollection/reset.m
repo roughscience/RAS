@@ -1,17 +1,18 @@
 function OC = reset(OC)
-% reset - Reset the files properties from a FileSystem instance
+% reset - Reset output list from an OutputCollection instance
 %
 % Syntax
 %
-%     FS = reset(FS)
+%     OC = OC.reset()
 %
 % Description
 %
-%     reset erases all file names listed in a FileSystem instance
+%     reset resets the output list from an OutputCollection instance for
+%     managing outputs of the Mountains software batch mode.
 %
 % Input arguments
 %
-%     FS   FileSystem
+%     OC      OutputCollection instance (OutputCollection)
 %
 % Parameter name/value pairs   {default}
 % 
@@ -19,22 +20,27 @@ function OC = reset(OC)
 %  
 % Output
 %
-%     FS   FileSystem instance (FileSystem)
+%     OC      OutputCollection instance (OutputCollection)
 %
 % Example 1
 %
-%     % Remove all file names from a FileSystem instance
-%     FS = FileSystem("*.sur");
-%     FS = FS.reset();
+%     % Create a Mountains instance
+%     mnt = Mountains(version = "9");
+%     mnt.studiables = mnt.studiables.addFiles("*.sur");
+%     mnt.templates = mnt.templates.addFiles("process.mnt");
+%     mnt.outputs = mnt.outputs.addOutput(StudiableOutput(studiableId =
+%     4));
+%     mnt.outputs = mnt.outputs.reset()
 %
-% See also: Batch, addFiles, removeFiles
+% See also: StudiableOutput, ImageOutput, ResultOutput, DocumentOutput,
+% PDFOutput
 %
 % References: 
 %
 %     None
 %
 % Author: R. Guibert
-% Date: 06/12/2025
+% Date: 10/12/2025
 
 arguments
     OC OutputCollection

@@ -40,5 +40,5 @@ arguments
     FS FileSystem
 end
 
-% Empty files properties of a FileSystem instance
+% Empty files property of a FileSystem instance
 FS.files = [];

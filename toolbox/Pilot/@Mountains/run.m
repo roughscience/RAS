@@ -1,4 +1,46 @@
 function MNT = run(MNT, options)
+% run - Start the Mountains software batch mode
+%
+% Syntax
+%
+%     MNT.run()
+%     MNT.run(makeLog = false)
+%
+% Description
+%
+%     run launches the Mountains softwate batch mode.
+%
+% Input arguments
+%
+%     MNT      Mountains instance (Mountains) 
+%
+% Parameter name/value pairs   {default}
+% 
+%     makeLog   logical  If true, create a "mountains.log" file for batch
+%     commands
+%  
+% Output
+%
+%     MNT      Mountains instance (Mountains)
+%
+% Example 1
+%
+%     % Configure a Mountains instance and run batch
+%     mnt = Mountains(version = "9");
+%     mnt.studiables = mnt.studiables.addFiles("*.sur");
+%     mnt.templates = mnt.templates.addFiles("process.mnt");
+%     mnt.outputs = mnt.outputs.addOutput(...
+%                               StudiableOutput(studiableId = 4));
+%     mnt.run();
+%
+% See also: Mountains, StudiableOutput, ImageOutput, ResultOutput
+%
+% References: 
+%
+%     None
+%
+% Author: R. Guibert
+% Date: 10/12/2025
 
 arguments
     MNT Mountains
@@ -12,15 +54,19 @@ if ~ispc
 
 end
 
+% If true, create a "mountains.log" file
 if options.makeLog
     MNT.log();
 
 end
 
 if MNT.nProcesses == 1
+    % Run a single process of the Mountains software batch mode
     monoRun(MNT);
 
 else
+    % Split files to process and run multiple processes of the Mountains
+    % software batch mode
     parallelRun(MNT);
 
 end
@@ -28,6 +74,7 @@ end
 end
 
 function monoRun(MNT)
+% Start the Mountains software batch mode
 
 % Get the executable path for the Mountains Software
 executablePath = MNT.getMountainsExecutable();
@@ -48,7 +95,10 @@ command = copyCommand + " & " + exeCommand;
 end
 
 function parallelRun(MNT)
+% Split files to process and run multiple processes of the Mountains
+% software batch
 
+% Split the FileSystem instance into multiples FileSystem instances
 FSArray = MNT.studiables.splitFiles(MNT.nProcesses);
 nSubArray = numel(FSArray);
 if nSubArray < MNT.nProcesses
@@ -58,29 +108,38 @@ if nSubArray < MNT.nProcesses
 
 end
 
-% Create temporary copies of .mnt files
+% Create temporary copies of template files
 templateFiles = duplicateTemplates(MNT, nSubArray);
 
-cleanupTemporyFilesObj = onCleanup(@() deleteTemporaryTemplates(templateFiles));
+% Define clean-up job for temporary template files
+cleanupTemporyFilesObj = onCleanup(...
+    @() deleteTemporaryTemplates(templateFiles));
 
+% Preallocate a cell for MATLAB batch jobs
 jobs = cell(nSubArray,1);
 
 for ii = 1:nSubArray
+    % Create a Mountains instance for each process
     mntProcess = MNT;
     mntProcess.studiables = FSArray(ii);
     mntProcess.nProcesses = 1;
     mntProcess.templates.files = templateFiles(:,ii);
 
     mntProcess.log(parallel = true);
+
+    % Start the Mountains software batch job for the current process
     runMountains = @() mntProcess.run(makeLog = false);
     jobs{ii} = batch(runMountains, 0);
 
+    % Wait for the Mountains software command reading ends
     MNT.wait();
 
 end
 
+% Define clean-up job for MATLAB batch jobs
 cleanupJobObj = onCleanup(@() deleteJobs(jobs));
 
+% Wait for the end of all started processes
 for ii = numel(jobs)
     wait(jobs{ii});
 
@@ -89,15 +148,21 @@ end
 end
 
 function files = duplicateTemplates(MNT, nSubArray)
+% Duplicate template files and add template ID as suffix
 
+% Get number of template files
 nTemplates = numel(MNT.templates.files);
-files = cell(nTemplates,1);
 
+% Preallocate cell for storing copied template file names
+files = cell(nTemplates, 1);
+
+% Create template ID for suffix
 paddingSize = 5;
 idString = string(1:nSubArray);
 idString = pad(idString, paddingSize, "left", "0");
 idString = "~" + idString;
 
+% Create the temporary template files
 for ii = 1:nTemplates
     template = MNT.templates.files{ii};
     [path, core, extension] = fileparts(template);
@@ -106,35 +171,46 @@ for ii = 1:nTemplates
     for jj = 1:numel(files{ii})
         templateCopyName = files{ii}(jj);
         copyfile(template, templateCopyName);
+
     end
 
 end
 
+% Store all copied template file names into a String array
 files = vertcat(files{:});
 
 end
 
 function deleteTemporaryTemplates(files)
+% Delete copied template files
     
-    files = files(:);
+% Flatten file name string array
+files = files(:);
 
-    for file = files.'
+% Loop trough file names
+for file = files.'
 
-        if isfile(file)
-            delete(file);
-        end
+    if isfile(file)
+        % If file exists, delete file
+        delete(file);
 
     end
 
 end
 
-function deleteJobs(job)
+end
 
+function deleteJobs(job)
+% Delete MATLAB batch jobs
+
+% Loop through MATLAB batch jobs
 for kk = 1:numel(job)
+    % Delete job
     job{kk}.delete();
 
 end
 
+% Clear job variable
 clear job;
 
 end

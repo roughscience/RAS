@@ -21,7 +21,7 @@ function FS = addFiles(FS, request)
 %  
 % Output
 %
-%     FS   FileSystem instance (File System)
+%     FS   FileSystem instance (FileSystem)
 %
 % Example 1
 %

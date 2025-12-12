@@ -1,19 +1,19 @@
-function FSArray = splitFiles(FS, n)
+function FSArray = splitFiles(FS, nSplit)
 % addFiles - Add files to a FileSystem files properties
 %
 % Syntax
 %
-%     FS = addFiles(FS, request)
+%     FSArray = FS.splitFiles(nSplit)
 %
 % Description
 %
-%     addFiles lists files corresponding to request and adds list to a
-%     FileSytem instance
+%     splitFiles creates an array of FileSystem instances split from 
+%     the original FileSystem instance
 %
 % Input arguments
 %
 %     FS   FileSystem
-%     request   String
+%     nSplit   Double
 %
 % Parameter name/value pairs   {default}
 % 
@@ -21,15 +21,16 @@ function FSArray = splitFiles(FS, n)
 %  
 % Output
 %
-%     FS   FileSystem instance (File System)
+%     FSArray   Array of FileSystem instance (FileSystem)
 %
 % Example 1
 %
-%     % Add detected file names to a FileSystem instance
+%     % Split a FileSystem instance into an array of 3 FileSystem instance
 %     FS = FileSystem;
 %     FS = FS.addFiles("*.sur");
+%     FSArray = FS.splitFiles(3);
 %
-% See also: Batch, removeFiles, reset
+% See also: Batch, addFiles, reset
 %
 % References: 
 %
@@ -40,29 +41,50 @@ function FSArray = splitFiles(FS, n)
 
 arguments
     FS FileSystem
-    n (1,1) double {mustBeInteger}
+    nSplit (1,1) double {mustBeInteger}
 end
 
-% Remove duplicate file names
-FS.files = unique(FS.files);
-
-FSArray = [];
-
+% Get number of files in the FileSystem instance
 nFiles = numel(FS.files);
-idxStep = ceil(nFiles ./ n);
 
-for ii = 1:n
+% Raise error if the number of splits is higher than number of files
+if nSplit > nFiles
+    error("Number of split too high compared to the numbers " ...
+        + "of files in the FileSytem instance.")
+
+end
+
+% Preallocate cell for sub FileSystem instances
+FSArray = cell(nSplit, 1);
+
+% Define index step
+idxStep = ceil(nFiles ./ nSplit);
+
+for ii = 1:nSplit
+
+    % Create a sub FileSystem instance
     subFS = FileSystem();
-    startIdx = 1 + idxStep(ii - 1);
-    endIdx = startIdx + idxStep;
 
+    % Define indexes for files array indexing
+    startIdx = 1 + idxStep .* (ii - 1);
+    endIdx = startIdx + idxStep - 1;
+    
     if endIdx > nFiles
+        % if end index higher than number of files, end index becomes
+        % number of files in the original FileSystem instance
         endIdx = nFiles;
 
     end
 
-    subFS.files = subFS.files(startIdx:endIdx);
+    % Files array indexing
+    subFS.files = FS.files(startIdx:endIdx);
 
-    FSArray = [FSArray; subFS];
+    % Append sub FileSystem to cell
+    if numel(subFS.files) > 0
+        FSArray{ii,1} = subFS;
+    end
 
 end
+
+% Format cell into array of FileSystem instances
+FSArray = vertcat(FSArray{:});

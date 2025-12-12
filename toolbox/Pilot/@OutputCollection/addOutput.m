@@ -1,19 +1,21 @@
 function OC = addOutput(OC, output)
-% addFiles - Add files to a FileSystem files properties
+% addOutput - Add an Output class to the list of an OutputCollection
+% instance
 %
 % Syntax
 %
-%     FS = addFiles(FS, request)
+%     OC = OC.addOutput(StudiableOutput(studiableId = 4))
 %
 % Description
 %
-%     addFiles lists files corresponding to request and adds list to a
-%     FileSytem instance
+%     addOutput adds an Output instance to the list from an
+%     OutputCollection instance for managing outputs of the Mountains
+%     software batch mode.
 %
 % Input arguments
 %
-%     FS   FileSystem
-%     request   String
+%     OC      OutputCollection instance (OutputCollection)
+%     output  IMountainsOutput child class instance (IMountainsOutput)
 %
 % Parameter name/value pairs   {default}
 % 
@@ -21,27 +23,31 @@ function OC = addOutput(OC, output)
 %  
 % Output
 %
-%     FS   FileSystem instance (File System)
+%     OC      OutputCollection instance (OutputCollection)
 %
 % Example 1
 %
-%     % Add detected file names to a FileSystem instance
-%     FS = FileSystem;
-%     FS = FS.addFiles("*.sur");
+%     % Create a Mountains instance
+%     mnt = Mountains(version = "9");
+%     mnt.studiables = mnt.studiables.addFiles("*.sur");
+%     mnt.templates = mnt.templates.addFiles("process.mnt");
+%     mnt.outputs = mnt.outputs.addOutput(StudiableOutput(studiableId =
+%     4));
 %
-% See also: Batch, removeFiles, reset
+% See also: StudiableOutput, ImageOutput, ResultOutput, DocumentOutput,
+% PDFOutput
 %
 % References: 
 %
 %     None
 %
 % Author: R. Guibert
-% Date: 07/12/2025
+% Date: 10/12/2025
 
 arguments
     OC OutputCollection
-    output %Output
+    output IMountainsOutput
 end
 
 % Add Output instance to an existing OutputCollection instance
-OC.list = [OC.list; output];
+OC.list{end + 1,1} = output;

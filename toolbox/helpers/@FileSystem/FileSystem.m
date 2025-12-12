@@ -66,6 +66,7 @@ classdef FileSystem
         FS = removeFiles(FS, request)
         FS = reset(FS)
         FS = search(FS, request)
+        FSArray = splitFiles(FS, n)
 
     end
 
