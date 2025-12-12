@@ -168,10 +168,9 @@ classdef SurfaceTest < matlab.unittest.TestCase
             surfaceB = surfaceA;
             surfaceA.Z(:) = 1;
             surfaceB.Z(:) = 2;
-            surfaceB.Z = surfaceB.Z';
             actSolution = surfaceA * surfaceB;
             expSolution = surfaceA;
-            expSolution.Z = surfaceA.Z * surfaceB.Z;
+            expSolution.Z = surfaceA.Z .* surfaceB.Z;
             testCase.verifyEqual(actSolution, expSolution);
         end
 

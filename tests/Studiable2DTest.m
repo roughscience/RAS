@@ -108,10 +108,10 @@ classdef Studiable2DTest < matlab.unittest.TestCase
             profileB = profileA;
             profileA.Z(:) = 1;
             profileB.Z(:) = 2;
-            profileB.Z = profileB.Z';
+            % profileB.Z = profileB.Z';
             actSolution = profileA * profileB;
             expSolution = profileA;
-            expSolution.Z = profileA.Z * profileB.Z;
+            expSolution.Z = profileA.Z .* profileB.Z;
             testCase.verifyEqual(actSolution, expSolution);
         end
 

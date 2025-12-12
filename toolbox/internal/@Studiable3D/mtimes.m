@@ -50,7 +50,7 @@ if isa(value, class(S))
     % Check if Z matrice sizes are equal
     if S.Nx == value.Nx && S.Ny == value.Ny
         % Perform matrix multiplication
-        S.Z = S.Z * value.Z;
+        S.Z = S.Z .* value.Z;
     else
         % Raise size error
         error('Class instances have different sizes.')

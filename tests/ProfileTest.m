@@ -130,7 +130,7 @@ classdef ProfileTest < matlab.unittest.TestCase
             actSolution.Z(:) = 1;
             expSolution = actSolution;
             actSolution = actSolution * 2;
-            expSolution.Z = expSolution.Z * 2;
+            expSolution.Z = expSolution.Z .* 2;
             testCase.verifyEqual(actSolution, expSolution);
         end
         
@@ -140,10 +140,9 @@ classdef ProfileTest < matlab.unittest.TestCase
             profileB = profileA;
             profileA.Z(:) = 1;
             profileB.Z(:) = 2;
-            profileB.Z = profileB.Z';
             actSolution = profileA * profileB;
             expSolution = profileA;
-            expSolution.Z = profileA.Z * profileB.Z;
+            expSolution.Z = profileA.Z .* profileB.Z;
             testCase.verifyEqual(actSolution, expSolution);
         end
 

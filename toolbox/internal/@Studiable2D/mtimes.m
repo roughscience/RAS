@@ -49,7 +49,9 @@ if isa(value, class(P))
     % Check if Z matrice sizes are equal
     if P.Nx == value.Nx
         % Perform matrix multiplication
-        P.Z = P.Z * value.Z;
+        % ProfileZ = P.Z.';
+        % P.Z = ProfileZ .* value.Z;
+        P.Z = P.Z .* value.Z;
     else
         % Raise size error
         error('Class instances have different sizes.')
