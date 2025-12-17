@@ -74,6 +74,9 @@ classdef Mountains
         MNT = wait(MNT)
         exeString = getMountainsExecutable(MNT)
 
+        %% File processing
+        MNT = combine(request, options)
+
     end
 
 end
