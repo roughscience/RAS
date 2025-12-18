@@ -7,7 +7,9 @@ function result = import(filename, newVariableNames, options)
 %
 % Description
 %
-%     import read a tabular .csv file and split a variable into columns
+%     import reads a tabular data .csv file and split a variable into
+%     columns. Operate in batch so that large tabular data file can be
+%     processed.
 %
 % Input arguments
 %
