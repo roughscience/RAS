@@ -52,7 +52,7 @@ while true
 
     resultTable = table;
 
-    for ii = batchBegin:batchEnd
+    parfor ii = batchBegin:batchEnd
         file = FS.files(ii);
         progressMessage = ...
             "Reading file [" + ii + "/" + nFiles + "]: " + file;

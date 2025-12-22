@@ -28,6 +28,20 @@ function result = import(filename, newVariableNames, options)
 %
 %     result table
 %
+% Example 1
+%
+%     % Import data from .csv file
+%     filename = "out.csv";
+%     newvariables = "calc_filtre_scale";
+%     result = ResultIO.import(filename, newvariables);
+%
+% Example 2
+%
+%     % Import data from .csv file with delimiter ";"
+%     filename = "out.csv";
+%     newvariables = "calc_filtre_scale";
+%     result = ResultIO.import(filename, newvariables, delimiter = ";");
+%
 % See also: ResultIO 
 %
 % References: 
@@ -41,7 +55,7 @@ arguments
     filename (1,1) string {mustBeFile}
     newVariableNames (1,:) string
     options.batchSize (1,1) double ...
-        {mustBeInteget, mustBeGreaterThanOrEqual(options.batchSize, 1)} ...
+        {mustBeInteger, mustBeGreaterThanOrEqual(options.batchSize, 1)} ...
         = 100000
     options.delimiter (1,1) string = "auto"
     options.variableDelimiter (1,1) string = "_"
