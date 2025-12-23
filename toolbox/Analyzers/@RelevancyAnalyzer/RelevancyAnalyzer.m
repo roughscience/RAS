@@ -64,9 +64,25 @@ classdef RelevancyAnalyzer
         function RA = RelevancyAnalyzer(options)
             arguments
                 options.data (:,:) table = []
+                options.bootstrapNumber (1,1) double = 100
+                options.class (1,1) string = ""
+                options.continuousClass (1,1) logical = false
+                options.groupingVariables (:,1) string = ""
+                options.delimiter (1,1) string = ";"
+                options.sortingValue (1,1) string ...
+                    {mustBeMember(options.sortingValue, ...
+                    ["f", "relevancyIndex"])} = "f"
+                options.verbose (1,1) logical = false
             end
 
             RA.data = options.data;
+            RA.bootstrapNumber = options.bootstrapNumber;
+            RA.class = options.class;
+            RA.continuousClass = options.continuousClass;
+            RA.groupingVariables = options.groupingVariables;
+            RA.delimiter = options.delimiter;
+            RA.sortingValue = options.sortingValue;
+            RA.verbose = options.verbose;
 
         end
 
