@@ -1,5 +1,5 @@
 classdef RelevancyAnalyzer
-% Mountains - Create a Mountains instance
+% RelevancyAnalyzer - Create a RelevancyAnalyzer instance
 %
 % Syntax
 %
@@ -7,8 +7,8 @@ classdef RelevancyAnalyzer
 %
 % Description
 %
-%     Mountains creates a Mountains instance for the control of the
-%     Mountains software batch mode.
+%     RelevancyAnalyzer creates a RelevancyAnalyzer instance for the
+%     determination of parameter relevancy regarding a given class.
 %
 % Input arguments
 %
@@ -16,30 +16,55 @@ classdef RelevancyAnalyzer
 %
 % Parameter name/value pairs   {default}
 % 
-%     version   string Version number of the Mountains software
-%  
+%     data              table   Table containing parameter to test for
+%                               relevancy
+%     bootstrapNumber   double  Number of boostrap values to simulate per
+%                               groups {100}
+%     class             string  Class for which parameter relevancy is
+%                               tested
+%     continuousClass   logical Boolean to specify if class values are
+%                               continuous. If true, ANCOVA is used. Else,
+%                               ANOVA is used. {false}
+%     groupingVariables string  Variables in the data table used for groups
+%                               selection
+%     delimiter         string  Specify which delimiter is used for tabular
+%                               data export {";"}
+%     sortingValue      string  Value used for parameter rankinf ("f" or
+%                               "relevancyIndex") {"f"}
+%     verbose           logical If true, methods give additional
+%                               information during process {false}
+%
 % Output
 %
-%     MNT      Mountains instance (Mountains)
+%     RA      RelevancyAnalyzer instance (RelevancyAnalyzer)
 %
 % Example 1
 %
-%     % Create a Mountains instance
-%     mnt = Mountains(version = "9");
-%     mnt.studiables = mnt.studiables.addFiles("*.sur");
-%     mnt.templates = mnt.templates.addFiles("process.mnt");
-%     mnt.outputs = mnt.outputs.addOutput(StudiableOutput(studiableId =
-%     4));
-%     mnt.run();
+%     % Create a RelevancyAnalyzer instance and find relevant parameters
+%     RA = RelevancyAnalyzer();
+%     RA.data = data;
+%     RA.bootstrapNumber = 1000;
+%     RA.class = "brightness";
+%     RA.groupingVariables = ["filter"; "scale"];
+%     RA = RA.run();
 %
-% See also: StudiableOutput, ImageOutput, ResultOutput
+% Example 2
+%
+%     % Create a RelevancyAnalyzer instance and find relevant parameters
+%     RA = RelevancyAnalyzer(data = data, ...
+%                            bootstrapNumber = 1000, ...
+%                            class = "brightness", ...
+%                            groupingVariables = ["filter"; "scale"]);
+%     RA = RA.run();
+%
+% See also: bootstrap, computerelevancy, run
 %
 % References: 
 %
 %     None
 %
 % Author: R. Guibert
-% Date: 18/12/2025
+% Date: 23/12/2025
 
     properties
         data (:,:) table = [];
@@ -75,6 +100,8 @@ classdef RelevancyAnalyzer
                 options.verbose (1,1) logical = false
             end
 
+            % Fill RelevancyAnalyzer properties with optional input
+            % arguments
             RA.data = options.data;
             RA.bootstrapNumber = options.bootstrapNumber;
             RA.class = options.class;

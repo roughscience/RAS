@@ -1,4 +1,56 @@
 function RA = run(RA, options)
+% run - Run the parameter relevancy determination process of a
+% RelevancyAnalyzer instance
+%
+% Syntax
+%
+%     RA = RA.run()
+%
+% Description
+%
+%     run runs the process of the determination of parameter relevancy
+%     with a RelevancyAnalyzer instance regarding a given class.
+%
+% Input arguments
+%
+%     None
+%
+% Parameter name/value pairs   {default}
+%         
+%     doBootstrap logical Boolean to specify if the bootstrap process
+%                         should occur {true}
+%
+% Output
+%
+%     RA      RelevancyAnalyzer instance (RelevancyAnalyzer)
+%
+% Example 1
+%
+%     % Create a RelevancyAnalyzer instance and find relevant parameters
+%     RA = RelevancyAnalyzer();
+%     RA.data = data;
+%     RA.bootstrapNumber = 1000;
+%     RA.class = "brightness";
+%     RA.groupingVariables = ["filter"; "scale"];
+%     RA = RA.run();
+%
+% Example 2
+%
+%     % Create a RelevancyAnalyzer instance and find relevant parameters
+%     RA = RelevancyAnalyzer(data = data, ...
+%                            bootstrapNumber = 1000, ...
+%                            class = "brightness", ...
+%                            groupingVariables = ["filter"; "scale"]);
+%     RA = RA.run();
+%
+% See also: RelevancyAnalyzer, bootstrap, computerelevancy
+%
+% References: 
+%
+%     None
+%
+% Author: R. Guibert
+% Date: 23/12/2025
 
 arguments
     RA RelevancyAnalyzer
@@ -6,14 +58,20 @@ arguments
 end
 
 if options.doBootstrap
+    % Perform bootstrap if doBootstrap is true
     RA = RA.bootstrap();
 
 else
     if isempty(RA.bootstrapTable)
-        error("The bootstrapTable property is empty.");
+        % Raise error if the bootstrapTable property of the
+        % RelevancyAnalyzer instance
+        error("The bootstrapTable property in the RelevancyAnalyzer " + ...
+            "instance is empty.");
 
     end
 
 end
 
+% Compute relevancy for all parameters regarding a given class and grouping
+% variables
 RA = computerelevancy(RA);
