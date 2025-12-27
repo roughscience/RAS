@@ -13,7 +13,7 @@ function RA = run(RA, options)
 %
 % Input arguments
 %
-%     None
+%     RA      RelevancyAnalyzer instance (RelevancyAnalyzer)
 %
 % Parameter name/value pairs   {default}
 %         
@@ -33,6 +33,7 @@ function RA = run(RA, options)
 %     RA.class = "brightness";
 %     RA.groupingVariables = ["filter"; "scale"];
 %     RA = RA.run();
+%     relevancy = RA.relevancyTable;
 %
 % Example 2
 %
@@ -42,6 +43,7 @@ function RA = run(RA, options)
 %                            class = "brightness", ...
 %                            groupingVariables = ["filter"; "scale"]);
 %     RA = RA.run();
+%     relevancy = RA.relevancyTable;
 %
 % See also: RelevancyAnalyzer, bootstrap, computerelevancy
 %

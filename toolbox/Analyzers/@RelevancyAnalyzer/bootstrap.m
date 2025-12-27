@@ -7,7 +7,7 @@ function RA = bootstrap(RA)
 %
 % Description
 %
-%     bootstrap simulates bootstrapped values from the data properties of
+%     bootstrap simulates bootstrapped values from the data property of
 %     a RelevancyAnalyzer instance.
 %
 % Input arguments
@@ -24,7 +24,8 @@ function RA = bootstrap(RA)
 %
 % Example 1
 %
-%     % Create a RelevancyAnalyzer instance and find relevant parameters
+%     % Create a RelevancyAnalyzer instance and generate bootstrapped
+%     values
 %     RA = RelevancyAnalyzer();
 %     RA.data = data;
 %     RA.bootstrapNumber = 1000;
@@ -34,7 +35,8 @@ function RA = bootstrap(RA)
 %
 % Example 2
 %
-%     % Create a RelevancyAnalyzer instance and find relevant parameters
+%     % Create a RelevancyAnalyzer instance and generate bootstrapped
+%     values
 %     RA = RelevancyAnalyzer(data = data, ...
 %                            bootstrapNumber = 1000, ...
 %                            class = "brightness", ...
@@ -68,7 +70,7 @@ if RA.verbose
     tic;
 end
 
-% If verbose is true, given information about the process
+% If verbose is true, give information about the process
 if RA.verbose
     progressMessage = "Starting the bootstrap...";
     disp(progressMessage);
@@ -81,7 +83,7 @@ bootstrapGroups = [RA.class; RA.groupingVariables];
 uniqueGroups = unique(RA.data(:, bootstrapGroups));
 uniqueGroupsSize = size(uniqueGroups);
 
-% If verbose is true, given information about the process
+% If verbose is true, give information about the process
 if RA.verbose
     progressMessage = "--> Total number of group combinations: " ...
         + uniqueGroupsSize(1) + ".";
@@ -91,6 +93,8 @@ end
 % Determine which variables of the data table property are numeric
 variableNames = RA.data.Properties.VariableNames;
 numericVariables = varfun(@isnumeric, RA.data, output = "uniform");
+
+% Keep only numeric variables
 numericVariables = variableNames(:, numericVariables);
 
 % Determine which variables of the bootstrap grouping variables
@@ -124,7 +128,7 @@ writeHeader = true;
 
 for ii = 1:uniqueGroupsSize(1)
 
-    % If verbose is true, given information about the process
+    % If verbose is true, give information about the process
     if RA.verbose
         progressMessage = "    --> Working on bootstrap combination: " ...
             + ii + "/" + uniqueGroupsSize(1) + "...";
@@ -132,7 +136,7 @@ for ii = 1:uniqueGroupsSize(1)
 
     end
 
-    % Succesive filtering depeding on unique groups
+    % Succesive filtering depending on unique groups
     for jj = 1:uniqueGroupsSize(2)
         groupingVariable = bootstrapGroups(jj);
 
@@ -270,7 +274,7 @@ RA.bootstrapTable = vertcat(bootstrapResults{:});
 % Close bootstrap value file to export
 fclose(fid);
 
-% If verbose is true, given information about the process
+% If verbose is true, give information about the process
 if RA.verbose
     progressMessage = "Bootstrap is complete. Total run time: " ...
         + toc + " seconds.";

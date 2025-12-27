@@ -29,7 +29,7 @@ classdef RelevancyAnalyzer
 %                               selection
 %     delimiter         string  Specify which delimiter is used for tabular
 %                               data export {";"}
-%     sortingValue      string  Value used for parameter rankinf ("f" or
+%     sortingValue      string  Value used for parameter ranking ("f" or
 %                               "relevancyIndex") {"f"}
 %     verbose           logical If true, methods give additional
 %                               information during process {false}
@@ -47,6 +47,7 @@ classdef RelevancyAnalyzer
 %     RA.class = "brightness";
 %     RA.groupingVariables = ["filter"; "scale"];
 %     RA = RA.run();
+%     relevancy = RA.relevancyTable;
 %
 % Example 2
 %
@@ -56,6 +57,7 @@ classdef RelevancyAnalyzer
 %                            class = "brightness", ...
 %                            groupingVariables = ["filter"; "scale"]);
 %     RA = RA.run();
+%     relevancy = RA.relevancyTable;
 %
 % See also: bootstrap, computerelevancy, run
 %
