@@ -59,7 +59,7 @@ classdef RelevancyAnalyzer
 %     RA = RA.run();
 %     relevancy = RA.relevancyTable;
 %
-% See also: bootstrap, computerelevancy, run
+% See also: bootstrap, computeRelevancy, run
 %
 % References: 
 %
@@ -117,7 +117,7 @@ classdef RelevancyAnalyzer
 
         %% Process methods
         RA = bootstrap(RA)
-        RA = computerelevancy(RA, options)
+        RA = computeRelevancy(RA, options)
         RA = run(RA, options)
 
     end

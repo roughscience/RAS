@@ -43,7 +43,7 @@ function RA = bootstrap(RA)
 %                            groupingVariables = ["filter"; "scale"]);
 %     RA = RA.bootstrap();
 %
-% See also: RelevancyAnalyzer, computerelevancy, run
+% See also: RelevancyAnalyzer, computeRelevancy, run
 %
 % References: 
 %

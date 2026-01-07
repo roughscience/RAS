@@ -1,14 +1,14 @@
-function RA = computerelevancy(RA, options)
-% computerelevancy - Determine parameter relevancy of a RelevancyAnalyzer
+function RA = computeRelevancy(RA, options)
+% computeRelevancy - Determine parameter relevancy of a RelevancyAnalyzer
 % instance
 %
 % Syntax
 %
-%     RA = RA.computerelevancy()
+%     RA = RA.computeRelevancy()
 %
 % Description
 %
-%     computerelevancy computes the parameter relevancy from the variables
+%     computeRelevancy computes the parameter relevancy from the variables
 %     in the bootstrapped table property of a RelevancyAnalyzer instance
 %     and ranks relevancy.
 %
@@ -34,7 +34,7 @@ function RA = computerelevancy(RA, options)
 %     RA.bootstrapNumber = 1000;
 %     RA.class = "brightness";
 %     RA.groupingVariables = ["filter"; "scale"];
-%     RA = RA.computerelevancy();
+%     RA = RA.computeRelevancy();
 %     relevancy = RA.relevancyTable;
 %
 % Example 2
@@ -44,7 +44,7 @@ function RA = computerelevancy(RA, options)
 %                            bootstrapNumber = 1000, ...
 %                            class = "brightness", ...
 %                            groupingVariables = ["filter"; "scale"]);
-%     RA = RA.computerelevancy();
+%     RA = RA.computeRelevancy();
 %     relevancy = RA.relevancyTable;
 %
 % See also: RelevancyAnalyzer, bootstrap, run
