@@ -26,9 +26,9 @@ classdef OutputCollection
 %
 %     % Create a Mountains instance
 %     mnt = Mountains(version = "9");
-%     mnt.studiables = mnt.studiables.addFiles("*.sur");
-%     mnt.templates = mnt.templates.addFiles("process.mnt");
-%     mnt.outputs = mnt.outputs.addOutput(StudiableOutput(studiableId =
+%     mnt.studiables = mnt.studiables.addfiles("*.sur");
+%     mnt.templates = mnt.templates.addfiles("process.mnt");
+%     mnt.outputs = mnt.outputs.addoutput(StudiableOutput(studiableId =
 %     4));
 %     mnt.run();
 %

@@ -3,7 +3,7 @@ function FSArray = splitFiles(FS, nSplit)
 %
 % Syntax
 %
-%     FSArray = FS.splitFiles(nSplit)
+%     FSArray = FS.splitfiles(nSplit)
 %
 % Description
 %
@@ -30,7 +30,7 @@ function FSArray = splitFiles(FS, nSplit)
 %     FS = FS.addFiles("*.sur");
 %     FSArray = FS.splitFiles(3);
 %
-% See also: Batch, addFiles, reset
+% See also: Batch, addFiles, removeFiles, reset
 %
 % References: 
 %
@@ -63,7 +63,7 @@ idxStep = ceil(nFiles ./ nSplit);
 for ii = 1:nSplit
 
     % Create a sub FileSystem instance
-    subFS = FileSystem();
+    subFS = splitFiles2();
 
     % Define indexes for files array indexing
     startIdx = 1 + idxStep .* (ii - 1);
@@ -82,6 +82,7 @@ for ii = 1:nSplit
     % Append sub FileSystem to cell
     if numel(subFS.files) > 0
         FSArray{ii,1} = subFS;
+        
     end
 
 end

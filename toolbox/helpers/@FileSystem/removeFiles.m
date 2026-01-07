@@ -29,7 +29,7 @@ function FS = removeFiles(FS, request)
 %     FS = FileSystem;
 %     FS = FS.removeFiles("*.sur");
 %
-% See also: Batch, addFiles, reset
+% See also: Batch, addFiles, splitFiles, reset
 %
 % References: 
 %

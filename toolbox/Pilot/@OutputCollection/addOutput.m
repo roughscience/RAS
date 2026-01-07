@@ -4,11 +4,11 @@ function OC = addOutput(OC, output)
 %
 % Syntax
 %
-%     OC = OC.addOutput(StudiableOutput(studiableId = 4))
+%     OC = OC.addoutput(StudiableOutput(studiableId = 4))
 %
 % Description
 %
-%     addOutput adds an Output instance to the list from an
+%     addoutput adds an Output instance to the list from an
 %     OutputCollection instance for managing outputs of the Mountains
 %     software batch mode.
 %
