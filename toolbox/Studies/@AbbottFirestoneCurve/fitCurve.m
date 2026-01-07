@@ -1,13 +1,13 @@
-function AFC = fitcurve(AFC, S)
-% fitcurve - Fit data of the Abbott-Firestone curve
+function AFC = fitCurve(AFC, S)
+% fitCurve - Fit data of the Abbott-Firestone curve
 %
 % Syntax
 %
-%     AFC = fitcurve(AFC, S)
+%     AFC = fitCurve(AFC, S)
 %
 % Description
 %
-%     fitcurve fits data of the of the Abbott-Firestone curve to provide
+%     fitCurve fits data of the of the Abbott-Firestone curve to provide
 %     useful values for the computation of functional parameters from the
 %     ISO 25 178-2 standard
 %
@@ -29,9 +29,9 @@ function AFC = fitcurve(AFC, S)
 %     % Create an AbbottFirestone instance from a Surface instance
 %     S = Surface('Abrasion.sur');
 %     AFC = AbbottFirestoneCurve(S);
-%     AFC = AFC.fitcurve(S);
+%     AFC = AFC.fitCurve(S);
 %
-% See also: AbbottFirestoneCurve, Studiable3D, Surface
+% See also: AbbottFirestoneCurve, getMaterialCurve, Studiable3D, Surface
 %
 % References: 
 %
@@ -46,7 +46,7 @@ arguments
 end
 
 % Compute material curve from Studiable3D instance
-AFC = AFC.getmaterialcurve(S);
+AFC = AFC.getMaterialCurve(S);
 
 % Create a fitting function to obtain Smc values
 ftype = fittype('smoothingspline');

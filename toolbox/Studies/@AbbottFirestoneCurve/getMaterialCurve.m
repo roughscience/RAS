@@ -1,13 +1,13 @@
-function AFC = getmaterialcurve(AFC, S)
-% getmaterialcurve - Compute the Abbott-Firestone curve
+function AFC = getMaterialCurve(AFC, S)
+% getMaterialCurve - Compute the Abbott-Firestone curve
 %
 % Syntax
 %
-%     AFC = getmaterialcurve(AFC, S)
+%     AFC = getMaterialCurve(AFC, S)
 %
 % Description
 %
-%     getmaterialcurve compute values of the Abbott-Firestone curve
+%     getMaterialCurve compute values of the Abbott-Firestone curve
 %
 % Input arguments
 %
@@ -27,9 +27,9 @@ function AFC = getmaterialcurve(AFC, S)
 %     % Create an AbbottFirestone instance from a Surface instance
 %     S = Surface('Abrasion.sur');
 %     AFC = AbbottFirestoneCurve(S);
-%     AFC = AFC.getmaterialcurve(S);
+%     AFC = AFC.getMaterialCurve(S);
 %
-% See also: AbbottFirestoneCurve, Studiable3D, Surface
+% See also: AbbottFirestoneCurve, fitCurve, Studiable3D, Surface
 %
 % References: 
 %

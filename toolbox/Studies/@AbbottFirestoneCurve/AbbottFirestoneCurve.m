@@ -69,13 +69,13 @@ classdef AbbottFirestoneCurve
             AFC.binsNumber = binsNumber;
 
             % Compute AbbottFirestoneCurve and fit data
-            AFC = AFC.fitcurve(S);
+            AFC = AFC.fitCurve(S);
 
         end
 
         %% Methods
-        AFC = getmaterialcurve(AFC, S)
-        AFC = fitcurve(AFC, S)
+        AFC = getMaterialCurve(AFC, S)
+        AFC = fitCurve(AFC, S)
 
     end
 
