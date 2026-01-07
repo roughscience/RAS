@@ -9,7 +9,7 @@ function RA = computerelevancy(RA, options)
 % Description
 %
 %     computerelevancy computes the parameter relevancy from the variables
-%     in the  bootstrapped table property of a RelevancyAnalyzer instance
+%     in the bootstrapped table property of a RelevancyAnalyzer instance
 %     and ranks relevancy.
 %
 % Input arguments

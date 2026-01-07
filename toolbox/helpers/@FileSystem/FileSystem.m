@@ -62,11 +62,11 @@ classdef FileSystem
         end
 
         %% File listing methods
-        FS = addFiles(FS, request)
-        FS = removeFiles(FS, request)
+        FS = addfiles(FS, request)
+        FS = removefiles(FS, request)
         FS = reset(FS)
         FS = search(FS, request)
-        FSArray = splitFiles(FS, n)
+        FSArray = splitfiles(FS, n)
 
     end
 
