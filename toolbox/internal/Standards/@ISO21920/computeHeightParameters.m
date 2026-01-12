@@ -54,9 +54,8 @@ parameters.Rsk = skewness(P.Z);
 % Compute Rsku
 parameters.Rku = kurtosis(P.Z);
 
-
 % Get profile sections according to ISO 21920-2 standard
-sections = P.getSections(...
+sections = ISO21920.getSections(P, ...
     evaluationSectionNumber = options.evaluationSectionNumber);
 
 % Compute Rt

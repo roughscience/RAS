@@ -44,7 +44,7 @@ end
 results = table;
 
 % Compute height parameters
-parameters = computeHeightParameters(P);
+parameters = ISO21920.computeHeightParameters(P);
 results.Ra = parameters.Ra;
 results.Rp = parameters.Rp;
 results.Rpt = parameters.Rpt;
@@ -58,7 +58,7 @@ results.Rsk = parameters.Rsk;
 results.Rku = parameters.Rku;
 
 % Compute hybrid parameters
-parameters = computeHeightParameters(P);
+parameters = ISO21920.computeHybridParameters(P);
 results.Rdq = parameters.Rdq;
 results.Rda = parameters.Rda;
 results.Rdt = parameters.Rdt;

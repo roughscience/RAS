@@ -96,7 +96,7 @@ A2 = abs(trapz(AFC.heights(idx-1:end), ...
 parameters.Svk = 2 * A2 / (100 - parameters.Smrk2);
 
 % Compute Vmp
-idx = Math.argclosest(AFC.heights, AFC.fitSmc(p));
+idx = Math.argClosest(AFC.heights, AFC.fitSmc(p));
 parameters.Vmp = abs(trapz(AFC.heights(1:idx), ....
     AFC.materialRatio(1:idx)) / 100);
 

@@ -45,7 +45,7 @@ arguments
 end
 
 % Get number of studiables to write
-nStudiables = SE.getstudiablenumber();
+nStudiables = SE.getStudiableNumber();
 
 % Check a Studiable instance is in the Series instance
 if nStudiables < 1
@@ -54,7 +54,7 @@ if nStudiables < 1
 end
 
 % Check if all studiable instances have the same size
-if ~SE.issamestudiablesize()
+if ~SE.isSameStudiableSize()
     error("All studiables must have the same size " ...
         + "to be written into a file.");
 

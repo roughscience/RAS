@@ -59,7 +59,7 @@ results.Sdq = parameters.Sdq;
 results.Sdr = parameters.Sdr;
 
 % Compute spatial parameters
-parameters = ISO25178.computeSpatialParameters(S.autocorrele());
+parameters = ISO25178.computeSpatialParameters(S.autocorrelate());
 results.Sal = parameters.Sal;
 results.Str = parameters.Str;
 
