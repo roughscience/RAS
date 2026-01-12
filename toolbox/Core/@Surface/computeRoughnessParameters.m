@@ -44,7 +44,7 @@ end
 results = table;
 
 % Compute height parameters
-parameters = computeFunctionalParameterseters(S);
+parameters = ISO25178.computeHeightParameters(S);
 results.Sa = parameters.Sa;
 results.Sp = parameters.Sp;
 results.Sv = parameters.Sv;
@@ -54,17 +54,17 @@ results.Ssk = parameters.Ssk;
 results.Sku = parameters.Sku;
 
 % Compute hybrid parameters
-parameters = computeFunctionalParameterseters(S);
+parameters = ISO25178.computeHybridParameters(S);
 results.Sdq = parameters.Sdq;
 results.Sdr = parameters.Sdr;
 
 % Compute spatial parameters
-parameters = computeFunctionalParametersmeters(S.autocorrelation);
+parameters = ISO25178.computeSpatialParameters(S.autocorrele());
 results.Sal = parameters.Sal;
 results.Str = parameters.Str;
 
 % Compute functional parameters
-parameters = computeFunctionalParametersarameters(S);
+parameters = ISO25178.computeFunctionalParameters(S);
 results.Sk = parameters.Sk;
 results.Smr = parameters.Smr;
 results.Smc = parameters.Smc;
