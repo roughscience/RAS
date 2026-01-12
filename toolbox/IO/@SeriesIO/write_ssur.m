@@ -48,7 +48,7 @@ end
 
 %% Get info from Series instance
 % Get number of studiables to write
-nStudiables = SE.getstudiablenumber();
+nStudiables = SE.getStudiableNumber();
 importLimitMountains = 32767;
 
 % Check a Studiable instance is in the Series instance
@@ -68,14 +68,14 @@ if nStudiables > importLimitMountains
 end
 
 % Check if studiables are instances of the same class
-if ~SE.issamestudiableclass()
+if ~SE.isSameStudiableClass()
     error("All studiables must have the same class " ...
         + "to be written into a file.");
 
 end
 
 % Check if all studiable instances have the same size
-if ~SE.issamestudiablesize()
+if ~SE.isSameStudiableSize()
     error("All studiables must have the same size " ...
         + "to be written into a file.");
 
@@ -89,7 +89,7 @@ fid = fopen(filename, 'w');
 
 %% Core .sur file writing
 % Write all Studiable instances from the Series instance
-SE = recursivewrite(fid, SE, nStudiables);
+SE = recursiveWrite(fid, SE, nStudiables);
 
 % Close file
 fclose(fid);
@@ -97,14 +97,14 @@ fclose(fid);
 end
 
 %% Helper functions
-function SE = recursivewrite(fid, SE, nStudiables)
+function SE = recursiveWrite(fid, SE, nStudiables)
 
 for ii = 1:numel(SE.data)
     % Check if data are a Surface instance
     if isa(SE.data{ii}, "Studiable")
         % Apply function to the Surface instance
-        Swrite = convertunits(SE.data{ii});
-        writestudiablepart(fid, Swrite, nStudiables);
+        Swrite = convertUnits(SE.data{ii});
+        writeStudiablePart(fid, Swrite, nStudiables);
 
         % Recursive loop through data stored inside the Series instance
     elseif isa(SE.data{ii}, "Series")
@@ -114,8 +114,8 @@ for ii = 1:numel(SE.data)
             % Check if data are a Surface instance
             if isa(currentObj.data{jj}, "Studiable")
                 % Apply function to the Surface instance
-                Swrite = convertunits(currentObj.data{jj});
-                writestudiablepart(fid, Swrite, nStudiables);
+                Swrite = convertUnits(currentObj.data{jj});
+                writeStudiablePart(fid, Swrite, nStudiables);
 
                 % Check if data are a Series instance
             elseif isa(currentObj.data{jj}, "Series")
@@ -130,7 +130,7 @@ end
 
 end
 
-function writestudiablepart(fid, Swrite, nStudiables)
+function writeStudiablePart(fid, Swrite, nStudiables)
 %% Write uncompressed binary Surf file.
 % Prepare Z data
 Zint = Swrite.Z' / Swrite.dz;
@@ -228,7 +228,7 @@ fwrite(fid, Zint, 'int32');
 
 end
 
-function Swrite = convertunits(S)
+function Swrite = convertUnits(S)
 % Convert the Studiable units from µm to mm
 
 % Create temporary Surface instance for unit conversion

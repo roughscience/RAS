@@ -1,19 +1,19 @@
-function studiableSizes = getstudiablesize(SE)
-% getstudiablesize - Get the sizes of Studiable instances in a Series
-% instance
+function SE = writeStudiable(SE, varargin)
+% writeStudiable - Write all Studiable file
 %
 % Syntax
 %
-%     studiableSizes = SE.getstudiablesize()
+%     SE.writeStudiable(varargin)
 %
 % Description
 %
-%     getstudiablesize get the sizes of all Studiable instances from a
-%     Series instance recursively.
+%     writeStudiable writes all Studiable instances from a Series instance
+%     into their own file.
 %
 % Input arguments
 %
 %     SE        Series object (Series)
+%     filename string
 %
 % Parameter name/value pairs   {default}
 % 
@@ -25,11 +25,11 @@ function studiableSizes = getstudiablesize(SE)
 %
 % Example 1
 %
-%     % Get sizes of all Studiable instances from a Series instance
+%     % Write all Studiable instances from a Series instance
 %     S = Surface(512);
 %     S.Z = rand(512);
 %     SE = Series(S);
-%     studiableSizes = SE.getstudiablesize();
+%     SE.writeStudiable();
 %
 % See also: Series
 %
@@ -38,15 +38,13 @@ function studiableSizes = getstudiablesize(SE)
 %     None
 %
 % Author: R. Guibert
-% Date: 18/10/2025
-
-studiableSizes = cell(0);
+% Date: 17/10/2025
 
 for ii = 1:numel(SE.data)
     % Check if data are a Surface instance
     if isa(SE.data{ii}, "Studiable")
         % Apply function to the Surface instance
-        studiableSizes =  [studiableSizes; size(SE.data{ii}.Z)];
+        SE.data{ii} = SE.data{ii}.write(varargin{:});
 
     % Recursive loop through data stored inside the Series instance
     elseif isa(SE.data{ii}, "Series")
@@ -55,16 +53,15 @@ for ii = 1:numel(SE.data)
         for jj = 1:numel(currentObj.data)
             % Check if data are a Surface instance
             if isa(currentObj.data{jj}, "Studiable")
-                % Apply function to the Studiable instance
-                studiableSizes =  [studiableSizes; ...
-                    size(currentObj.data{ii}.Z)];
+                % Apply function to the Surface instance
+                currentObj.data{jj} = ...
+                    currentObj.data{jj}.write(varargin{:});
 
             % Check if data are a Series instance
             elseif isa(currentObj.data{jj}, "Series")
                 % Propagate function to the Series instance
-                studiableSizes = [studiableSizes; ...
-                    currentObj.data{jj}.getstudiablesize()];
-
+                currentObj.data{jj} = ...
+                    currentObj.data{jj}.write(varargin{:});
             end
         end
 

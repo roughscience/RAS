@@ -62,23 +62,23 @@ classdef (Abstract) Studiable3D < Studiable
         %% Surface processing
         S = fill(S)
         S = resample(S, targetSize)
-        [S, Sform, formCoeff] = removeform(S, order)
-        [SLP, SHP] = gaussianfilter(S, scales)
-        Soutput = patchwork(S, scales, options)
-        S = autocorrelation(S)
+        [S, Sform, formCoeff] = removeForm(S, order)
+        [SLP, SHP] = gaussianFilter(S, scales)
+        Soutput = computePatchwork(S, scales, options)
+        S = autocorrelate(S)
 
         %% Data update
         S = update(S, Z)
-        S = randompick(S, npick, length, options)
+        S = randomPick(S, npick, length, options)
 
         %% Plotting
         h = plot(S)
         
         %% Conversion
-        mat = tomatrix(S)
+        mat = toTensor(S)
 
         %% Data validation
-        scales = validatescale(S, scales)
+        scales = validateScale(S, scales)
 
     end
 

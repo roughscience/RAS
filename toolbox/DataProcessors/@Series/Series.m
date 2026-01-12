@@ -92,25 +92,25 @@ classdef Series
         % h = plot(obj);
         
         %% Series analysis
-        results = roughnessparameters(SE)
+        results = computeRoughnessParameters(SE)
 
         %% Data read and write
         SE = write(SE, varargin)
-        SE = writestudiable(SE, varargin)
+        SE = writeStudiable(SE, varargin)
 
         %% Series information
-        nStudiable = getnumberstudiable(SE)
-        studiableClasses = getstudiableclass(SE)
-        result = issamestudiableclass(SE)
-        studiableSizes = getstudiablesize(SE)
-        result = issamestudiablesize(SE)
-        S = getstudiabletemplate(SE)
+        nStudiable = getStudiableNumber(SE)
+        studiableClasses = getStudiableClass(SE)
+        result = isSameStudiableClass(SE)
+        studiableSizes = getStudiableSize(SE)
+        result = isSamestudiableSize(SE)
+        S = getStudiableTemplate(SE)
 
         %% Data transformation
         T = toTensor(SE)
 
         %% Metrology
-        S = uncertainties(SE)
+        S = computeUncertainties(SE)
         
     end
 

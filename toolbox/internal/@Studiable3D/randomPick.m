@@ -1,13 +1,13 @@
-function S = randompick(S, npick, length, options)
-% randompick - Randomly pick sub-regions of a Studiable3D instance
+function S = randomPick(S, nPick, length, options)
+% randomPick - Randomly pick sub-regions of a Studiable3D instance
 %
 % Syntax
 %
-%     S = randompick(S, npick, length, options)
+%     S = S.randomPick(npick, length, options)
 %
 % Description
 %
-%     randompick randomly picks sub-regions from a Studiable3D instance
+%     randomPick randomly picks sub-regions from a Studiable3D instance
 %
 % Input arguments
 %
@@ -29,13 +29,13 @@ function S = randompick(S, npick, length, options)
 %
 %     % Randomly pick sub-regions
 %     S = Surface("Abrasion.sur");
-%     S = S.randompick(50, [150 200]);
+%     S = S.randomPick(50, [150 200]);
 %
 % Example 2
 %
 %     % Randomly pick sub-regions and save each pick
 %     S = Surface("Abrasion.sur");
-%     S.randompick(50, [150 200], autosave = true);
+%     S.randomPick(50, [150 200], autosave = true);
 %
 % See also: Studiable3D, Surface
 %
@@ -48,7 +48,7 @@ function S = randompick(S, npick, length, options)
 
 arguments
     S Studiable3D
-    npick double {mustBePositive, mustBeInteger}
+    nPick double {mustBePositive, mustBeInteger}
     length double
     options.autosave logical = false
 end
@@ -90,14 +90,14 @@ maxPos = [S.Ny S.dx] - pickDim;
 % Copy original Studiable3D instance
 Sbase = S;
 
-if npick > 1 && nargout >= 1
+if nPick > 1 && nargout >= 1
     % If number of pick is higher than one, output is a Series instance
     S = Series();
 
 end
 
 % Loop through random picks
-for ii = 1:npick
+for ii = 1:nPick
     % Determine indexes for rows
     rowBegin = randi(maxPos(1));
     rowEnd = rowBegin + pickDim(1) - 1;
@@ -122,7 +122,7 @@ for ii = 1:npick
     if nargout >= 1
         % Add to the Series output instance if number of picks is higher
         % than 1
-        if npick > 1
+        if nPick > 1
             S = S.push(Stemp);
 
         else

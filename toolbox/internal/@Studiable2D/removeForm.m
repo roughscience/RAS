@@ -1,13 +1,13 @@
-function [P, Pform, formCoeff] = removeform(P, order)
-% removeform - Remove form from Studiable2D instance
+function [P, Pform, formCoeff] = removeForm(P, order)
+% removeForm - Remove form from Studiable2D instance
 %
 % Syntax
 %
-%     [P, Pform, formCoeff] = P.removeform(order)
+%     [P, Pform, formCoeff] = P.removeForm(order)
 %
 % Description
 %
-%     removeform removes the form of a Studiable2D instance. Form is also
+%     removeForm removes the form of a Studiable2D instance. Form is also
 %     calculated if second output argument is asked. Regression
 %     coefficients from form can be obtained if third output argument is
 %     asked.
@@ -31,13 +31,13 @@ function [P, Pform, formCoeff] = removeform(P, order)
 %
 %     % Remove third order form from Profile instance
 %     P = Profile("skin.pro");
-%     P2 = P.removeform(3);
+%     P2 = P.removeForm(3);
 %
 % Example 2
 %
 %     % Remove third order form from Profile instance and get form
 %     P = Profile("skin.pro");
-%     [P2, P2form, fitcoeff] = P.removeform(3);
+%     [P2, P2form, fitcoeff] = P.removeForm(3);
 %
 % See also: Studiable2D, Profile
 %

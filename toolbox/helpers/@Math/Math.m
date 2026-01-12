@@ -21,7 +21,7 @@ classdef (Abstract) Math
 %
 %     None
 %
-% See also: argclosest
+% See also: argClosest
 %
 % References: 
 %
@@ -31,7 +31,7 @@ classdef (Abstract) Math
 % Date: 10/05/2025
 
     methods (Static)
-        idx = argclosest(data, value)
+        idx = argClosest(data, value)
         
     end
 end

@@ -1,13 +1,13 @@
-function results = roughnessparameters(S)
-% roughnessparameters - Compute roughness parameters of a Surface instance
+function results = computeRoughnessParameters(S)
+% computeRoughnessParameters - Compute roughness parameters of a Surface instance
 %
 % Syntax
 %
-%     results = roughnessparameters(S)
+%     results = S.computeRoughnessParameters()
 %
 % Description
 %
-%     roughnessparameters computes roughness parameters according to
+%     computeRoughnessParameters computes roughness parameters according to
 %     ISO 25 178-2 and stores results in a table
 %
 % Input arguments
@@ -25,7 +25,7 @@ function results = roughnessparameters(S)
 % Example 1
 %
 %     % Compute roughness parameters
-%     result = S.roughnessparameters();
+%     result = S.computeRoughnessParameters();
 %
 % See also: Surface
 %
@@ -44,7 +44,7 @@ end
 results = table;
 
 % Compute height parameters
-parameters = ISO25178.heightparameters(S);
+parameters = computeFunctionalParameterseters(S);
 results.Sa = parameters.Sa;
 results.Sp = parameters.Sp;
 results.Sv = parameters.Sv;
@@ -54,17 +54,17 @@ results.Ssk = parameters.Ssk;
 results.Sku = parameters.Sku;
 
 % Compute hybrid parameters
-parameters = ISO25178.hybridparameters(S);
+parameters = computeFunctionalParameterseters(S);
 results.Sdq = parameters.Sdq;
 results.Sdr = parameters.Sdr;
 
 % Compute spatial parameters
-parameters = ISO25178.spatialparameters(S.autocorrelation);
+parameters = computeFunctionalParametersmeters(S.autocorrelation);
 results.Sal = parameters.Sal;
 results.Str = parameters.Str;
 
 % Compute functional parameters
-parameters = ISO25178.functionalparameters(S);
+parameters = computeFunctionalParametersarameters(S);
 results.Sk = parameters.Sk;
 results.Smr = parameters.Smr;
 results.Smc = parameters.Smc;

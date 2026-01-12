@@ -1,14 +1,14 @@
-function parameters = functionalparameters(AFC, p, q)
-% functionalparameters - Compute functional parameters of a Studiable3D
+function parameters = computeFunctionalParameters(AFC, p, q)
+% computeFunctionalParameters - Compute functional parameters of a Studiable3D
 % instance
 %
 % Syntax
 %
-%     parameters = functionalparameters(AFC, p, q)
+%     parameters = ISO25178.computeFunctionalParameters(AFC, p, q)
 %
 % Description
 %
-%     functionalparameters computes roughness functional parameters
+%     computeFunctionalParameters computes roughness functional parameters
 %     according to ISO 25 178-2 and stores results in a structure
 %
 % Input arguments
@@ -29,9 +29,9 @@ function parameters = functionalparameters(AFC, p, q)
 % Example 1
 %
 %     % Compute roughness functional parameters
-%     result = ISO25178.functionalparameters(S);
+%     result = ISO25178.computeFunctionalParameters(S);
 %
-% See also: ISO25178, Surface, roughnessparameters
+% See also: ISO25178, Surface, computeRoughnessParameters
 %
 % References: 
 %
@@ -82,14 +82,14 @@ parameters.Smrk2 = AFC.fitSmr(AFC.ylower);
 
 % Compute Spk
 % Get the closest height value from yupper
-idx = Math.argclosest(AFC.heights, AFC.yupper);
+idx = Math.argClosest(AFC.heights, AFC.yupper);
 % Compute area
 A1 = abs(trapz(AFC.heights(1:idx), AFC.materialRatio(1:idx)));
 parameters.Spk = 2 * A1 / parameters.Smrk1;
 
 % Compute Svk
 % Get the closest height value from ylower
-idx = Math.argclosest(AFC.heights, AFC.ylower);
+idx = Math.argClosest(AFC.heights, AFC.ylower);
 % Compute area
 A2 = abs(trapz(AFC.heights(idx-1:end), ...
     100 - AFC.materialRatio(idx-1:end)));
@@ -101,17 +101,17 @@ parameters.Vmp = abs(trapz(AFC.heights(1:idx), ....
     AFC.materialRatio(1:idx)) / 100);
 
 % Compute Vmc
-idx = Math.argclosest(AFC.heights, AFC.fitSmc(q));
+idx = Math.argClosest(AFC.heights, AFC.fitSmc(q));
 parameters.Vmc = abs(trapz(AFC.heights(1:idx), ...
     AFC.materialRatio(1:idx)) / 100) - parameters.Vmp;
 
 % Compute Vvv
-idx = Math.argclosest(AFC.heights, AFC.fitSmc(q));
+idx = Math.argClosest(AFC.heights, AFC.fitSmc(q));
 parameters.Vvv = abs(trapz(AFC.heights(idx:end), ...
     100 - AFC.materialRatio(idx:end)) / 100);
 
 % Compute Vvc
-idx = Math.argclosest(AFC.heights, AFC.fitSmc(p));
+idx = Math.argClosest(AFC.heights, AFC.fitSmc(p));
 parameters.Vvc = abs(trapz(AFC.heights(idx:end), ...
     100 - AFC.materialRatio(idx:end)) / 100) - parameters.Vvv;
 

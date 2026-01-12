@@ -1,14 +1,15 @@
-function parameters = heightparameters(S)
-% heightparameters - Compute height parameters of a Studiable3D instance
+function parameters = computeHeightParameters(S)
+% computeHeightParameters - Compute height parameters of a Studiable3D
+% instance
 %
 % Syntax
 %
-%     parameters = heightparameters(S)
+%     parameters = ISO25178.computeHeightParameters(S)
 %
 % Description
 %
-%     heightparameters computes roughness height parameters according to
-%     ISO 25 178-2 and stores results in a structure
+%     computeHeightParameters computes roughness height parameters
+%     according to ISO 25 178-2 and stores results in a structure
 %
 % Input arguments
 %
@@ -27,7 +28,7 @@ function parameters = heightparameters(S)
 %     % Compute roughness height parameters
 %     result = ISO25178.heightparameters(S);
 %
-% See also: ISO25178, Surface, roughnessparameters
+% See also: ISO25178, Surface, computeRoughnessParameters
 %
 % References: 
 %

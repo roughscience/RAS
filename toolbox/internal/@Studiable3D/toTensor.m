@@ -1,13 +1,13 @@
-function mat = tomatrix(S)
-% tomatrix - Implement tomatrix in Studiable3D instance
+function mat = toTensor(S)
+% toTensor - Implement toTensor in Studiable3D instance
 %
 % Syntax
 %
-%     mat = tomatrix(S)
+%     mat = S.toTensor()
 %
 % Description
 %
-%     Convert Studiable3D instance to matrix. Only keeps Z matrix in
+%     Convert Studiable3D instance to array. Only keeps Z matrix in
 %     Studiable3D instance
 %
 % Input arguments
@@ -26,7 +26,7 @@ function mat = tomatrix(S)
 %
 %     % Convert Studiable3D instance to matrix
 %     S = Surface('Abrasion.sur');
-%     mat = S.tomatrix();
+%     mat = S.toTensor();
 %
 % See also: Surface, removeform
 %

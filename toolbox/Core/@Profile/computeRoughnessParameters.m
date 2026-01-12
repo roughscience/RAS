@@ -1,13 +1,13 @@
-function results = roughnessparameters(P)
-% roughnessparameters - Compute roughness parameters of a Profile instance
+function results = computeRoughnessParameters(P)
+% computeRoughnessParameters - Compute roughness parameters of a Profile instance
 %
 % Syntax
 %
-%     results = roughnessparameters(P)
+%     results = P.computeRoughnessParameters()
 %
 % Description
 %
-%     roughnessparameters computes roughness parameters according to
+%     computeRoughnessParameters computes roughness parameters according to
 %     ISO 21 920-2 and stores results in a table
 %
 % Input arguments
@@ -25,7 +25,7 @@ function results = roughnessparameters(P)
 % Example 1
 %
 %     % Compute roughness parameters
-%     result = P.roughnessparameters();
+%     result = P.computeRoughnessParameters();
 %
 % See also: Profile
 %
@@ -44,7 +44,7 @@ end
 results = table;
 
 % Compute height parameters
-parameters = ISO21920.heightparameters(P);
+parameters = computeHeightParameters(P);
 results.Ra = parameters.Ra;
 results.Rp = parameters.Rp;
 results.Rpt = parameters.Rpt;
@@ -58,7 +58,7 @@ results.Rsk = parameters.Rsk;
 results.Rku = parameters.Rku;
 
 % Compute hybrid parameters
-parameters = ISO21920.hybridparameters(P);
+parameters = computeHeightParameters(P);
 results.Rdq = parameters.Rdq;
 results.Rda = parameters.Rda;
 results.Rdt = parameters.Rdt;
@@ -66,5 +66,5 @@ results.Rdl = parameters.Rdl;
 results.Rdr = parameters.Rdr;
 
 % % Compute spatial parameters
-% parameters = ISO21920.spatialparameters(P.autocorrelation);
+% parameters = ISO21920.computeSpatialparameters(P.autocorrelate());
 % results.Ral = parameters.Ral;

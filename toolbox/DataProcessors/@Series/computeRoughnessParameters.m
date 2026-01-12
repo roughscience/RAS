@@ -1,16 +1,16 @@
-function results = roughnessparameters(SE)
-% roughnessparameters - Compute roughness parameters of data stored in a
+function results = computeRoughnessParameters(SE)
+% computeRoughnessParameters - Compute roughness parameters of data stored in a
 % Series instances
 %
 % Syntax
 %
-%     results = roughnessparameters(SE)
+%     results = SE.computeRoughnessParameters()
 %
 % Description
 %
-%     roughnessparameters computes roughness parameters for all data stored
-%     in a Series instance according to ISO 25 178-2 and stores results in
-%     a table
+%     computeRoughnessParameters computes roughness parameters for all data
+%     stored in a Series instance according to ISO 25 178-2 and stores
+%     results in a table
 %
 % Input arguments
 %
@@ -28,7 +28,7 @@ function results = roughnessparameters(SE)
 %
 %     % Compute roughness parameters on all data stored in a Series
 %     instance
-%     result = SE.roughnessparameters();
+%     result = SE.computeRoughnessParameters();
 %
 % See also: Series, Surface
 %
@@ -45,7 +45,7 @@ results = table;
 % Loop through data stored in the Series instance
 for ii = 1:numel(SE.data)
     % Compute roughness parameters
-    temptable = SE.data{ii}.roughnessparameters();
+    temptable = SE.data{ii}.computeRoughnessParameters();
 
     % Add file name to the table
     if isprop(SE.data{ii}, "File")

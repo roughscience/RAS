@@ -58,14 +58,14 @@ classdef (Abstract) Studiable2D < Studiable
         %% Profile processing
         P = fill(P)
         % P = resample(P, targetSize)
-        [P, Pform, formCoeff] = removeform(P, order)
+        [P, Pform, formCoeff] = removeForm(P, order)
         % [PLP, PHP] = gaussianfilter(P, scales)
 
         %% Plotting
         h = plot(S)
 
         %% Conversion
-        mat = tomatrix(P)
+        mat = toTensor(P)
     end
 
 end

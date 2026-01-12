@@ -45,7 +45,7 @@ arguments
 end
 
 % Get number of studiables to write
-nStudiables = SE.getstudiablenumber();
+nStudiables = SE.getStudiableNumber();
 
 % Check a Studiable instance is in the Series instance
 if nStudiables < 1
@@ -93,7 +93,7 @@ for ii = 1:numel(SE.data)
 end
 
 % Define tensor size
-sizeStudiable = SE.getstudiablesize();
+sizeStudiable = SE.getStudiableSize();
 sizeStudiable = sizeStudiable{1};
 sizeTensor = [sizeStudiable, nStudiables];
 

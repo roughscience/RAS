@@ -106,7 +106,7 @@ classdef Surface < Studiable3D
         end
 
         %% Surface analysis
-        results = roughnessparameters(S)
+        results = computeRoughnessParameters(S)
 
         %% Export
         S = write(S, varargin)

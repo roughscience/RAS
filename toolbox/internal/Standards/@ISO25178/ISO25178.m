@@ -34,10 +34,10 @@ classdef (Abstract) ISO25178
 
         methods (Static)
             %% Parameters calculation
-            parameters = heightparameters(S)
-            parameters = hybridparameters(S)
-            parameters = spatialparameters(S, s)
-            parameters = functionalparameters(AFC, p, q)
+            parameters = computeHeightParameters(S)
+            parameters = computeHybridParameters(S)
+            parameters = computeSpatialParameters(S, s)
+            parameters = computeFunctionalParameters(AFC, p, q)
             
         end
 

@@ -1,13 +1,13 @@
-function [SLP, SHP] = gaussianfilter(S, scales)
-% gaussianfilter - Apply gaussian filtering to Studiable3D instance
+function [SLP, SHP] = gaussianFilter(S, scales)
+% gaussianFilter - Apply gaussian filtering to Studiable3D instance
 %
 % Syntax
 %
-%     [SLP, SHP] = gaussianfilter(S, scales)
+%     [SLP, SHP] = S.gaussianFilter(scales)
 %
 % Description
 %
-%     gaussianfilter applies a gaussian filter to a Studiable3D instance.
+%     gaussianFilter applies a gaussian filter to a Studiable3D instance.
 %     Multiple scales, i.e., cut-offs can be used. In that case, a Series
 %     instance is returned.
 %
@@ -30,14 +30,14 @@ function [SLP, SHP] = gaussianfilter(S, scales)
 % Example 1
 %
 %     % Apply gaussian filter at scale 100 µm
-%     SLP = S.gaussianfilter(100);
+%     SLP = S.gaussianFilter(100);
 %
 % Example 2
 %
 %     % Apply gaussian filter at scales 100, 200 and 500 µm
 %     % SLP are the low-pass filtered data while SHP are high-pass filtered
 %     data
-%     [SLP, SHP] = S.gaussianfilter([100 200 500]);
+%     [SLP, SHP] = S.gaussianFilter([100 200 500]);
 %
 % See also: Studiable3D, Surface, Series
 %
@@ -55,7 +55,7 @@ end
 
 % Validate scales and remove scales outside of the scale range of the
 % Studiable3D instance
-scales = S.validatescale(scales);
+scales = S.validateScale(scales);
 
 % Determine lowest lateral resolutions
 lowestResolution = min([S.dx, S.dy]);

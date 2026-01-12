@@ -1,13 +1,13 @@
-function S = autocorrelation(S)
-% autocorrelation - Compute autocorrelation of a Studiable3D instance
+function S = autocorrelate(S)
+% autocorrelate - Compute autocorrelation of a Studiable3D instance
 %
 % Syntax
 %
-%     S = autocorrelation(S)
+%     S = S.autocorrelate()
 %
 % Description
 %
-%     autocorrelation computes autocorrelation of a Studiable3D instance
+%     autocorrelate computes autocorrelation of a Studiable3D instance
 %     and store results in the same class as input
 %
 % Input arguments
@@ -25,7 +25,7 @@ function S = autocorrelation(S)
 % Example 1
 %
 %     % Compute autocorrelation
-%     S = S.autocorrelation();
+%     S = S.autocorrelate();
 %
 % See also: Studiable3D, Surface
 %

@@ -1,14 +1,14 @@
-function S = uncertainties(SE)
-% uncertainties - Compute uncertainty map of all Studiable instances in a
-% Series instance
+function S = computeUncertainties(SE)
+% computeUncertainties - Compute uncertainty map of all Studiable instances
+% in a Series instance
 %
 % Syntax
 %
-%     S = SE.uncertainties()
+%     S = SE.computeUncertainties()
 %
 % Description
 %
-%     uncertainties computes the uncertainties map from data of all
+%     computeUncertainties computes the uncertainties map from data of all
 %     Studiable instances from a Series instance and store the
 %     uncertainties map into an instance of the same class than all
 %     Studiable instances.
@@ -34,7 +34,7 @@ function S = uncertainties(SE)
 %     S2.Z = rand(512);
 %     SE = Series(S);
 %     SE = SE.push(S2);
-%     uncertaintymap = SE.uncertainties();
+%     uncertaintymap = SE.computeUncertainties();
 %
 % See also: Series
 %
@@ -53,7 +53,7 @@ end
 T = SE.toTensor();
 
 % Get the Studiable template in the Series instance
-S = getstudiabletemplate(SE);
+S = getStudiableTemplate(SE);
 
 % Compute standard deviation along last dimension of the tensor
 lastDimension = numel(size(T));

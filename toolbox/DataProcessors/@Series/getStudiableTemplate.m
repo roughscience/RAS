@@ -1,15 +1,15 @@
-function studiableClasses = getstudiableclass(SE)
-% getstudiableclass - Get the classes of Studiable instances in a Series
-% instance
+function S = getStudiableTemplate(SE)
+% getStudiableTemplate - Get the Studiable template of Studiable instances
+% in a Series instance
 %
 % Syntax
 %
-%     studiableClasses = SE.getstudiableclass()
+%     S = SE.getStudiableTemplate()
 %
 % Description
 %
-%     getstudiableclass get the classes of all Studiable instances from a
-%     Series instance recursively.
+%     getStudiableTemplate gets a Studiable instance of the same class than
+%     all Studiable instances from a Series instance recursively.
 %
 % Input arguments
 %
@@ -25,11 +25,11 @@ function studiableClasses = getstudiableclass(SE)
 %
 % Example 1
 %
-%     % Get class of all Studiable instances from a Series instance
+%     % Get sizes of all Studiable instances from a Series instance
 %     S = Surface(512);
 %     S.Z = rand(512);
 %     SE = Series(S);
-%     studiableClasses = SE.getstudiableclass();
+%     S2 = SE.getStudiableTemplate();
 %
 % See also: Series
 %
@@ -38,15 +38,34 @@ function studiableClasses = getstudiableclass(SE)
 %     None
 %
 % Author: R. Guibert
-% Date: 17/10/2025
+% Date: 19/10/2025
 
-studiableClasses = [];
+arguments
+    SE Series
+end
+
+% Get number of studiables to write
+nStudiables = SE.getstudiablenumber();
+
+% Check a Studiable instance is in the Series instance
+if nStudiables < 1
+    error("No Studiable instance in the Series instance.");
+
+end
+
+% Check if all studiable instances have the same size
+if ~SE.issamestudiablesize()
+    error("All studiables must have the same size " ...
+        + "to be written into a file.");
+
+end
 
 for ii = 1:numel(SE.data)
     % Check if data are a Surface instance
     if isa(SE.data{ii}, "Studiable")
         % Apply function to the Surface instance
-        studiableClasses =  [studiableClasses; class(SE.data{ii})];
+        S = SE.data{ii};
+        break
 
     % Recursive loop through data stored inside the Series instance
     elseif isa(SE.data{ii}, "Series")
@@ -56,20 +75,16 @@ for ii = 1:numel(SE.data)
             % Check if data are a Surface instance
             if isa(currentObj.data{jj}, "Studiable")
                 % Apply function to the Studiable instance
-                studiableClasses =  [studiableClasses; ...
-                    class(currentObj.data{ii})];
+                S = SE.data{ii};
+                break
 
             % Check if data are a Series instance
             elseif isa(currentObj.data{jj}, "Series")
                 % Propagate function to the Series instance
-                studiableClasses = [studiableClasses; ...
-                    currentObj.data{jj}.getstudiableclass()];
+                S = currentObj.data{jj}.getStudiableTemplate();
 
             end
         end
 
     end
 end
-
-% Convert to string array
-studiableClasses = string(studiableClasses);

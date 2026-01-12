@@ -1,13 +1,13 @@
-function Soutput = patchwork(S, scales, options)
-% patchwork - Apply gaussian filtering to Studiable3D instance
+function Soutput = computePatchwork(S, scales, options)
+% computePatchwork - Apply gaussian filtering to Studiable3D instance
 %
 % Syntax
 %
-%     Soutput = patchwork(S, scales, options)
+%     Soutput = computePatchwork(S, scales, options)
 %
 % Description
 %
-%     patchwork creates a patchwork Studiable3D instance.
+%     computePatchwork creates a patchwork Studiable3D instance.
 %     Multiple scales, i.e., cut-offs can be used. In that case, a Series
 %     instance is returned.
 %
@@ -24,18 +24,18 @@ function Soutput = patchwork(S, scales, options)
 %  
 % Output
 %
-%     Soutput    Studiable3D instance (Studiable3D) or Series instance (Series)
-%     if multiple scales
+%     Soutput    Studiable3D instance (Studiable3D) or Series instance
+%                (Series) if multiple scales are given
 %
 % Example 1
 %
 %     % Compute patchwork at scale 100 µm
-%     S = S.patchwork(100);
+%     S = S.computePatchwork(100);
 %
 % Example 2
 %
 %     % Compute patchwork at scale 100 µm, 200 µm and 500 µm
-%     Soutput = S.patchwork([100 200 500]);
+%     Soutput = S.computePatchwork([100 200 500]);
 %
 % See also: Studiable3D, Surface, Series
 %
@@ -57,7 +57,7 @@ end
 
 % Validate scales and remove scales outside of the scale range of the
 % Studiable3D instance
-scales = S.validatescale(scales);
+scales = S.validateScale(scales);
 
 % Determine lowest lateral resolutions
 lowestResolution = min([S.dx, S.dy]);

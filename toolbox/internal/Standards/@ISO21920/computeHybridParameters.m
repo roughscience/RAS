@@ -1,14 +1,15 @@
-function parameters = hybridparameters(P)
-% hybridparameters - Compute hybrid parameters of a Studiable2D instance
+function parameters = computeHybridParameters(P)
+% computeHybridParameters - Compute hybrid parameters of a Studiable2D
+% instance
 %
 % Syntax
 %
-%     parameters = hybridparameters(P)
+%     parameters = ISO21920.computeHybridParameters(P)
 %
 % Description
 %
-%     hybridparameters computes roughness hybrid parameters according to
-%     ISO 21 920-2 and stores results in a structure
+%     computeHybridParameters computes roughness hybrid parameters
+%     according to ISO 21 920-2 and stores results in a structure
 %
 % Input arguments
 %
@@ -25,9 +26,9 @@ function parameters = hybridparameters(P)
 % Example 1
 %
 %     % Compute roughness hybrid parameters
-%     result = ISO21920.hybridparameters(P);
+%     result = ISO21920.computeHybridParameters(P);
 %
-% See also: ISO21920, Profile, roughnessparameters
+% See also: ISO21920, Profile, computeRoughnessParameters
 %
 % References: 
 %
@@ -51,7 +52,7 @@ if isnan(P.Z)
 
 else
     % Compute local slopes along X-axis in °
-    localslopes = rad2deg(atan(diff(P.Z) ./ P.dx));
+    localSlopes = rad2deg(atan(diff(P.Z) ./ P.dx));
 
     % Compute the evaluation length of the Profile instance
     evaluationLength = (P.Nx - 1) .* P.dx;
@@ -79,7 +80,7 @@ else
     parameters.Rda = rad2deg(parameters.Rda);
     
     % Compute Rdt
-    parameters.Rdt = max(abs(localslopes));
+    parameters.Rdt = max(abs(localSlopes));
 
     % Compute Rdl
     parameters.Rdl = sum( ...

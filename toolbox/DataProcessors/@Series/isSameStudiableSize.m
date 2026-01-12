@@ -1,14 +1,14 @@
-function result = issamestudiablesize(SE)
-% issamestudiablesize - Check if all the Studiable instances in a Series
+function result = isSameStudiableSize(SE)
+% isSameStudiableSize - Check if all the Studiable instances in a Series
 % have the same size
 %
 % Syntax
 %
-%     result = SE.issamestudiablesize()
+%     result = SE.isSameStudiableSize()
 %
 % Description
 %
-%     issamestudiablesize checks if all the Studiable instances in a Series
+%     isSameStudiableSize checks if all the Studiable instances in a Series
 %     instance have the same size
 %
 % Input arguments
@@ -30,9 +30,9 @@ function result = issamestudiablesize(SE)
 %     S = Surface(512);
 %     S.Z = rand(512);
 %     SE = Series(S);
-%     result = SE.issamestudiablesize();
+%     result = SE.isSameStudiableSize();
 %
-% See also: Series, getstudiablesize
+% See also: Series, getStudiableSize
 %
 % References: 
 %
@@ -42,7 +42,7 @@ function result = issamestudiablesize(SE)
 % Date: 18/10/2025
 
 % Get sizes of all Studiable instances
-studiableSizes = SE.getstudiablesize();
+studiableSizes = SE.getStudiableSize();
 
 % Check if all Studiable instances have the same size
 result = true;

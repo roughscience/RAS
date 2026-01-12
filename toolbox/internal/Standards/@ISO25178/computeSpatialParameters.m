@@ -1,14 +1,15 @@
-function parameters = spatialparameters(S, s)
-% spatialparameters - Compute spatial parameters of a Studiable3D instance
+function parameters = computeSpatialParameters(S, s)
+% computeSpatialParameters - Compute spatial parameters of a Studiable3D
+% instance
 %
 % Syntax
 %
-%     parameters = spatialparameters(S, s)
+%     parameters = ISO25178.spatialparameters(S, s)
 %
 % Description
 %
-%     heightparameters computes roughness spatial parameters according to
-%     ISO 25 178-2 and stores results in a structure
+%     computeSpatialParameters computes roughness spatial parameters
+%     according to ISO 25 178-2 and stores results in a structure
 %
 % Input arguments
 %
@@ -26,9 +27,9 @@ function parameters = spatialparameters(S, s)
 % Example 1
 %
 %     % Compute roughness spatial parameters
-%     result = ISO25178.spatialparameters(S);
+%     result = ISO25178.computeSpatialParameters(S);
 %
-% See also: ISO25178, Surface, roughnessparameters
+% See also: ISO25178, Surface, computeRoughnessParameters
 %
 % References: 
 %
@@ -49,22 +50,22 @@ mask = S.Z >= s .* max(S.Z, [], 'all');
 mask = bwperim(mask);
 
 % Determine binary mask size
-masksize = size(mask);
+maskSize = size(mask);
 
 % Find position of true values
 [row, column] = find(mask);
 
 % Adapt positions to the center of map
-midpos = masksize ./ 2;
+midpos = maskSize ./ 2;
 row = row - midpos(1);
 column = column - midpos(2);
 
 % Compute perimeter distance to the center of the map
-distperim = sqrt((row .* S.dy).^2 + (column .* S.dx).^2);
+distPerim = sqrt((row .* S.dy).^2 + (column .* S.dx).^2);
 
 % Determine shortest distance, i.e., Sal roughness parameter
-parameters.Sal = min(distperim);
+parameters.Sal = min(distPerim);
 
 % Compute shortest distance over largest distance, i.e., Str roughness
 % parameter
-parameters.Str = parameters.Sal ./ max(distperim);
+parameters.Str = parameters.Sal ./ max(distPerim);

@@ -1,14 +1,14 @@
-function parameters = heightparameters(P, options)
-% heightparameters - Compute height parameters of a Studiable2D instance
+function parameters = computeHeightParameters(P, options)
+% computeHeightParameters - Compute height parameters of a Studiable2D instance
 %
 % Syntax
 %
-%     parameters = heightparameters(P, options)
+%     parameters = ISO21920.computeHeightParameters(P, options)
 %
 % Description
 %
-%     heightparameters computes roughness height parameters according to
-%     ISO 21 920-2 and stores results in a structure
+%     computeHeightParameters computes roughness height parameters
+%     according to ISO 21 920-2 and stores results in a structure
 %
 % Input arguments
 %
@@ -26,9 +26,9 @@ function parameters = heightparameters(P, options)
 % Example 1
 %
 %     % Compute roughness height parameters
-%     result = ISO21920.heightparameters(S);
+%     result = ISO21920.computeHeightParameters(P);
 %
-% See also: ISO21920, Profile, roughnessparameters
+% See also: ISO21920, Profile, computeRoughnessParameters
 %
 % References: 
 %
@@ -56,7 +56,7 @@ parameters.Rku = kurtosis(P.Z);
 
 
 % Get profile sections according to ISO 21920-2 standard
-sections = ISO21920.getsections(P, ...
+sections = P.getSections(...
     evaluationSectionNumber = options.evaluationSectionNumber);
 
 % Compute Rt

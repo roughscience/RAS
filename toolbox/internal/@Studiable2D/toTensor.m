@@ -1,13 +1,13 @@
-function mat = tomatrix(S)
-% tomatrix - Implement tomatrix in Studiable2D instance
+function mat = toTensor(P)
+% toTensor - Implement toTensor in Studiable2D instance
 %
 % Syntax
 %
-%     mat = tomatrix(S)
+%     mat = P.toTensor()
 %
 % Description
 %
-%     Convert Studiable2D instance to matrix. Only keeps Z matrix in
+%     Convert Studiable2D instance to array. Only keeps Z matrix in
 %     Studiable2D instance
 %
 % Input arguments
@@ -26,7 +26,7 @@ function mat = tomatrix(S)
 %
 %     % Convert Studiable2D instance to matrix
 %     P = Profile('Sandblastique.pro');
-%     mat = P.tomatrix();
+%     mat = P.toTensor();
 %
 % See also: Studiable2D, Profile
 %
@@ -38,4 +38,4 @@ function mat = tomatrix(S)
 % Date: 17/03/2025
 
 % Extract S.Z matrix from Studiable2D
-mat = S.Z;
+mat = P.Z;

@@ -1,14 +1,14 @@
-function scales = validatescale(S, scales)
-% validatescale - Validate scales regarding the scale range of a
+function scales = validateScale(S, scales)
+% validateScale - Validate scales regarding the scale range of a
 % Studiable3d instance
 %
 % Syntax
 %
-%     scales = validatescale(S, scales)
+%     scales = S.validateScale(scales)
 %
 % Description
 %
-%     validatescales checks if scales are contained inside the scale range
+%     validateScale checks if scales are contained inside the scale range
 %     of a Studiable3D instance and remove value if outside of the scale
 %     range
 %
@@ -28,7 +28,7 @@ function scales = validatescale(S, scales)
 % Example 1
 %
 %     % Validate scales
-%     scales = S.validatescale(100:100:1000);
+%     scales = S.validateScale(100:100:1000);
 %
 % See also: Studiable3D, Surface, Series
 %

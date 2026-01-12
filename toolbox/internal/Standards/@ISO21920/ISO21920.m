@@ -34,12 +34,12 @@ classdef (Abstract) ISO21920
 
         methods (Static)
             %% Parameters calculation
-            parameters = heightparameters(P, options)
-            parameters = hybridparameters(P)
-            % parameters = spatialparameters(P, s)
+            parameters = computeHeightParameters(P, options)
+            parameters = computeHybridParameters(P)
+            % parameters = computeSpatialparameters(P, s)
 
             %% Helpers
-            sections = getsections(P, options)
+            sections = getSections(P, options)
         end
 
 end

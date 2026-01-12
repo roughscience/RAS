@@ -1,13 +1,13 @@
-function idx = argclosest(data, value)
-% argclosest - Find closest value inside an array
+function idx = argClosest(data, value)
+% argClosest - Find closest value inside an array
 %
 % Syntax
 %
-%     idx = argclosest(data, value)
+%     idx = argClosest(data, value)
 %
 % Description
 %
-%     argclosest finds the closest value inside an array based on minimum
+%     argClosest finds the closest value inside an array based on minimum
 %     of differences
 %
 % Input arguments
@@ -26,7 +26,7 @@ function idx = argclosest(data, value)
 % Example 1
 %
 %     % Find value
-%     idx = argclosest([1 5 9 15], 8.5);
+%     idx = Math.argClosest([1 5 9 15], 8.5);
 %
 % See also: Math
 %
