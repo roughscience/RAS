@@ -47,10 +47,14 @@ if isa(value, class(S))
     if S.Nx == value.Nx && S.Ny == value.Ny
         % Perform addition
         S.Z = S.Z + value.Z;
+        
     else
         % Raise size error
-        error('Class instances have different sizes.')
+        error("RAS:Surface:sizeDimensionsMustMatch", ...
+              "Class instances have different sizes.");
+
     end
+
 elseif isnumeric(value)
     % Perform addition
     S.Z = S.Z + value;

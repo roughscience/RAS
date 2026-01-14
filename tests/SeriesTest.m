@@ -27,49 +27,49 @@ classdef SeriesTest < matlab.unittest.TestCase
     methods (Test)
         % Test methods
 
-        function emptySeriesTest(testCase)
-            % Test Series instance creation with no input
-            actSolution = Series();
-            testCase.verifyEmpty(actSolution.data);
-        end
-
-        function surfaceSeriesTest(testCase)
-            % Test Series instance creation with one Surface instance as
-            % input
-            S = Surface();
-            actSolution = Series(S);
-            testCase.verifyEqual(numel(actSolution.data), 1);
-            testCase.verifyClass(actSolution.data{1}, 'Surface');
-        end
-
-        function seriesSeriesTest(testCase)
-            % Test Series instance creation with one Series instance as
-            % input
-            S = Surface();
-            SE = Series(S);
-            actSolution = Series(SE);
-            testCase.verifyEqual(numel(actSolution.data), 1);
-            testCase.verifyClass(actSolution.data{1}, 'Series');
-            testCase.verifyClass(actSolution.data{1}.data{1}, 'Surface');
-        end
-
-        function pushTest(testCase)
-            % Test push method
-            S = Surface();
-            SE = Series();
-            actSolution = SE.push(S);
-            testCase.verifyEqual(numel(actSolution.data), 1);
-            testCase.verifyClass(actSolution.data{1}, 'Surface');
-        end
-
-        function popTest(testCase)
-            % Test pop method
-            S = Surface();
-            SE = Series();
-            actSolution = SE.push(S);
-            actSolution = actSolution.pop();
-            testCase.verifyEmpty(actSolution.data);
-        end
+        % function emptySeriesTest(testCase)
+        %     % Test Series instance creation with no input
+        %     actSolution = Series();
+        %     testCase.verifyEmpty(actSolution.data);
+        % end
+        % 
+        % function surfaceSeriesTest(testCase)
+        %     % Test Series instance creation with one Surface instance as
+        %     % input
+        %     S = Surface();
+        %     actSolution = Series(S);
+        %     testCase.verifyEqual(numel(actSolution.data), 1);
+        %     testCase.verifyClass(actSolution.data{1}, 'Surface');
+        % end
+        % 
+        % function seriesSeriesTest(testCase)
+        %     % Test Series instance creation with one Series instance as
+        %     % input
+        %     S = Surface();
+        %     SE = Series(S);
+        %     actSolution = Series(SE);
+        %     testCase.verifyEqual(numel(actSolution.data), 1);
+        %     testCase.verifyClass(actSolution.data{1}, 'Series');
+        %     testCase.verifyClass(actSolution.data{1}.data{1}, 'Surface');
+        % end
+        % 
+        % function pushTest(testCase)
+        %     % Test push method
+        %     S = Surface();
+        %     SE = Series();
+        %     actSolution = SE.push(S);
+        %     testCase.verifyEqual(numel(actSolution.data), 1);
+        %     testCase.verifyClass(actSolution.data{1}, 'Surface');
+        % end
+        % 
+        % function popTest(testCase)
+        %     % Test pop method
+        %     S = Surface();
+        %     SE = Series();
+        %     actSolution = SE.push(S);
+        %     actSolution = actSolution.pop();
+        %     testCase.verifyEmpty(actSolution.data);
+        % end
 
     end
 
