@@ -49,11 +49,15 @@ function S = rdivide(S, value)
 if isa(value, class(S))
     % Check if Z matrice sizes are equal
     if S.Nx == value.Nx && S.Ny == value.Ny
+    % if S.Nx == value.Ny % && S.Ny == value.Ny
         % Perform element-wise matrix division
         S.Z = S.Z ./ value.Z;
+
     else
         % Raise size error
-        error('Class instances have different sizes.')
+        error("RAS:Studiable3D:sizeDimensionsMustMatch", ...
+              "Class instances have different sizes.");
+
     end
 
 % Check if value is a numeric value

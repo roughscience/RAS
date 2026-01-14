@@ -52,14 +52,14 @@ function S = minus(S, value)
 
 % Check if value is the same class as S
 if isa(value, class(S))
-    % Check if Z matrice sizes are equal
+    % Check if Z array sizes are equal
     if S.Nx == value.Nx && S.Ny == value.Ny
         % Perform substraction
         S.Z = S.Z - value.Z;
-        
+
     else
         % Raise size error
-        error("RAS:Surface:sizeDimensionsMustMatch", ...
+        error("RAS:Studiable3D:sizeDimensionsMustMatch", ...
               "Class instances have different sizes.");
         
     end

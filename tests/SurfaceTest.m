@@ -21,6 +21,7 @@ classdef SurfaceTest < matlab.unittest.TestCase
         instanceD
         numericArray
         numericArrayUncompatibleSize
+
     end
 
     methods (TestClassSetup)
@@ -179,10 +180,9 @@ classdef SurfaceTest < matlab.unittest.TestCase
             B = testCase.instanceC;
             testCase.verifyError(...
                 @() A + B, ...
-                "RAS:Surface:sizeDimensionsMustMatch");
+                "RAS:Studiable3D:sizeDimensionsMustMatch");
 
         end
-
 
         %% minus method tests
         function substractValue(testCase)
@@ -231,7 +231,18 @@ classdef SurfaceTest < matlab.unittest.TestCase
             B = testCase.instanceC;
             testCase.verifyError(...
                 @() A - B, ...
-                "RAS:Surface:sizeDimensionsMustMatch");
+                "RAS:Studiable3D:sizeDimensionsMustMatch");
+
+        end
+
+        %% uminus method tests
+        function unaryMinus(testCase)
+            % Test uminus method
+            actSolution = testCase.instanceA;
+            expSolution = actSolution;
+            actSolution = - actSolution;
+            expSolution.Z = - expSolution.Z;
+            testCase.verifyEqual(actSolution, expSolution);
 
         end
 
@@ -282,7 +293,7 @@ classdef SurfaceTest < matlab.unittest.TestCase
             B = testCase.instanceC;
             testCase.verifyError(...
                 @() A .* B, ...
-                "RAS:Surface:sizeDimensionsMustMatch");
+                "RAS:Studiable3D:sizeDimensionsMustMatch");
 
         end
 
@@ -331,13 +342,9 @@ classdef SurfaceTest < matlab.unittest.TestCase
             % Test mtimes method with another Surface instance
             A = testCase.instanceA;
             B = testCase.instanceB;
-            % actSolution = A * B;
-            % expSolution = A;
-            % expSolution.Z = A.Z * B.Z;
-            % testCase.verifyEqual(actSolution, expSolution);
             testCase.verifyError(...
                 @() A * B, ...
-                "RAS:Surface:innerdim");
+                "RAS:Studiable3D:innerdim");
 
         end
 
@@ -359,8 +366,310 @@ classdef SurfaceTest < matlab.unittest.TestCase
             B = testCase.instanceD;
             testCase.verifyError(...
                 @() A * B, ...
-                "RAS:Surface:innerdim");
+                "RAS:Studiable3D:innerdim");
             
+        end
+
+        %% rdivide method tests
+        function divideValue(testCase)
+            % Test rdivide method with numeric value
+            actSolution = testCase.instanceA;
+            expSolution = actSolution;
+            actSolution = actSolution ./ 2;
+            expSolution.Z = expSolution.Z ./ 2;
+            testCase.verifyEqual(actSolution, expSolution);
+
+        end
+
+        function divideArraySameSize(testCase)
+            % Test rdivide method with numeric array with same size
+            actSolution = testCase.instanceA;
+            expSolution = actSolution;
+            actSolution = actSolution ./ testCase.numericArray;
+            expSolution.Z = expSolution.Z ./ testCase.numericArray;
+            testCase.verifyEqual(actSolution, expSolution);
+
+        end
+
+        function divideArrayDifferentSize(testCase)
+            % Test rdivide method with numeric array with different size
+            actSolution = testCase.instanceA;
+            testCase.verifyError(...
+                @() actSolution ./ testCase.numericArray.', ...
+                "MATLAB:sizeDimensionsMustMatch");
+
+        end
+
+        function divideInstanceSameSize(testCase)
+            % Test rdivide method with another Surface instance
+            A = testCase.instanceA;
+            B = testCase.instanceB;
+            actSolution = A ./ B;
+            expSolution = A;
+            expSolution.Z = A.Z ./ B.Z;
+            testCase.verifyEqual(actSolution, expSolution);
+
+        end
+
+        function divideInstanceDifferentSize(testCase)
+            % Test rdivide method with another Surface instance
+            A = testCase.instanceA;
+            B = testCase.instanceC;
+            testCase.verifyError(...
+                @() A ./ B, ...
+                "RAS:Studiable3D:sizeDimensionsMustMatch");
+
+        end
+
+        %% mrdivide method tests
+        function matrixRDivideValue(testCase)
+            % Test mrdivide method with numeric value
+            actSolution = testCase.instanceA;
+            expSolution = actSolution;
+            actSolution = actSolution * 2;
+            expSolution.Z = expSolution.Z * 2;
+            [expSolution.Ny, expSolution.Nx] = size(expSolution.Z);
+            testCase.verifyEqual(actSolution, expSolution);
+
+        end
+
+        function matrixRDivideArraySameSize(testCase)
+            % Test mrdivide method with numeric array with same size
+            actSolution = testCase.instanceA;
+            expSolution = actSolution;
+            actSolution = actSolution / testCase.numericArray;
+            expSolution.Z = expSolution.Z / testCase.numericArray;
+            testCase.verifyEqual(actSolution, expSolution);
+
+        end
+
+        function matrixRDivideArrayDifferentCompatibleSize(testCase)
+            % Test mrdivide method with numeric array with different
+            % compatible size
+            actSolution = testCase.instanceA;
+            expSolution = actSolution;
+            actSolution = actSolution / testCase.numericArray.';
+            expSolution.Z = expSolution.Z / testCase.numericArray.';
+            testCase.verifyEqual(actSolution, expSolution);
+
+            % actSolution = testCase.instanceA;
+            % expSolution = actSolution;
+            % actSolution = actSolution * testCase.numericArray.';
+            % expSolution.Z = expSolution.Z * testCase.numericArray.';
+            % testCase.verifyEqual(actSolution, expSolution);
+
+        end
+
+        function matrixRDivideArrayUncompatibleSize(testCase)
+            % Test mrdivide method with numeric array with different
+            % uncompatible size
+            A = testCase.instanceA;
+            testCase.verifyError(...
+                @() A / testCase.numericArrayUncompatibleSize, ...
+                "MATLAB:dimagree");
+
+        end
+
+        function matrixRDivideInstanceSameSize(testCase)
+            % Test mrdivide method with another Surface instance
+            A = testCase.instanceA;
+            B = testCase.instanceB;
+            actSolution = A / B;
+            expSolution = A;
+            expSolution.Z = A.Z / B.Z;
+            [expSolution.Ny, expSolution.Nx] = size(expSolution.Z);
+            testCase.verifyEqual(actSolution, expSolution);
+
+        end
+
+        function matrixRDivideInstanceDifferentCompatibleSize(testCase)
+            % Test mrdivide method with another Surface instance
+            A = testCase.instanceA;
+            B = testCase.instanceC;
+            actSolution = A / B;
+            expSolution = A;
+            expSolution.Z = A.Z / B.Z;
+            % [expSolution.Ny, expSolution.Nx] = size(expSolution.Z);
+            testCase.verifyEqual(actSolution, expSolution);
+
+        end
+
+        function matrixRDivideInstanceDifferentUncompatibleSize(testCase)
+            % Test mtimes method with another Surface instance
+            A = testCase.instanceA;
+            B = testCase.instanceD;
+            testCase.verifyError(...
+                @() A / B, ...
+                "RAS:Studiable3D:innerdim");
+            
+        end
+
+        %% toTensor method tests
+        function convertToTensor(testCase)
+            % Test toTensor method
+            actSolution = testCase.instanceA;
+            expSolution = actSolution.Z;
+            actSolution = actSolution.toTensor();
+            testCase.verifyEqual(actSolution, expSolution);
+
+        end
+
+        %% update method test
+        function updateInstanceWithArray(testCase)
+            % Test update method
+            actSolution = testCase.instanceA;
+            expSolution = testCase.instanceC;
+            actSolution = actSolution.update(expSolution.Z);
+            testCase.verifyEqual(actSolution, expSolution);
+
+        end
+
+        %% rescale method test
+        function rescaleInstance(testCase)
+            % Test rescale method
+            actSolution = testCase.instanceA;
+            expSolution = actSolution;
+            lowerBoundary = -2;
+            upperBoundary = 3.14;
+            actSolution = actSolution.rescale(lowerBoundary, ...
+                upperBoundary);
+            expSolution.Z = rescale(expSolution.Z, lowerBoundary, ...
+                upperBoundary);
+            testCase.verifyEqual(actSolution, expSolution);
+
+        end
+
+        function rescaleInstanceWithDefaults(testCase)
+            % Test rescale method
+            actSolution = testCase.instanceA;
+            expSolution = actSolution;
+            lowerBoundary = 0;
+            upperBoundary = 1;
+            actSolution = actSolution.rescale();
+            expSolution.Z = rescale(expSolution.Z, lowerBoundary, ...
+                upperBoundary);
+            testCase.verifyEqual(actSolution, expSolution);
+
+        end
+
+        %% fill method test
+        function fillInstance(testCase)
+            % Test fill method
+            actSolution = testCase.instanceA;
+            actSolution.Z(:) = 1;
+            actSolution.NMPpercent = 0;
+            expSolution = actSolution;
+            actSolution.Z(1:2:end, 1:2:end) = NaN;
+            actSolution.NMPpercent = 100 ...
+                .* sum(isnan(actSolution.Z), 'all') ...
+                ./ (actSolution.Ny .* actSolution.Nx);
+            actSolution = actSolution.fill();
+            testCase.verifyEqual(actSolution.Z, expSolution.Z);
+
+        end
+
+        %% removeForm method tests
+        function removeFormInstanceValidateOrderNotGreater(testCase)
+            % Test removeForm method order argument value is not greater
+            % than expected
+            actSolution = testCase.instanceA;
+            testCase.verifyError(@() actSolution.removeForm(7), ...
+                "MATLAB:validators:mustBeLessThanOrEqual");
+        end
+
+        function removeFormInstanceValidateOrderNotLower(testCase)
+            % Test removeForm method order argument value is not less
+            % than expected
+            actSolution = testCase.instanceA;
+            testCase.verifyError(@() actSolution.removeForm(-1), ...
+                "MATLAB:validators:mustBeGreaterThanOrEqual");
+
+        end
+
+        function removeFormInstanceValidateOrderIsInteger(testCase)
+            % Test removeForm method order argument value is integer
+            actSolution = testCase.instanceA;
+            testCase.verifyError(@() actSolution.removeForm(3.14), ...
+                "MATLAB:validators:mustBeInteger");
+        end
+
+        function removeFormInstance(testCase)
+            % Test removeForm method
+            actSolution = Surface(10);
+            x = 1:10;
+            X = meshgrid(x);
+            actSolution.Z = 10 .* X - 5;
+            originalSurface = actSolution;
+            expSolution.Z = zeros(10);
+            [actSolution, actSolutionForm, actSolutionCoeff] = ...
+                actSolution.removeForm(1);
+            testCase.verifyEqual(actSolution.Z, expSolution.Z, ...
+                "AbsTol", 1E-6);
+            testCase.verifyEqual(actSolutionForm.Z, ...
+                originalSurface.Z - actSolution.Z);
+            testCase.verifyEqual(actSolutionCoeff, [5 10 0], ...
+                "AbsTol", 1E-6);
+
+        end
+
+        function removeFormInstanceDefaultOrder(testCase)
+            % Test removeForm method
+            actSolution = Surface(10);
+            x = 1:10;
+            X = meshgrid(x);
+            actSolution.Z = 10 .* X - 5;
+            originalSurface = actSolution;
+            expSolution.Z = zeros(10);
+            [actSolution, actSolutionForm, actSolutionCoeff] = ...
+                actSolution.removeForm();
+            testCase.verifyEqual(actSolution.Z, expSolution.Z, ...
+                "AbsTol", 1E-6);
+            testCase.verifyEqual(actSolutionForm.Z, ...
+                originalSurface.Z - actSolution.Z);
+            testCase.verifyEqual(actSolutionCoeff, [5 10 0], ...
+                "AbsTol", 1E-6);
+
+        end
+
+        function removeFormInstanceAllOrderPossibleValues(testCase)
+            % Test removeForm method
+            actSolution = Surface(10);
+            x = 1:10;
+            X = meshgrid(x);
+            actSolution.Z = 10 .* X - 5;
+            originalSurface = actSolution;
+            expSolution.Z = zeros(10);
+            for ii = 0:5
+                [actSolution, actSolutionForm, actSolutionCoeff] = ...
+                    actSolution.removeForm(ii);
+            end
+            % testCase.verifyEqual(actSolution.Z, expSolution.Z, ...
+            %     "AbsTol", 1E-6);
+            % testCase.verifyEqual(actSolutionForm.Z, ...
+            %     originalSurface.Z - actSolution.Z);
+            % testCase.verifyEqual(actSolutionCoeff, [5 10 0], ...
+            %     "AbsTol", 1E-6);
+
+        end
+
+        function removeFormInstanceWithNaN(testCase)
+            % Test removeForm method
+            actSolution = Surface(10);
+            x = 1:10;
+            X = meshgrid(x);
+            actSolution.Z = 10 .* X - 5;
+            actSolution.Z(1,1) = NaN;
+            originalSurface = actSolution;
+            expSolution.Z = zeros(10);
+            [actSolution, actSolutionForm, actSolutionCoeff] = ...
+                actSolution.removeForm(1);
+            % testCase.verifyEqual(actSolution.Z, expSolution.Z, ...
+            %     "AbsTol", 1E-6);
+            % testCase.verifyEqual(actSolutionForm.Z, ...
+            %     originalSurface.Z - actSolution.Z);
+            % testCase.verifyEqual(actSolutionCoeff, [5 10 0], ...
+            %     "AbsTol", 1E-6);
+
         end
 
         % function addValue(testCase)

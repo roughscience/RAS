@@ -32,7 +32,7 @@ classdef SurfaceGenerator < Studiable3DGenerator
 % Example 2
 %
 %     % Create a SurfaceGenerator instance
-%     SG = SurfaceGenerator([640 480], [0.1 0.1 0.01]);
+%     SG = SurfaceGenerator([640 480], [0.1 0.1 0.001]);
 %
 % See also: Studiable3DGenerator, Surface
 %
@@ -48,7 +48,7 @@ classdef SurfaceGenerator < Studiable3DGenerator
             
             arguments
                 dimension (:,1) = [512 512]
-                resolution (:,1) = [1 1 1]
+                resolution (:,1) = [1 1 1E-8]
             end
 
             % Parse dimension input argument
@@ -74,12 +74,12 @@ classdef SurfaceGenerator < Studiable3DGenerator
                 case 1
                     SG.dx = resolution;
                     SG.dy = resolution;
-                    SG.dz = 1;
+                    SG.dz = 1E-8;
 
                 case 2
                     SG.dx = resolution(2);
                     SG.dy = resolution(1);
-                    SG.dz = 1;
+                    SG.dz = 1E-8;
                     
                 case 3
                     SG.dx = resolution(2);
@@ -88,7 +88,7 @@ classdef SurfaceGenerator < Studiable3DGenerator
 
                 otherwise
                     error("Number of elements in resolution input " ...
-                        + "argument must be 1,2 or 3.")
+                        + "argument must be 1, 2 or 3.")
                     
             end
             

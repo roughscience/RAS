@@ -47,7 +47,7 @@ function S = mtimes(S, value)
 
 % Check if value is the same class as S
 if isa(value, class(S))
-    % Check if Z matrice sizes are equal
+    % Check if Z array sizes are equal
     if S.Nx == value.Ny && S.Ny == value.Nx
         % Perform matrix multiplication
         S.Z = S.Z * value.Z;
@@ -57,7 +57,7 @@ if isa(value, class(S))
 
     else
         % Raise size error
-        error("RAS:Surface:innerdim", ...
+        error("RAS:Studiable3D:innerdim", ...
               "Class instances have uncompatible sizes.");
 
     end

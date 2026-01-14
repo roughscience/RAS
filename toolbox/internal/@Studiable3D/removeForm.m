@@ -50,7 +50,7 @@ function [S, Sform, formCoeff] = removeForm(S, order)
 
 arguments
     S Studiable3D
-    order {mustBeGreaterThanOrEqual(order,1), ...
+    order {mustBeGreaterThanOrEqual(order, 0), ...
         mustBeLessThanOrEqual(order, 5), mustBeInteger} = 1
 
 end
