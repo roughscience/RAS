@@ -448,15 +448,10 @@ classdef SurfaceTest < matlab.unittest.TestCase
             % compatible size
             actSolution = testCase.instanceA;
             expSolution = actSolution;
-            actSolution = actSolution / testCase.numericArray.';
-            expSolution.Z = expSolution.Z / testCase.numericArray.';
+            compatibleArray = [1 2 3];
+            actSolution = actSolution / compatibleArray;
+            expSolution.Z = expSolution.Z / compatibleArray;
             testCase.verifyEqual(actSolution, expSolution);
-
-            % actSolution = testCase.instanceA;
-            % expSolution = actSolution;
-            % actSolution = actSolution * testCase.numericArray.';
-            % expSolution.Z = expSolution.Z * testCase.numericArray.';
-            % testCase.verifyEqual(actSolution, expSolution);
 
         end
 
@@ -464,8 +459,9 @@ classdef SurfaceTest < matlab.unittest.TestCase
             % Test mrdivide method with numeric array with different
             % uncompatible size
             A = testCase.instanceA;
+            uncompatibleArray = [1 2 3].';
             testCase.verifyError(...
-                @() A / testCase.numericArrayUncompatibleSize, ...
+                @() A / uncompatibleArray, ...
                 "MATLAB:dimagree");
 
         end
@@ -485,11 +481,12 @@ classdef SurfaceTest < matlab.unittest.TestCase
         function matrixRDivideInstanceDifferentCompatibleSize(testCase)
             % Test mrdivide method with another Surface instance
             A = testCase.instanceA;
-            B = testCase.instanceC;
+            B = Surface([1 3]);
+            B.Z = [1 2 3];
             actSolution = A / B;
             expSolution = A;
             expSolution.Z = A.Z / B.Z;
-            % [expSolution.Ny, expSolution.Nx] = size(expSolution.Z);
+            [expSolution.Ny, expSolution.Nx] = size(expSolution.Z);
             testCase.verifyEqual(actSolution, expSolution);
 
         end
@@ -500,7 +497,7 @@ classdef SurfaceTest < matlab.unittest.TestCase
             B = testCase.instanceD;
             testCase.verifyError(...
                 @() A / B, ...
-                "RAS:Studiable3D:innerdim");
+                "MATLAB:dimagree");
             
         end
 

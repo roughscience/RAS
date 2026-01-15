@@ -58,6 +58,7 @@ end
 % Deactivate warning as non-measured points can be present (NaN)
 if any(isnan(S.Z), 'all')
     warning('off', 'curvefit:prepareFittingData:removingNaNAndInf');
+    
 end
 
 % Create a mesh grid
@@ -100,4 +101,5 @@ end
 % Reactivate warning as non-measured points can be present (NaN)
 if any(isnan(S.Z), 'all')
     warning('on', 'curvefit:prepareFittingData:removingNaNAndInf');
+
 end

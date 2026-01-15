@@ -47,20 +47,11 @@ function S = mrdivide(S, value)
 
 % Check if value is the same class as S
 if isa(value, class(S))
-    % Check if Z matrice sizes are equal
-    if S.Nx == value.Nx && S.Ny == value.Nx
         % Perform matrix division
         S.Z = S.Z / value.Z;
 
         % Update Studiable3D properties
         [S.Ny, S.Nx] = size(S.Z);
-
-    else
-        % Raise size error
-        error("RAS:Studiable3D:innerdim", ...
-              "Class instances have uncompatible sizes.");
-
-    end
 
 % Check if value is a numeric value
 elseif isnumeric(value)
