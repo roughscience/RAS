@@ -35,7 +35,7 @@ function S  = write(S, filename, options)
 % See also: Surface, write_sur
 arguments
     S Surface
-    filename string = S.File + ".sur";
+    filename string = S.File + ".sur"
     options.fileFormat string {mustBeMember(options.fileFormat, ...
         ["binary", "text"])} = "binary"
     options.base logical = false

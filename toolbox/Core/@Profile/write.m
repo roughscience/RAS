@@ -1,4 +1,4 @@
-function P = write(P, varargin)
+function P = write(P, filename)
 % write - Write data into a profile topography file
 %
 % Syntax
@@ -7,7 +7,7 @@ function P = write(P, varargin)
 %
 % Description
 %
-%     write writes a Surface instance into a topography file
+%     write writes a Profile instance into a profile topography file
 %
 % Input arguments
 %
@@ -25,22 +25,16 @@ function P = write(P, varargin)
 % Example 1
 %
 %     % Write a Profile instance P into a Digital Surf .pro file
-%     P = Surface(512);
+%     P = Profile(512);
 %     P.Z = rand(512,1);
 %     filename = "skin.pro"
 %     P.write(filename);
 %
 % See also: Profile, write_pro
 
-% Check if file name is in input
-if nargin == 2
-    % If yes, use input filename
-    filename = varargin{1};
-
-elseif nargin == 1
-    % If no, use P.File field for file name
-    filename = P.File + ".pro";
-    
+arguments
+    P Profile
+    filename string = P.File + ".pro"; 
 end
 
 % Write Profile instance into file

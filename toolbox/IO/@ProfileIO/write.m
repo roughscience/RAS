@@ -41,7 +41,7 @@ function P = write(P, filename)
 
 arguments
     P Profile
-    filename string 
+    filename string
 end
 
 % Determine file extension
