@@ -30,24 +30,28 @@ classdef SurfaceTest < matlab.unittest.TestCase
         function testCase = createTestIntance(testCase)
             % Create Surface instances for test
             testCase.instanceA = Surface([2 3]);
-            testCase.instanceA.Z = [ 1   4  9
-                                    -2 1.2  5];
+            testCase.instanceA = ...
+                 testCase.instanceA.update([ 1   4  9
+                                            -2 1.2  5]);
 
             testCase.instanceB = testCase.instanceA;
-            testCase.instanceB.Z = [ 2  3  NaN
-                                    -1 4.5   0];
+            testCase.instanceB = ...
+                 testCase.instanceB.update([ 2  3  NaN
+                                            -1 4.5   0]);
 
             testCase.instanceC = Surface([3 2]);
-            testCase.instanceC.Z = [  1   4 
-                                      9  -2
-                                    1.2   5];
+            testCase.instanceC = ...
+                 testCase.instanceC.update([  1   4 
+                                              9  -2
+                                            1.2   5]);
 
             testCase.instanceD = Surface([5 4]);
-            testCase.instanceD.Z = [  1  NaN   -2  4
-                                      5   -3    0 -1
-                                      6    4   -5  3
-                                     -2    7   -4  1
-                                      3    8  NaN -6];
+            testCase.instanceD = ...
+                 testCase.instanceD.update([  1  NaN   -2  4
+                                              5   -3    0 -1
+                                              6    4   -5  3
+                                             -2    7   -4  1
+                                              3    8  NaN -6]);
 
             testCase.numericArray = [1 NaN -2
                                      5  -3  0];
