@@ -572,6 +572,7 @@ classdef SurfaceTest < matlab.unittest.TestCase
             actSolution = testCase.instanceA;
             testCase.verifyError(@() actSolution.removeForm(7), ...
                 "MATLAB:validators:mustBeLessThanOrEqual");
+
         end
 
         function removeFormInstanceValidateOrderNotLower(testCase)
@@ -588,6 +589,7 @@ classdef SurfaceTest < matlab.unittest.TestCase
             actSolution = testCase.instanceA;
             testCase.verifyError(@() actSolution.removeForm(3.14), ...
                 "MATLAB:validators:mustBeInteger");
+
         end
 
         function removeFormInstance(testCase)
@@ -669,187 +671,55 @@ classdef SurfaceTest < matlab.unittest.TestCase
 
         end
 
-        % function addValue(testCase)
-        %     % Test add method with numeric value
-        %     actSolution = Surface([480, 640]);
-        %     actSolution.Z(:) = 1;
-        %     expSolution = actSolution;
-        %     actSolution = actSolution + 2;
-        %     expSolution.Z = expSolution.Z + 2;
-        %     testCase.verifyEqual(actSolution, expSolution);
-        % end
-        % 
-        % function addInstance(testCase)
-        %     % Test add method with another Surface instance
-        %     surfaceA = Surface([480, 640]);
-        %     surfaceB = surfaceA;
-        %     surfaceA.Z(:) = 1;
-        %     surfaceB.Z(:) = 2;
-        %     actSolution = surfaceA + surfaceB;
-        %     expSolution = surfaceA;
-        %     expSolution.Z(:) = 3;
-        %     testCase.verifyEqual(actSolution, expSolution);
-        % end
-        % 
-        % function substractValue(testCase)
-        %     % Test minus method with numeric value
-        %     actSolution = Surface([480, 640]);
-        %     actSolution.Z(:) = 1;
-        %     expSolution = actSolution;
-        %     actSolution = actSolution - 2;
-        %     expSolution.Z = expSolution.Z - 2;
-        %     testCase.verifyEqual(actSolution, expSolution);
-        % end
-        % 
-        % function substractInstance(testCase)
-        %     % Test minus method with another Surface instance
-        %     surfaceA = Surface([480, 640]);
-        %     surfaceB = surfaceA;
-        %     surfaceA.Z(:) = 1;
-        %     surfaceB.Z(:) = 2;
-        %     actSolution = surfaceA - surfaceB;
-        %     expSolution = surfaceA;
-        %     expSolution.Z(:) = -1;
-        %     testCase.verifyEqual(actSolution, expSolution);
-        % end
-        % 
-        % function multiplyValue(testCase)
-        %     % Test times method with numeric value
-        %     actSolution = Surface([480, 640]);
-        %     actSolution.Z(:) = 1;
-        %     expSolution = actSolution;
-        %     actSolution = actSolution .* 2;
-        %     expSolution.Z = expSolution.Z .* 2;
-        %     testCase.verifyEqual(actSolution, expSolution);
-        % end
-        % 
-        % function multiplyInstance(testCase)
-        %     % Test times method with another Surface instance
-        %     surfaceA = Surface([480, 640]);
-        %     surfaceB = surfaceA;
-        %     surfaceA.Z(:) = 1;
-        %     surfaceB.Z(:) = 2;
-        %     actSolution = surfaceA .* surfaceB;
-        %     expSolution = surfaceA;
-        %     expSolution.Z(:) = 2;
-        %     testCase.verifyEqual(actSolution, expSolution);
-        % end
-        % 
-        % function matrixMultiplyValue(testCase)
-        %     % Test mtimes method with numeric value
-        %     actSolution = Surface([480, 640]);
-        %     actSolution.Z(:) = 1;
-        %     expSolution = actSolution;
-        %     actSolution = actSolution * 2;
-        %     expSolution.Z = expSolution.Z .* 2;
-        %     testCase.verifyEqual(actSolution, expSolution);
-        % end
-        % 
-        % function matrixMultiplyInstance(testCase)
-        %     % Test mtimes method with another Surface instance
-        %     surfaceA = Surface([480, 640]);
-        %     surfaceB = surfaceA;
-        %     surfaceA.Z(:) = 1;
-        %     surfaceB.Z(:) = 2;
-        %     actSolution = surfaceA * surfaceB;
-        %     expSolution = surfaceA;
-        %     expSolution.Z = surfaceA.Z .* surfaceB.Z;
-        %     testCase.verifyEqual(actSolution, expSolution);
-        % end
-        % 
-        % function divideValue(testCase)
-        %     % Test rdivide method with numeric value
-        %     actSolution = Surface([480, 640]);
-        %     actSolution.Z(:) = 4;
-        %     expSolution = actSolution;
-        %     actSolution = actSolution ./ 2;
-        %     expSolution.Z = expSolution.Z ./ 2;
-        %     testCase.verifyEqual(actSolution, expSolution);
-        % end
-        % 
-        % function divideInstance(testCase)
-        %     % Test rdivide method with another Surface instance
-        %     surfaceA = Surface([480, 640]);
-        %     surfaceB = surfaceA;
-        %     surfaceA.Z(:) = 4;
-        %     surfaceB.Z(:) = 2;
-        %     actSolution = surfaceA ./ surfaceB;
-        %     expSolution = surfaceA;
-        %     expSolution.Z(:) = 2;
-        %     testCase.verifyEqual(actSolution, expSolution);
-        % end
-        % 
-        % function matrixDivideValue(testCase)
-        %     % Test mrdivide method with numeric value
-        %     actSolution = Surface([480, 640]);
-        %     actSolution.Z(:) = 4;
-        %     expSolution = actSolution;
-        %     actSolution = actSolution / 2;
-        %     expSolution.Z = expSolution.Z / 2;
-        %     testCase.verifyEqual(actSolution, expSolution);
-        % end
-        % 
-        % % function matrixDivideInstance(testCase)
-        % %     % Test mrdivide method with with another Surface instance
-        % %     surfaceA = Surface([480, 640]);
-        % %     surfaceB = surfaceA;
-        % %     surfaceA.Z(:) = 4;
-        % %     surfaceB.Z(:) = 2;
-        % %     surfaceB.Z = surfaceB.Z';
-        % %     actSolution = surfaceA / surfaceB;
-        % %     expSolution = surfaceA;
-        % %     expSolution.Z = surfaceA.Z / surfaceB.Z;
-        % %     testCase.verifyEqual(actSolution, expSolution);
-        % % end
-        % 
-        % function unaryMinus(testCase)
-        %     actSolution = Surface([480, 640]);
-        %     actSolution.Z(:) = 4;
-        %     expSolution = actSolution;
-        %     actSolution = - actSolution;
-        %     expSolution.Z = - expSolution.Z;
-        %     testCase.verifyEqual(actSolution, expSolution);
-        % end
-        % 
-        % function fillSurface(testCase)
-        %     % Test fill method
-        %     actSolution = Surface([480, 640]);
-        %     actSolution.Z(:) = 1;
-        %     actSolution.NMPpercent = 0;
-        %     expSolution = actSolution;
-        %     actSolution.Z(1:2:end, 1:2:end) = NaN;
-        %     actSolution.NMPpercent = 100 ...
-        %         .* sum(isnan(actSolution.Z), 'all') ...
-        %         ./ (actSolution.Ny .* actSolution.Nx);
-        %     actSolution = actSolution.fill();
-        %     testCase.verifyEqual(actSolution.Z, expSolution.Z);
-        % end
-        % 
-        % function removeformSurface(testCase)
-        %     % Test removeform method
-        %     actSolution = Surface(10);
-        %     x = 1:10;
-        %     X = meshgrid(x);
-        %     actSolution.Z = 10 .* X - 5;
-        %     originalSurface = actSolution;
-        %     expSolution.Z = zeros(10);
-        %     [actSolution, actSolutionForm, actSolutionCoeff] = ...
-        %         actSolution.removeform(1);
-        %     testCase.verifyEqual(actSolution.Z, expSolution.Z, ...
-        %         "AbsTol", 1E-6);
-        %     testCase.verifyEqual(actSolutionForm.Z, ...
-        %         originalSurface.Z - actSolution.Z);
-        %     testCase.verifyEqual(actSolutionCoeff, [5 10 0], ...
-        %         "AbsTol", 1E-6);
-        % 
-        %     % Test input validation
-        %     testCase.verifyError(@() actSolution.removeform(7), ...
-        %         "MATLAB:validators:mustBeLessThanOrEqual");
-        %     testCase.verifyError(@() actSolution.removeform(-1), ...
-        %         "MATLAB:validators:mustBeGreaterThanOrEqual");
-        %     testCase.verifyError(@() actSolution.removeform(3.14), ...
-        %         "MATLAB:validators:mustBeInteger");
-        % end
+        %% validateScale method tests
+        function validateScaleValidateScalesNotNegative(testCase)
+            % Test validateScale scales argument array values are
+            % not negative
+            actSolution = testCase.instanceA;
+            testCase.verifyError( ...
+                @() actSolution.validateScale([-10 -2]), ...
+                "MATLAB:validators:mustBeNonnegative");
+
+        end
+
+        function validateScaleValidateScalesNotZero(testCase)
+            % Test validateScale method scales argument array values are
+            % greater than expected
+            actSolution = testCase.instanceA;
+            testCase.verifyError(@() actSolution.validateScale(0), ...
+                "MATLAB:validators:mustBeGreaterThan");
+
+        end
+
+        function validateScaleCompatibleScales(testCase)
+            % Test validateScale method with only compatible scales inputs
+            testScales = [1 2];
+            actSolution = testCase.instanceA.validateScale(testScales);
+            expSolution = testScales;
+            testCase.verifyEqual(actSolution, expSolution);
+
+        end
+
+        function validateScaleSomeUncompatibleScales(testCase)
+            % Test validateScale method with some compatible and
+            % uncompatible scales input
+            testScales = [2 10 15];
+            actSolution = testCase.instanceA.validateScale(testScales);
+            expSolution = 2;
+            testCase.verifyEqual(actSolution, expSolution);
+
+        end
+
+        function validateScaleAllUncompatibleScales(testCase)
+            % Test validateScale method with only uncompatible scales
+            % inputs
+            testScales = [5 10 15];
+            actSolution = testCase.instanceA;
+            testCase.verifyError(...
+                @() actSolution.validateScale(testScales), ...
+                "RAS:Studiable3D:emptyScales");
+
+        end
 
     end
 

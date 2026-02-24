@@ -52,3 +52,10 @@ maxStudiableScale = max([S.dy .* (S.Ny - 1) S.dx .* (S.Nx - 1)]);
 
 % Keep scales inside the scale range of the Studiable3D instance
 scales = scales(scales >= minStudiableScale & scales <= maxStudiableScale);
+
+% Raise error if scales is empty
+if isempty(scales)
+    error("RAS:Studiable3D:emptyScales", ...
+          "All scales are outside the instance scale range.");
+
+end

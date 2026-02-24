@@ -76,4 +76,4 @@ end
 
 % Compute relevancy for all parameters regarding a given class and grouping
 % variables
-RA = computerelevancy(RA);
+RA = computeRelevancy(RA);
