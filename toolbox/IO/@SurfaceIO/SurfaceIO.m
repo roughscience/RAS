@@ -35,7 +35,7 @@ classdef (Abstract) SurfaceIO
     methods (Static)
         %% Main functions
         [S, h] = read(filename)
-        S = write(S, filename)
+        S = write(S, filename, options)
 
         %% Specific reading functions
         [S, h] = read_sur(filename)

@@ -98,7 +98,7 @@ classdef Surface < Studiable3D
                         S.Ny = varargin{1}(1);
 
                     end
-                    
+
                     S.y0 = 0;
                     S.dy = 1;
                     S.Yunit = "µm";
@@ -117,7 +117,7 @@ classdef Surface < Studiable3D
         results = computeRoughnessParameters(S)
 
         %% Export
-        S = write(S, varargin)
+        S = write(S, filename, options)
 
         %% Other class converters
         R = toRefletance(S, angles, D)
