@@ -1,23 +1,22 @@
-function S = write_stl(S, filename, fileformat, options)
-% write_stl - Write data into a .stl file
+function S = write_stl(S, filename, options)
+% write_stl - Write data into a .stl mesh file
 %
 % Syntax
 %
-%     write_stl(S, filename, fileformat)
+%     write_stl(S, filename)
 %
 % Description
 %
-%     write_stl writes a Surface instance into a Digital Surf .sur file
+%     write_stl writes a Surface instance into a .stl mesh file
 %
 % Input arguments
 %
 %     S               Surface instance (Surface)
 %     filename        String
-%     fileformat      String from ["binary", "text"]
-%
 %
 % Parameter name/value pairs   {default}
 % 
+%     fileFormat      String from ["binary", "text"]
 %     base            Logical (default = false)
 %     baseThickness   Double (Default = 0)
 %
@@ -39,7 +38,7 @@ function S = write_stl(S, filename, fileformat, options)
 %     S = Surface(512);
 %     S.Z = rand(512);
 %     filename = "sandblasting.stl"
-%     SurfaceIO.write_stl(S, filename, "text);
+%     SurfaceIO.write_stl(S, filename, fileFormat = "text");
 %
 % See also: Surface, write
 %
@@ -53,7 +52,7 @@ function S = write_stl(S, filename, fileformat, options)
 arguments
     S Surface
     filename string
-    fileformat string {mustBeMember(fileformat, ...
+    options.fileFormat string {mustBeMember(options.fileFormat, ...
         ["binary", "text"])} = "binary"
     options.base logical = false
     options.baseThickness double {mustBeNumeric} = 0
@@ -98,7 +97,7 @@ end
 T = triangulation(F, V);
 
 % Write mesh into a .stl file
-stlwrite(T, filename, fileformat);
+stlwrite(T, filename, options.fileFormat);
 
 end
 

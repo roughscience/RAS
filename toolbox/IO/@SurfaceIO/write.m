@@ -1,4 +1,4 @@
-function S = write(S, filename)
+function S = write(S, filename, options)
 % write - Write data into a surface topography file
 %
 % Syntax
@@ -16,7 +16,9 @@ function S = write(S, filename)
 %
 % Parameter name/value pairs   {default}
 % 
-%     None
+%     fileFormat      String from ["binary", "text"]. Only for .stl export.
+%     base            Logical (default = false). Only for .stl export.
+%     baseThickness   Double (Default = 0). Only for .stl export.
 %
 % Output
 %
@@ -41,7 +43,11 @@ function S = write(S, filename)
 
 arguments
     S Surface
-    filename string 
+    filename string
+    options.fileFormat string {mustBeMember(options.fileFormat, ...
+        ["binary", "text"])} = "binary"
+    options.base logical = false
+    options.baseThickness double {mustBeNumeric} = 0
 end
 
 % Determine file extension
@@ -56,7 +62,11 @@ switch extension
 
     case "stl"
         % Write data in a .stl file
-        S = SurfaceIO.write_stl(S, filename);
+        S = SurfaceIO.write_stl(S, ...
+                                filename, ...
+                                fileFormat = options.fileFormat, ...
+                                base = options.base, ...
+                                baseThickness = options.baseThickness);
 
     otherwise
         % Raise error if used file format is not supported

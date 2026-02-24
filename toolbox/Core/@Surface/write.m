@@ -1,4 +1,4 @@
-function S  = write(S, varargin)
+function S  = write(S, filename, options)
 % write - Write data into a surface topography file
 %
 % Syntax
@@ -16,7 +16,9 @@ function S  = write(S, varargin)
 %
 % Parameter name/value pairs   {default}
 % 
-%     None
+%     fileFormat      String from ["binary", "text"]. Only for .stl export.
+%     base            Logical (default = false). Only for .stl export.
+%     baseThickness   Double (Default = 0). Only for .stl export.
 %
 % Output
 %
@@ -31,17 +33,18 @@ function S  = write(S, varargin)
 %     S.write(filename);
 %
 % See also: Surface, write_sur
-
-% Check if file name is in input
-if nargin == 2
-    % If yes, use input filename
-    filename = varargin{1};
-
-elseif nargin == 1
-    % If no, use S.File field for file name
-    filename = S.File + ".sur";
-    
+arguments
+    S Surface
+    filename string = S.File + ".sur";
+    options.fileFormat string {mustBeMember(options.fileFormat, ...
+        ["binary", "text"])} = "binary"
+    options.base logical = false
+    options.baseThickness double {mustBeNumeric} = 0
 end
 
 % Write Surface instance into file
-S = SurfaceIO.write(S, filename);
+S = SurfaceIO.write(S, ...
+                    filename, ...
+                    fileFormat = options.fileFormat, ...
+                    base = options.base, ...
+                    baseThickness = options.baseThickness);
