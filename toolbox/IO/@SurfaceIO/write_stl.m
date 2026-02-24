@@ -90,7 +90,7 @@ if options.base
         baseHeight = min(S.Z, [], 'all');
     end
 
-    [F, V] = addbase(F, V, baseHeight);
+    [F, V] = addBase(F, V, baseHeight);
 
 end
 
@@ -103,7 +103,7 @@ stlwrite(T, filename, fileformat);
 end
 
 %% Helper functions
-function [F, V] = addbase(F, V, baseheight)
+function [F, V] = addBase(F, V, baseheight)
 
 % Create mesh for original Studiable instance from faces and vertices
 T = triangulation(F, V);
@@ -189,5 +189,9 @@ F = [F;
 V = [V;
      V_wall;
      V_extrude];
+
+% Clean up vertices that are not referenced by faces
+uniqueF = unique(F(:));
+V = V(uniqueF,:);
 
 end

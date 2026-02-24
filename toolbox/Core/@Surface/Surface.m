@@ -81,17 +81,24 @@ classdef Surface < Studiable3D
                     S.File = "";
                     if isscalar(varargin{1})
                         S.Nx = varargin{1};
+
                     else
                         S.Nx = varargin{1}(2);
+
                     end
+
                     S.x0 = 0;
                     S.dx = 1;
                     S.Xunit = "µm";
+
                     if isscalar(varargin{1})
                         S.Ny = varargin{1};
+
                     else
                         S.Ny = varargin{1}(1);
+
                     end
+                    
                     S.y0 = 0;
                     S.dy = 1;
                     S.Yunit = "µm";
@@ -100,6 +107,7 @@ classdef Surface < Studiable3D
                     S.Zunit = "µm";
                     S.NMPpercent = 100 .* sum(isnan(S.Z), 'all') ...
                         ./ (S.Ny .* S.Nx);
+
                 end
             end
 
