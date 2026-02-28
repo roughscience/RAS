@@ -46,16 +46,10 @@ function P = mtimes(P, value)
 
 % Check if value is the same class as P
 if isa(value, class(P))
-    % Check if Z matrice sizes are equal
-    if P.Nx == value.Nx
-        % Perform matrix multiplication
-        % ProfileZ = P.Z.';
-        % P.Z = ProfileZ .* value.Z;
-        P.Z = P.Z .* value.Z;
-    else
-        % Raise size error
-        error('Class instances have different sizes.')
-    end
+    % Raise not implemented error
+    error("RAS:Studiable2D:notImplemented", ...
+          "Using matrix multiply between Studiable2D instances " ...
+          + "is not impletemented.");
    
 % Check if value is a numeric value
 elseif isnumeric(value)

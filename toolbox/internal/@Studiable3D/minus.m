@@ -45,11 +45,6 @@ function S = minus(S, value)
 % Author: R. Guibert
 % Date: 17/03/2025
 
-% arguments
-%     S {mustBeA(S, "Surface")}
-%     value {mustBeA(value, "Surface") || mustBeNumeric}
-% end
-
 % Check if value is the same class as S
 if isa(value, class(S))
     % Check if Z array sizes are equal

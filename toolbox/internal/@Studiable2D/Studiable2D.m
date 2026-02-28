@@ -61,8 +61,11 @@ classdef (Abstract) Studiable2D < Studiable
         [P, Pform, formCoeff] = removeForm(P, order)
         % [PLP, PHP] = gaussianfilter(P, scales)
 
+        %% Data update
+        P = update(P, Z)
+
         %% Plotting
-        h = plot(S)
+        h = plot(P)
 
         %% Conversion
         mat = toTensor(P)

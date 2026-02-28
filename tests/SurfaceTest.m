@@ -430,8 +430,8 @@ classdef SurfaceTest < matlab.unittest.TestCase
             % Test mrdivide method with numeric value
             actSolution = testCase.instanceA;
             expSolution = actSolution;
-            actSolution = actSolution * 2;
-            expSolution.Z = expSolution.Z * 2;
+            actSolution = actSolution / 2;
+            expSolution.Z = expSolution.Z / 2;
             [expSolution.Ny, expSolution.Nx] = size(expSolution.Z);
             testCase.verifyEqual(actSolution, expSolution);
 

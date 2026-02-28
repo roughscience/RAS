@@ -44,20 +44,18 @@ function P = minus(P, value)
 % Author: R. Guibert
 % Date: 11/04/2025
 
-% arguments
-%     S {mustBeA(S, "Surface")}
-%     value {mustBeA(value, "Surface") || mustBeNumeric}
-% end
-
 % Check if value is the same class as P
 if isa(value, class(P))
     % Check if Z matrice sizes are equal
     if P.Nx == value.Nx
         % Perform substraction
         P.Z = P.Z - value.Z;
+
     else
         % Raise size error
-        error('Class instances have different sizes.')
+        error("RAS:Studiable2D:sizeDimensionsMustMatch", ...
+              "Class instances have different sizes.");
+
     end
 
 % Check if value is a numeric value

@@ -52,4 +52,4 @@ end
 S.Z = Z;
 
 % Update non-measured points percentage in the new Z data
-S.NMPpercent = 100 .* sum(isnan(S.Z), 'all') ./ (S.Ny .* S.Nx);
+S.NMPpercent = 100 .* sum(isnan(S.Z), "all") ./ (S.Ny .* S.Nx);

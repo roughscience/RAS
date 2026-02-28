@@ -51,9 +51,12 @@ if isa(value, class(P))
     if P.Nx == value.Nx
         % Perform element-wise matrix multiplication
         P.Z = P.Z .* value.Z;
+
     else
         % Raise size error
-        error('Class instances have different sizes.')
+        error("RAS:Studiable2D:sizeDimensionsMustMatch", ...
+              "Class instances have different sizes.");
+
     end
 
 % Check if value is a numeric value

@@ -44,16 +44,12 @@ function P = mrdivide(P, value)
 % Author: R. Guibert
 % Date: 11/04/2025
 
-% Check if value is the same class as S
+% Check if value is the same class as P
 if isa(value, class(P))
-    % Check if Z matrice sizes are equal
-    if P.Nx == value.Nx
-        % Perform matrix division
-        P.Z = P.Z / value.Z;
-    else
-        % Raise size error
-        error('Class instances have different sizes.')
-    end
+    % Raise not implemented error
+    error("RAS:Studiable2D:notImplemented", ...
+          "Using matrix multiply between Studiable2D instances " ...
+          + "is not impletemented.");
 
 % Check if value is a numeric value
 elseif isnumeric(value)

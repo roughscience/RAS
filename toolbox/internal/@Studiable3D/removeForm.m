@@ -56,8 +56,8 @@ arguments
 end
 
 % Deactivate warning as non-measured points can be present (NaN)
-if any(isnan(S.Z), 'all')
-    warning('off', 'curvefit:prepareFittingData:removingNaNAndInf');
+if any(isnan(S.Z), "all")
+    warning("off", "curvefit:prepareFittingData:removingNaNAndInf");
     
 end
 
@@ -69,17 +69,17 @@ yy = linspace(0, S.dy * (S.Ny - 1), S.Ny)';
 % Select fit type depending on order input
 switch order
     case 0
-        ft = fittype('poly00');
+        ft = fittype("poly00");
     case 1
-        ft = fittype('poly11');
+        ft = fittype("poly11");
     case 2
-        ft = fittype('poly22');
+        ft = fittype("poly22");
     case 3
-        ft = fittype('poly33');
+        ft = fittype("poly33");
     case 4
-        ft = fittype('poly44');
+        ft = fittype("poly44");
     case 5
-        ft = fittype('poly55');
+        ft = fittype("poly55");
 end
 
 % Fit model to data
@@ -99,7 +99,7 @@ if nargout >= 3
 end
 
 % Reactivate warning as non-measured points can be present (NaN)
-if any(isnan(S.Z), 'all')
-    warning('on', 'curvefit:prepareFittingData:removingNaNAndInf');
+if any(isnan(S.Z), "all")
+    warning("on", "curvefit:prepareFittingData:removingNaNAndInf");
 
 end

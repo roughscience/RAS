@@ -47,10 +47,14 @@ if isa(value, class(P))
     if P.Nx == value.Nx
         % Perform addition
         P.Z = P.Z + value.Z;
+
     else
         % Raise size error
-        error('Class instances have different sizes.')
+        error("RAS:Studiable2D:sizeDimensionsMustMatch", ...
+              "Class instances have different sizes.")
+
     end
+
 elseif isnumeric(value)
     % Perform addition
     P.Z = P.Z + value;
