@@ -640,18 +640,9 @@ classdef SurfaceTest < matlab.unittest.TestCase
             x = 1:10;
             X = meshgrid(x);
             actSolution.Z = 10 .* X - 5;
-            originalSurface = actSolution;
-            expSolution.Z = zeros(10);
             for ii = 0:5
-                [actSolution, actSolutionForm, actSolutionCoeff] = ...
-                    actSolution.removeForm(ii);
+                actSolution.removeForm(ii);
             end
-            % testCase.verifyEqual(actSolution.Z, expSolution.Z, ...
-            %     "AbsTol", 1E-6);
-            % testCase.verifyEqual(actSolutionForm.Z, ...
-            %     originalSurface.Z - actSolution.Z);
-            % testCase.verifyEqual(actSolutionCoeff, [5 10 0], ...
-            %     "AbsTol", 1E-6);
 
         end
 
@@ -662,16 +653,7 @@ classdef SurfaceTest < matlab.unittest.TestCase
             X = meshgrid(x);
             actSolution.Z = 10 .* X - 5;
             actSolution.Z(1,1) = NaN;
-            originalSurface = actSolution;
-            expSolution.Z = zeros(10);
-            [actSolution, actSolutionForm, actSolutionCoeff] = ...
-                actSolution.removeForm(1);
-            % testCase.verifyEqual(actSolution.Z, expSolution.Z, ...
-            %     "AbsTol", 1E-6);
-            % testCase.verifyEqual(actSolutionForm.Z, ...
-            %     originalSurface.Z - actSolution.Z);
-            % testCase.verifyEqual(actSolutionCoeff, [5 10 0], ...
-            %     "AbsTol", 1E-6);
+            actSolution.removeForm(1);
 
         end
 
