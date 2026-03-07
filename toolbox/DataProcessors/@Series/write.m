@@ -1,9 +1,9 @@
-function SE = write(SE, varargin)
-% write - Write data into a surface topography file
+function SE = write(SE, filename)
+% write - Write data into a Digital Surf .ssur file
 %
 % Syntax
 %
-%     write(SE, filename)
+%     SE.write(filename)
 %
 % Description
 %
@@ -11,8 +11,8 @@ function SE = write(SE, varargin)
 %
 % Input arguments
 %
-%     SE        Series object (Series)
-%     filename string
+%     SE        Series
+%     filename  String
 %
 % Parameter name/value pairs   {default}
 % 
@@ -20,7 +20,7 @@ function SE = write(SE, varargin)
 %
 % Output
 %
-%     None
+%     SE        Series
 %
 % Example 1
 %
@@ -40,15 +40,10 @@ function SE = write(SE, varargin)
 % Author: R. Guibert
 % Date: 17/10/2025
 
-% Check if file name is in input
-if nargin == 2
-    % If yes, use input filename
-    filename = varargin{1};
+arguments
+    SE Series
+    filename string = "series.ssur"
 
-elseif nargin == 1
-    % If no, use S.File field for file name
-    filename = "unnamed.ssur";
-    
 end
 
 % Write Series instance into file

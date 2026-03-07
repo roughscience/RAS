@@ -13,7 +13,7 @@ function studiableSizes = getStudiableSize(SE)
 %
 % Input arguments
 %
-%     SE        Series object (Series)
+%     SE              Series
 %
 % Parameter name/value pairs   {default}
 % 
@@ -21,7 +21,8 @@ function studiableSizes = getStudiableSize(SE)
 %
 % Output
 %
-%     None
+%     studiableSizes  Cell   Cell containing the sizes of all Studiable
+%                            instances in the Series instance
 %
 % Example 1
 %
@@ -40,6 +41,13 @@ function studiableSizes = getStudiableSize(SE)
 % Author: R. Guibert
 % Date: 18/10/2025
 
+arguments
+    SE Series
+    
+end
+
+% Initialize cell of Studiable instance sizes contained in the Series
+% instance
 studiableSizes = cell(0);
 
 for ii = 1:numel(SE.data)
@@ -52,6 +60,7 @@ for ii = 1:numel(SE.data)
     elseif isa(SE.data{ii}, "Series")
         % Extract data in the Series instance
         currentObj = SE.data{ii};
+
         for jj = 1:numel(currentObj.data)
             % Check if data are a Surface instance
             if isa(currentObj.data{jj}, "Studiable")
@@ -66,7 +75,9 @@ for ii = 1:numel(SE.data)
                     currentObj.data{jj}.getStudiableSize()];
 
             end
+
         end
 
     end
+
 end

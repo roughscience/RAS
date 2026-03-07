@@ -16,10 +16,10 @@ classdef Reflectance < Studiable3D
 %
 % Input arguments
 %
-%     file   Filename char designating a surface file
-%     N      Number of element along rows and columns
-%     Ny     Number of element along rows
-%     Nx     Number of element along columns
+%     file   string Filename char designating a surface file
+%     N      double Number of element along rows and columns
+%     Ny     double Number of element along rows
+%     Nx     double Number of element along columns
 %
 % Parameter name/value pairs   {default}
 %
@@ -27,7 +27,7 @@ classdef Reflectance < Studiable3D
 %
 % Output
 %
-%     R      Reflectance instance (Reflectance)
+%     R      Reflectance
 %
 % Example 1
 %
@@ -99,17 +99,24 @@ classdef Reflectance < Studiable3D
                     R.File = "";
                     if isscalar(varargin{1})
                         R.Nx = varargin{1};
+
                     else
                         R.Nx = varargin{1}(2);
+
                     end
+
                     R.x0 = 0;
                     R.dx = 1;
                     R.Xunit = "µm";
+
                     if isscalar(varargin{1})
                         R.Ny = varargin{1};
+
                     else
                         R.Ny = varargin{1}(1);
+
                     end
+                    
                     R.y0 = 0;
                     R.dy = 1;
                     R.Yunit = "µm";
@@ -136,7 +143,7 @@ classdef Reflectance < Studiable3D
         h = show(S)
 
         %% Export
-        R  = write(R, varargin)
+        R  = write(R, filename)
 
     end
 end

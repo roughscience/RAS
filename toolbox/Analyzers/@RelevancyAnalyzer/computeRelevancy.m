@@ -14,7 +14,7 @@ function RA = computeRelevancy(RA, options)
 %
 % Input arguments
 %
-%     RA      RelevancyAnalyzer instance (RelevancyAnalyzer)
+%     RA      RelevancyAnalyzer
 %
 % Parameter name/value pairs   {default}
 %         
@@ -24,7 +24,7 @@ function RA = computeRelevancy(RA, options)
 %
 % Output
 %
-%     RA      RelevancyAnalyzer instance (RelevancyAnalyzer)
+%     RA      RelevancyAnalyzer
 %
 % Example 1
 %
@@ -59,6 +59,7 @@ function RA = computeRelevancy(RA, options)
 arguments
     RA RelevancyAnalyzer
     options.writeOutputFile (1,1) logical = true
+
 end
 
 % If verbose is true, give information about the process
@@ -170,7 +171,7 @@ for ii = 1:uniqueGroupsSize(1)
     nClassObservations = numel(unique(subdata.(RA.class)));
 
     % If number of observations is greater than or equal to 1, perform
-    % relevancy test (ANOVA if discrete class dataor ANCOVA if continuous
+    % relevancy test (ANOVA if discrete class data or ANCOVA if continuous
     % class data)
     if nClassObservations >= 2
         for kk = 1:numel(numericVariables)

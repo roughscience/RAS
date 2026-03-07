@@ -7,22 +7,31 @@ function S  = write(S, filename, options)
 %
 % Description
 %
-%     write writes a Surface instance into a topography file
+%     write writes a Surface instance into a topography file.
 %
 % Input arguments
 %
-%     S        Surface object (Surface)
-%     filename string
+%     S               Surface
+%     filename        String
 %
 % Parameter name/value pairs   {default}
 % 
-%     fileFormat      String from ["binary", "text"]. Only for .stl export.
-%     base            Logical (default = false). Only for .stl export.
-%     baseThickness   Double (Default = 0). Only for .stl export.
+%     fileFormat      String from ["binary", "text"]. Export mode fro .STL
+%                     file. Only for .stl export
+%     base            Logical (default = false). Add a base to the mesh
+%                     before writing to .STL file. Only for .stl export
+%     baseThickness   Double (Default = 0). Thickness of the base.
+%                     If baseThickness is 0, base height is the lowest
+%                     height of the map.
+%                     If baseThickness > 0, add baseThickness from the
+%                     lowest height of the map.
+%                     If baseThickness < 0, add baseThickness from the
+%                     highest height of the map.
+%                     Only for .stl export
 %
 % Output
 %
-%     S        Surface object (Surface)
+%     S        Surface
 %
 % Example 1
 %
@@ -33,6 +42,7 @@ function S  = write(S, filename, options)
 %     S.write(filename);
 %
 % See also: Surface, write_sur
+
 arguments
     S Surface
     filename string = S.File + ".sur"
@@ -40,6 +50,7 @@ arguments
         ["binary", "text"])} = "binary"
     options.base logical = false
     options.baseThickness double {mustBeNumeric} = 0
+
 end
 
 % Write Surface instance into file

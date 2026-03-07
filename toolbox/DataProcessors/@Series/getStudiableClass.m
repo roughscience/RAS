@@ -13,7 +13,7 @@ function studiableClasses = getStudiableClass(SE)
 %
 % Input arguments
 %
-%     SE        Series object (Series)
+%     SE              Series
 %
 % Parameter name/value pairs   {default}
 % 
@@ -21,7 +21,7 @@ function studiableClasses = getStudiableClass(SE)
 %
 % Output
 %
-%     None
+%     studiableClass  String
 %
 % Example 1
 %
@@ -40,6 +40,13 @@ function studiableClasses = getStudiableClass(SE)
 % Author: R. Guibert
 % Date: 17/10/2025
 
+arguments
+    SE Series
+    
+end
+
+% Initialize array containing the class of each Studiable instance in the
+% Series instance
 studiableClasses = [];
 
 for ii = 1:numel(SE.data)
@@ -52,6 +59,7 @@ for ii = 1:numel(SE.data)
     elseif isa(SE.data{ii}, "Series")
         % Extract data in the Series instance
         currentObj = SE.data{ii};
+
         for jj = 1:numel(currentObj.data)
             % Check if data are a Surface instance
             if isa(currentObj.data{jj}, "Studiable")
@@ -66,9 +74,11 @@ for ii = 1:numel(SE.data)
                     currentObj.data{jj}.getstudiableclass()];
 
             end
+
         end
 
     end
+    
 end
 
 % Convert to string array

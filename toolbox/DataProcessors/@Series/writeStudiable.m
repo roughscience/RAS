@@ -1,5 +1,5 @@
 function SE = writeStudiable(SE, varargin)
-% writeStudiable - Write all Studiable file
+% writeStudiable - Write all Studiable instance into their own file
 %
 % Syntax
 %
@@ -50,6 +50,7 @@ for ii = 1:numel(SE.data)
     elseif isa(SE.data{ii}, "Series")
         % Extract data in the Series instance
         currentObj = SE.data{ii};
+        
         for jj = 1:numel(currentObj.data)
             % Check if data are a Surface instance
             if isa(currentObj.data{jj}, "Studiable")
@@ -62,8 +63,11 @@ for ii = 1:numel(SE.data)
                 % Propagate function to the Series instance
                 currentObj.data{jj} = ...
                     currentObj.data{jj}.write(varargin{:});
+
             end
         end
 
+
     end
+
 end

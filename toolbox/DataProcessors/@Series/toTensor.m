@@ -13,7 +13,7 @@ function T = toTensor(SE)
 %
 % Input arguments
 %
-%     SE        Series object (Series)
+%     SE        Series
 %
 % Parameter name/value pairs   {default}
 % 
@@ -21,7 +21,9 @@ function T = toTensor(SE)
 %
 % Output
 %
-%     None
+%     T    N-dimension array   New array containing a stack of all Z-fields
+%                              of the Studiable instances contained in the
+%                              Series instances
 %
 % Example 1
 %
@@ -42,6 +44,7 @@ function T = toTensor(SE)
 
 arguments
     SE Series
+
 end
 
 % Get number of studiables to write
@@ -73,6 +76,7 @@ for ii = 1:numel(SE.data)
     elseif isa(SE.data{ii}, "Series")
         % Extract data in the Series instance
         currentObj = SE.data{ii};
+
         for jj = 1:numel(currentObj.data)
             % Check if data are a Surface instance
             if isa(currentObj.data{jj}, "Studiable")
@@ -103,4 +107,5 @@ T = NaN(sizeTensor);
 % Convert cell to tensor
 for ii = 1:nStudiables
     T(:,:,ii) = Tgather{ii};
+    
 end

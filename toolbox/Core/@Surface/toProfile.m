@@ -9,21 +9,22 @@ function P = toProfile(S, options)
 %
 %     toProfile extracts Profile instances from a Surface instance.
 %     If multiple indexes are provided, toProvide returns a Series
-%     instance containing the generated Profile instances
+%     instance containing the generated Profile instances.
 %
 % Input arguments
 %
-%     S       Surface instance (Surface)
-%     angles  Double
-%     D       Double
+%     S       Surface
 %
 % Parameter name/value pairs   {default}
 %
-%     None
+%     dim     Double  Dimension along which profile is extracted {1}
+%     index   Double  Indexes of the Z-field of Surface to be extracted. If
+%                     index = 0, all indexes along the required dimension
+%                     are extracted {0}
 %
 % Output
 %
-%     P      Profile instance (Profile) or Series instance (Series)
+%     P      Profile or Series (of Profiles)
 %
 % Example 1
 %
@@ -75,6 +76,7 @@ nIndex = numel(options.index);
 % Create Series if inputs first dimension is higher than 1
 if nIndex > 1
     P = Series();
+    
 end
 
 % When extracting a profile along one axis, metadata are provided by the

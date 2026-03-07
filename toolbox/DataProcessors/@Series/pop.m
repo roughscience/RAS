@@ -1,18 +1,18 @@
 function SE = pop(SE)
-% pop - Remove element at the end of a Series instance
+% pop - Remove the element at the end of a Series instance
 %
 % Syntax
 %
-%     SE = pop(SE)
+%     SE = SE.pop()
 %
 % Description
 %
-%     pop removes element at the end of a Series instance. This can be
+%     pop removes the element at the end of a Series instance. This can be
 %     useful to remove data after Series initialization.
 %
 % Input arguments
 %
-%     SE       Series instance
+%     SE      Series
 %
 % Parameter name/value pairs   {default}
 % 
@@ -20,7 +20,7 @@ function SE = pop(SE)
 %  
 % Output
 %
-%     SE      Series object (Series)
+%     SE      Series
 %
 % Example 1
 %
@@ -39,5 +39,10 @@ function SE = pop(SE)
 % Author: R. Guibert
 % Date: 06/04/2025
 
-% Remove last element from theSeries data property
+arguments
+    SE Series
+    
+end
+
+% Remove the last element from the Series instance data property
 SE.data(end) = [];

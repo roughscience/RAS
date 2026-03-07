@@ -13,8 +13,7 @@ function RA = run(RA, options)
 %
 % Input arguments
 %
-%     RA      RelevancyAnalyzer instance (RelevancyAnalyzer)
-%
+%     RA          RelevancyAnalyzer
 % Parameter name/value pairs   {default}
 %         
 %     doBootstrap logical Boolean to specify if the bootstrap process
@@ -22,7 +21,7 @@ function RA = run(RA, options)
 %
 % Output
 %
-%     RA      RelevancyAnalyzer instance (RelevancyAnalyzer)
+%     RA          RelevancyAnalyzer
 %
 % Example 1
 %
@@ -57,6 +56,7 @@ function RA = run(RA, options)
 arguments
     RA RelevancyAnalyzer
     options.doBootstrap (1,1) logical = true
+
 end
 
 if options.doBootstrap

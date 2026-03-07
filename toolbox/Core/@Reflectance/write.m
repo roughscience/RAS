@@ -1,4 +1,4 @@
-function R  = write(R, varargin)
+function R  = write(R, filename)
 % write - Write data into a reflectance map file
 %
 % Syntax
@@ -7,11 +7,11 @@ function R  = write(R, varargin)
 %
 % Description
 %
-%     write writes a Reflectance instance into a reflectance map file
+%     write writes a Reflectance instance into a reflectance map file.
 %
 % Input arguments
 %
-%     R        Reflectance object (Reflectance)
+%     R        Reflectance
 %     filename string
 %
 % Parameter name/value pairs   {default}
@@ -20,7 +20,7 @@ function R  = write(R, varargin)
 %
 % Output
 %
-%     R        Reflectance object (Reflectance)
+%     R        Reflectance
 %
 % Example 1
 %
@@ -39,14 +39,9 @@ function R  = write(R, varargin)
 % Author: R. Guibert
 % Date: 05/12/2025
 
-% Check if file name is in input
-if nargin == 2
-    % If yes, use input filename
-    filename = varargin{1};
-
-elseif nargin == 1
-    % If no, use S.File field for file name
-    filename = R.File + ".rmf";
+arguments
+    R Reflectance
+    filename string = R.File + ".rmf";
     
 end
 

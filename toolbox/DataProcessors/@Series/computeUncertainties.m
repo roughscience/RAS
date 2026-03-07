@@ -15,7 +15,7 @@ function S = computeUncertainties(SE)
 %
 % Input arguments
 %
-%     SE        Series object (Series)
+%     SE   Series
 %
 % Parameter name/value pairs   {default}
 % 
@@ -23,7 +23,8 @@ function S = computeUncertainties(SE)
 %
 % Output
 %
-%     None
+%     S    Same class than the Studiable sub-class contained in the Series
+%          instance
 %
 % Example 1
 %
@@ -47,6 +48,7 @@ function S = computeUncertainties(SE)
 
 arguments
     SE Series
+    
 end
 
 % Get tensor from all Studiable instances in the Series instance

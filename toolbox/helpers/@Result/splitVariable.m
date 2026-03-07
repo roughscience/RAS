@@ -14,9 +14,9 @@ function result = splitVariable(result, variable2split, ...
 %
 % Input arguments
 %
-%     result table
-%     variable2split string
-%     newVariableNames string
+%     result              table
+%     variable2split      String
+%     newVariableNames    String
 %
 % Parameter name/value pairs   {default}
 % 
@@ -107,7 +107,8 @@ if options.typeConversion
             sprintf(" %s", firstCurrentValue), "%f"));
         
         % If first value of the variable is not a numeric value, convert
-        % the variable to string
+        % the variable to string without scanning all values from the
+        % variable
         if isNotNumeric
             resultDecomposed.(jj) = string(resultDecomposed.(jj));
         

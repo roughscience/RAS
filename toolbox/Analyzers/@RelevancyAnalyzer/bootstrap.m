@@ -12,7 +12,7 @@ function RA = bootstrap(RA)
 %
 % Input arguments
 %
-%     RA      RelevancyAnalyzer instance (RelevancyAnalyzer)
+%     RA      RelevancyAnalyzer
 %
 % Parameter name/value pairs   {default}
 %         
@@ -20,7 +20,7 @@ function RA = bootstrap(RA)
 %
 % Output
 %
-%     RA      RelevancyAnalyzer instance (RelevancyAnalyzer)
+%     RA      RelevancyAnalyzer
 %
 % Example 1
 %
@@ -54,6 +54,7 @@ function RA = bootstrap(RA)
 
 arguments
     RA RelevancyAnalyzer
+
 end
 
 % Open bootstrap file to export
@@ -68,12 +69,14 @@ end
 % If verbose is true, start timer
 if RA.verbose
     tic;
+
 end
 
 % If verbose is true, give information about the process
 if RA.verbose
     progressMessage = "Starting the bootstrap...";
     disp(progressMessage);
+
 end
 
 % Determine grouping variables for the bootstrap process
@@ -88,6 +91,7 @@ if RA.verbose
     progressMessage = "--> Total number of group combinations: " ...
         + uniqueGroupsSize(1) + ".";
     disp(progressMessage);
+
 end
 
 % Determine which variables of the data table property are numeric
@@ -112,6 +116,7 @@ for ii = 1:nGroups
     if isNumericGroupingVariable(ii)
         validLines = validLines ...
             & ~ismissing(uniqueGroups.(groupingVariable));
+
     end
 
 end
@@ -279,6 +284,7 @@ if RA.verbose
     progressMessage = "Bootstrap is complete. Total run time: " ...
         + toc + " seconds.";
     disp(progressMessage);
+    
 end
 
 end

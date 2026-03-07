@@ -8,11 +8,11 @@ classdef Batch
 %
 % Description
 %
-%     Batch creates a Batch instance for the batch processing of files
+%     Batch creates a Batch instance for the batch processing of files.
 %
 % Input arguments
 %
-%     varargin{1}   String
+%     varargin{1}   FileSystem or String
 %
 % Parameter name/value pairs   {default}
 % 
@@ -20,12 +20,12 @@ classdef Batch
 %  
 % Output
 %
-%     B      Batch instance (Batch)
+%     B      Batch
 %
 % Example 1
 %
 %     % Create an empty Batch
-%     B = Batch;
+%     B = Batch();
 %
 % See also: Series
 %
@@ -74,7 +74,8 @@ classdef Batch
 
                 else
                     % Raise error in input is not from suitable type
-                    error("Wrong input type.")
+                    error("Wrong input type.");
+
                 end
             end
         end

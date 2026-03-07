@@ -16,7 +16,7 @@ classdef Series
 %
 % Input arguments
 %
-%     varargin{1}   Empty, Studiable instance, Series instance or String
+%     varargin{1}   Empty, Studiable, Series, FileSystem or String
 %
 % Parameter name/value pairs   {default}
 % 
@@ -24,7 +24,7 @@ classdef Series
 %  
 % Output
 %
-%     SE      Series instance (Series)
+%     SE      Series
 %
 % Example 1
 %
@@ -54,6 +54,7 @@ classdef Series
 
     properties
         data cell
+
     end
 
     methods
@@ -75,6 +76,7 @@ classdef Series
                 elseif isa(input, "FileSystem")
                     SE.data = arrayfun(@(x) AutoStudiableIO.read(x), ...
                         input.files, 'UniformOutput', false);
+
                 end
 
             end
@@ -85,17 +87,14 @@ classdef Series
         SE = run(SE, func, varargin)
         
         %% Data management
-        SE = push(SE, newdata)
+        SE = push(SE, newData)
         SE = pop(SE)
-        
-        %% Series plotting
-        % h = plot(obj);
         
         %% Series analysis
         results = computeRoughnessParameters(SE)
 
         %% Data read and write
-        SE = write(SE, varargin)
+        SE = write(SE, filename)
         SE = writeStudiable(SE, varargin)
 
         %% Series information

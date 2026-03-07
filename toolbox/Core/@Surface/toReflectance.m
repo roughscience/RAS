@@ -10,7 +10,7 @@ function R = toReflectance(S, angles, D)
 %     toReflectance computes a Reflectance instance from a Surface
 %     instance. If multiple set of angles and D are provided, toReflectance
 %     returns a Series instance containing the generated Reflectance
-%     instances
+%     instances.
 %
 % Input arguments
 %
@@ -24,7 +24,7 @@ function R = toReflectance(S, angles, D)
 %
 % Output
 %
-%     R      Reflectance instance (Reflectance) or Series instance (Series)
+%     R      Reflectance or Series (of Reflectance)
 %
 % Example 1
 %
@@ -53,6 +53,7 @@ arguments
     S Surface
     angles (:,4) double = [0 90 0 0]
     D (:,1) double = 18
+
 end
 
 % Get input size
@@ -79,7 +80,6 @@ if sizeAngles(1) > 1
 end
     
 for ii=1:sizeAngles(1)
-
     % Create Reflectance instance
     Rtemp = Reflectance([S.Ny, S.Nx]);
 

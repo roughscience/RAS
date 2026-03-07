@@ -13,7 +13,7 @@ function S = getStudiableTemplate(SE)
 %
 % Input arguments
 %
-%     SE        Series object (Series)
+%     SE        Series
 %
 % Parameter name/value pairs   {default}
 % 
@@ -42,6 +42,7 @@ function S = getStudiableTemplate(SE)
 
 arguments
     SE Series
+    
 end
 
 % Get number of studiables to write

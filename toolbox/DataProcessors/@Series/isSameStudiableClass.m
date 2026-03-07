@@ -9,11 +9,11 @@ function result = isSameStudiableClass(SE)
 % Description
 %
 %     isSameStudiableClass checks if the classes of all Studiable instances
-%     are from the same class
+%     are from the same class.
 %
 % Input arguments
 %
-%     SE        Series object (Series)
+%     SE        Series
 %
 % Parameter name/value pairs   {default}
 % 
@@ -21,7 +21,8 @@ function result = isSameStudiableClass(SE)
 %
 % Output
 %
-%     None
+%     result    Logical   True if all Studiable instances in the Series
+%                         instance share the same class
 %
 % Example 1
 %
@@ -39,6 +40,11 @@ function result = isSameStudiableClass(SE)
 %
 % Author: R. Guibert
 % Date: 17/10/2025
+
+arguments
+    SE Series
+    
+end
 
 % Get classes of all Studiable instances
 classes = SE.getStudiableClass();

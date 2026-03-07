@@ -13,15 +13,16 @@ function nStudiable = getStudiableNumber(SE)
 %
 % Input arguments
 %
-%     SE        Series object (Series)
+%     SE          Series
 %
 % Parameter name/value pairs   {default}
 % 
-%     None
+%     None 
 %
 % Output
 %
-%     None
+%     nStudiable  Double    Number of Studiable instances in the Series
+%                           instance
 %
 % Example 1
 %
@@ -40,6 +41,12 @@ function nStudiable = getStudiableNumber(SE)
 % Author: R. Guibert
 % Date: 17/10/2025
 
+arguments
+    SE Series
+    
+end
+
+% Initialize number of Studiable instances
 nStudiable = 0;
 for ii = 1:numel(SE.data)
     % Check if data are a Surface instance
@@ -51,6 +58,7 @@ for ii = 1:numel(SE.data)
     elseif isa(SE.data{ii}, "Series")
         % Extract data in the Series instance
         currentObj = SE.data{ii};
+
         for jj = 1:numel(currentObj.data)
             % Check if data are a Surface instance
             if isa(currentObj.data{jj}, "Studiable")
@@ -64,7 +72,9 @@ for ii = 1:numel(SE.data)
                     currentObj.data{jj}.getStudiableNumber();
 
             end
+
         end
 
     end
+    
 end

@@ -7,11 +7,11 @@ function P = write(P, filename)
 %
 % Description
 %
-%     write writes a Profile instance into a profile topography file
+%     write writes a Profile instance into a profile topography file.
 %
 % Input arguments
 %
-%     P        Profile instance (Profile)
+%     P        Profile
 %     filename string
 %
 % Parameter name/value pairs   {default}
@@ -20,7 +20,7 @@ function P = write(P, filename)
 %
 % Output
 %
-%     P        Profile instance (Profile)
+%     P        Profile
 %
 % Example 1
 %
@@ -34,7 +34,8 @@ function P = write(P, filename)
 
 arguments
     P Profile
-    filename string = P.File + ".pro"; 
+    filename string = P.File + ".pro";
+    
 end
 
 % Write Profile instance into file

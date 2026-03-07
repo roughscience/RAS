@@ -3,18 +3,21 @@ function SE = run(SE, func, varargin)
 %
 % Syntax
 %
-%     SE = run(SE, func, varargin)
+%     SE = SE.run(func, varargin)
 %
 % Description
 %
 %     run applies a function to all element in a Series instance. If an
 %     element in a Series instance is a sub-Series instance, run
-%     propagates function recursively to the sub-Series instance
+%     propagates function recursively to the sub-Series instance.
 %
 % Input arguments
 %
-%     SE    Series instance
-%     func  Function to apply
+%     SE        Series
+%     func      Anonymous function handle   Function to apply on each
+%                                           element of the Series instance
+%     varargin  Any                         Input arguments of the
+%                                           anonymous function
 %
 % Parameter name/value pairs   {default}
 % 
@@ -22,20 +25,20 @@ function SE = run(SE, func, varargin)
 %  
 % Output
 %
-%     SE    Series instance (Series)
+%     SE    Series
 %
 % Example 1
 %
 %     % Apply removeform to a Series instance containing Surface instances
-%     S1 = Surface();
-%     S2 = Surface()
+%     S1 = Surface("Abrasion.sur");
+%     S2 = Surface("Skin.sur");
 %     SE = Series();
 %     SE = SE.push(S1);
 %     SE = SE.push(S2);
 %     f = @(x) x.removeform(3);
 %     SE = SE.run(f);
 %
-% See also: Series, Surface
+% See also: Series, Surface, Profile
 %
 % References: 
 %
@@ -52,11 +55,12 @@ for ii = 1:numel(SE.data)
         % SE.data{ii} = func(SE.data{ii}, varargin{:});
         res = func(SE.data{ii}, varargin{:});
         SE.data{ii} = res;
-        % func(SE.data{ii}, varargin{:});
+
     % Recursive loop through data stored inside the Series instance
     elseif isa(SE.data{ii}, "Series")
         % Extract data in the Series instance
         currentObj = SE.data{ii};
+
         for jj = 1:numel(currentObj.data)
             % Check if data are a Surface instance
             if isa(currentObj.data{jj}, "Studiable")
@@ -69,12 +73,15 @@ for ii = 1:numel(SE.data)
                 % Propagate function to the Series instance
                 currentObj.data{jj} = currentObj.data{jj}.run(func, ...
                     varargin);
+
             end
+
         end
         
         % Gather results
         SE.data{ii} = currentObj;
         
     end
+
 end
 

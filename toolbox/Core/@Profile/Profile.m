@@ -15,8 +15,8 @@ classdef Profile < Studiable2D
 %
 % Input arguments
 %
-%     file   Filename char designating a surface file 
-%     N      Number of element along rows
+%     file   string Filename char designating a surface file 
+%     N      double Number of element along rows
 %
 % Parameter name/value pairs   {default}
 % 
@@ -24,7 +24,7 @@ classdef Profile < Studiable2D
 %  
 % Output
 %
-%      P     Profile instance (Profile)
+%      P     Profile
 %
 % Example 1
 %
@@ -62,7 +62,7 @@ classdef Profile < Studiable2D
                 P.NMPpercent = 100 .* sum(isnan(P.Z), 'all') ./ P.Nx;
                 
             else
-                % Read data and store results in Surface instance if ...
+                % Read data and store results in Profile instance if
                 % input is a file name
                 if ischar(varargin{1}) || isstring(varargin{1})
                     filename = varargin{1};

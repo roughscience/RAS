@@ -1,5 +1,6 @@
 function results = computeRoughnessParameters(S)
-% computeRoughnessParameters - Compute roughness parameters of a Surface instance
+% computeRoughnessParameters - Compute roughness parameters of a Surface
+% instance
 %
 % Syntax
 %
@@ -7,12 +8,12 @@ function results = computeRoughnessParameters(S)
 %
 % Description
 %
-%     computeRoughnessParameters computes roughness parameters according to
-%     ISO 25 178-2 and stores results in a table
+%     computeRoughnessParameters computes roughness parameters according
+%     to ISO 25 178-2 standard and stores results in a table.
 %
 % Input arguments
 %
-%     S     Surface instance (Surface)
+%     S       Surface
 %
 % Parameter name/value pairs   {default}
 % 
@@ -20,7 +21,7 @@ function results = computeRoughnessParameters(S)
 %  
 % Output
 %
-%     results     table
+%     results  table
 %
 % Example 1
 %
@@ -38,6 +39,7 @@ function results = computeRoughnessParameters(S)
 
 arguments
     S Surface
+
 end
 
 % Initialize result table

@@ -1,9 +1,9 @@
-function SE = push(SE, newdata)
+function SE = push(SE, newData)
 % push - Add new data at the end of a Series instance
 %
 % Syntax
 %
-%     SE = push(SE, newdata)
+%     SE = SE.push(newdata)
 %
 % Description
 %
@@ -12,8 +12,8 @@ function SE = push(SE, newdata)
 %
 % Input arguments
 %
-%     SE       Series instance
-%     newdata  Surface instance or Series instance
+%     SE       Series
+%     newdata  Studiable instance or Series instance
 %
 % Parameter name/value pairs   {default}
 % 
@@ -21,7 +21,7 @@ function SE = push(SE, newdata)
 %  
 % Output
 %
-%     SE      Series object (Series)
+%     SE      Series 
 %
 % Example 1
 %
@@ -46,5 +46,11 @@ function SE = push(SE, newdata)
 % Author: R. Guibert
 % Date: 06/04/2025
 
+arguments
+    SE Series
+    newData
+    
+end
+
 % Append newdata to the Series data property
-SE.data{end+1, 1} = newdata;
+SE.data{end+1, 1} = newData;

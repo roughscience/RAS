@@ -7,11 +7,11 @@ function h = show(R)
 %
 % Description
 %
-%     show display a Reflectance instance as an image
+%     show display a Reflectance instance as an image.
 %
 % Input arguments
 %
-%     R        Reflectance instance (Reflectance)
+%     R        Reflectance
 %
 % Parameter name/value pairs   {default}
 % 
@@ -39,6 +39,7 @@ function h = show(R)
 
 arguments
     R Reflectance
+
 end
 
 % Get Axis handle
@@ -90,6 +91,6 @@ PS = DefaultStyle;
 PS.apply();
 
 % Draw plot with all previous settings
-drawnow
+drawnow;
 
 end

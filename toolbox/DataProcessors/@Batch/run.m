@@ -8,13 +8,13 @@ function B = run(B, func, varargin)
 %
 % Description
 %
-%     run imports files and applies a function to all element in a Batch
-%     instance
+%     run imports files and applies a function to all elements in a Batch
+%     instance.
 %
 % Input arguments
 %
-%     B     Batch instance
-%     func  Function to apply
+%     B     Batch
+%     func  Anonymous function handle    Function to apply
 %
 % Parameter name/value pairs   {default}
 % 
@@ -22,7 +22,7 @@ function B = run(B, func, varargin)
 %  
 % Output
 %
-%     B     Batch instance (Batch)
+%     B     Batch
 %
 % Example 1
 %
