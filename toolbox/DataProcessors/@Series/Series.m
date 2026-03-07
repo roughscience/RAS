@@ -95,7 +95,7 @@ classdef Series
 
         %% Data read and write
         SE = write(SE, filename)
-        SE = writeStudiable(SE, varargin)
+        SE = writeStudiable(SE)
 
         %% Series information
         nStudiable = getStudiableNumber(SE)

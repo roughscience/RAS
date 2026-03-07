@@ -1,9 +1,9 @@
-function SE = writeStudiable(SE, varargin)
+function SE = writeStudiable(SE)
 % writeStudiable - Write all Studiable instance into their own file
 %
 % Syntax
 %
-%     SE.writeStudiable(varargin)
+%     SE.writeStudiable()
 %
 % Description
 %
@@ -13,7 +13,6 @@ function SE = writeStudiable(SE, varargin)
 % Input arguments
 %
 %     SE        Series object (Series)
-%     filename  string
 %
 % Parameter name/value pairs   {default}
 % 
@@ -44,7 +43,7 @@ for ii = 1:numel(SE.data)
     % Check if data are a Surface instance
     if isa(SE.data{ii}, "Studiable")
         % Apply function to the Surface instance
-        SE.data{ii} = SE.data{ii}.write(varargin{:});
+        SE.data{ii} = SE.data{ii}.write();
 
     % Recursive loop through data stored inside the Series instance
     elseif isa(SE.data{ii}, "Series")
@@ -56,13 +55,13 @@ for ii = 1:numel(SE.data)
             if isa(currentObj.data{jj}, "Studiable")
                 % Apply function to the Surface instance
                 currentObj.data{jj} = ...
-                    currentObj.data{jj}.write(varargin{:});
+                    currentObj.data{jj}.write();
 
             % Check if data are a Series instance
             elseif isa(currentObj.data{jj}, "Series")
                 % Propagate function to the Series instance
                 currentObj.data{jj} = ...
-                    currentObj.data{jj}.write(varargin{:});
+                    currentObj.data{jj}.write();
 
             end
         end
