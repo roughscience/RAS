@@ -4,18 +4,18 @@ function S = custom(SG, f, domain)
 %
 % Syntax
 %
-%     S = custom(SG, f, domain)
+%     S = SG.custom(f, domain)
 %
 % Description
 %
 %     custom creates a Studiable3D instance filled with a surface from a
-%     mathematical expression
+%     mathematical expression.
 %
 % Input arguments
 %
 %     SG        SurfaceGenerator
-%     g         function_handle
-%     domain    Double
+%     f         function_handle
+%     domain    double
 %
 % Parameter name/value pairs   {default}
 % 
@@ -23,7 +23,7 @@ function S = custom(SG, f, domain)
 %  
 % Output
 %
-%     S     Studiable3D instance (Studiable3D)
+%     S         Studiable3D
 %
 % Example 1
 %
@@ -45,6 +45,7 @@ arguments
     SG Studiable3DGenerator
     f function_handle
     domain (4,1) = [0 1 0 1];
+
 end
 
 % Create Studiable3D placeholder

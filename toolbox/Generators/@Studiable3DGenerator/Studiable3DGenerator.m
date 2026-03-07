@@ -8,7 +8,8 @@ classdef (Abstract) Studiable3DGenerator
 %
 % Description
 %
-%     Studiable3DGenerator is used for inheritance of Generator instance
+%     Studiable3DGenerator is used for inheritance of 3D studible generator
+%     instance.
 %
 % Input arguments
 %
@@ -26,7 +27,7 @@ classdef (Abstract) Studiable3DGenerator
 %
 %     % Create a SurfaceGenerator instance with default dimension and
 %     % resolution
-%     SG = SurfaceGenerator;
+%     SG = SurfaceGenerator();
 %
 % See also: Studiable3DGenerator, Surface
 %

@@ -3,16 +3,16 @@ function S = halfsphere(SG, radius)
 %
 % Syntax
 %
-%     S = halfsphere(SG, radius)
+%     S = SG.halfsphere(radius)
 %
 % Description
 %
-%     halfsphere creates a Studiable3D instance filled with a half sphere
+%     halfsphere creates a Studiable3D instance filled with a half sphere.
 %
 % Input arguments
 %
 %     SG        SurfaceGenerator
-%     radius    Double
+%     radius    double
 %
 % Parameter name/value pairs   {default}
 % 
@@ -20,7 +20,7 @@ function S = halfsphere(SG, radius)
 %  
 % Output
 %
-%     S     Studiable3D instance (Studiable3D)
+%     S         Studiable3D instance (Studiable3D)
 %
 % Example 1
 %
@@ -40,6 +40,7 @@ function S = halfsphere(SG, radius)
 arguments
     SG Studiable3DGenerator
     radius (1,1) double
+
 end
 
 % Configure generative function

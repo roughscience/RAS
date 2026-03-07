@@ -8,12 +8,12 @@ function FSArray = splitFiles(FS, nSplit)
 % Description
 %
 %     splitFiles creates an array of FileSystem instances split from 
-%     the original FileSystem instance
+%     the original FileSystem instance.
 %
 % Input arguments
 %
-%     FS   FileSystem
-%     nSplit   Double
+%     FS       FileSystem
+%     nSplit   double
 %
 % Parameter name/value pairs   {default}
 % 
@@ -21,7 +21,7 @@ function FSArray = splitFiles(FS, nSplit)
 %  
 % Output
 %
-%     FSArray   Array of FileSystem instance (FileSystem)
+%     FSArray   Array of FileSystem instances
 %
 % Example 1
 %
@@ -42,6 +42,7 @@ function FSArray = splitFiles(FS, nSplit)
 arguments
     FS FileSystem
     nSplit (1,1) double {mustBeInteger}
+    
 end
 
 % Get number of files in the FileSystem instance

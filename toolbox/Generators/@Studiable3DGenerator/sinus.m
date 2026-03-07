@@ -3,18 +3,18 @@ function S = sinus(SG, amplitude, npeak)
 %
 % Syntax
 %
-%     S = sinus(SG, amplitude, npeak)
+%     S = SG.sinus(amplitude, npeak)
 %
 % Description
 %
 %     sinus creates a Studiable3D instance filled with a sinusoid 3D
-%     surface
+%     surface.
 %
 % Input arguments
 %
 %     SG        SurfaceGenerator
-%     amplitude Double
-%     npeak     Double
+%     amplitude double
+%     npeak     double
 %
 % Parameter name/value pairs   {default}
 % 
@@ -22,7 +22,7 @@ function S = sinus(SG, amplitude, npeak)
 %  
 % Output
 %
-%     S     Studiable3D instance (Studiable3D)
+%     S         Studiable3D
 %
 % Example 1
 %
@@ -43,6 +43,7 @@ arguments
     SG Studiable3DGenerator
     amplitude (1,1) double
     npeak (:,1) double
+
 end
 
 % Parse number of peaks
@@ -50,11 +51,13 @@ nPeakDimension = numel(npeak);
 switch nPeakDimension
     case 1
         k = [npeak npeak];
+
     case 2
         k = [npeak(1) npeak(2)];
+
     otherwise
-                    error("Number of elements in npeak input " ...
-                        + "argument must be 1 or 2.")
+        error("Number of elements in npeak input " ...
+            + "argument must be 1 or 2.")
 
 end
 

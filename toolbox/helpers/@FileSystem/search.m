@@ -3,16 +3,16 @@ function filenames = search(FS, request)
 %
 % Syntax
 %
-%     filenames = search(FS, request)
+%     filenames = FS.search(request)
 %
 % Description
 %
-%     search lists files corresponding to request
+%     search lists files corresponding to request.
 %
 % Input arguments
 %
-%     FS   FileSystem
-%     request   String
+%     FS        FileSystem
+%     request   string
 %
 % Parameter name/value pairs   {default}
 % 
@@ -20,7 +20,7 @@ function filenames = search(FS, request)
 %  
 % Output
 %
-%     filenames String
+%     filenames string
 %
 % Example 1
 %
@@ -40,6 +40,7 @@ function filenames = search(FS, request)
 arguments
     FS FileSystem
     request string
+
 end
 
 % Identify files according to request
@@ -53,6 +54,7 @@ isdir = cell2mat({dirResults.isdir}.');
 if FS.fullPath
     directory = string({dirResults.folder}).';
     filenames = fullfile(directory, filenames);
+
 end
 
 % Remove directories form list

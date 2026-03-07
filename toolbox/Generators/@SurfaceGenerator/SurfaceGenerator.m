@@ -8,12 +8,12 @@ classdef SurfaceGenerator < Studiable3DGenerator
 % Description
 %
 %     SurfaceGenerator creates a SurfaceGenerator instance for the
-%     simulation of Surface instances
+%     simulation of Surface instances.
 %
 % Input arguments
 %
-%     dimension   Double
-%     resolution  Double
+%     dimension   double
+%     resolution  double
 %
 % Parameter name/value pairs   {default}
 % 
@@ -21,7 +21,7 @@ classdef SurfaceGenerator < Studiable3DGenerator
 %  
 % Output
 %
-%     B      SurfaceGenerator instance (SurfaceGenerator)
+%     SG          SurfaceGenerator
 %
 % Example 1
 %
@@ -49,6 +49,7 @@ classdef SurfaceGenerator < Studiable3DGenerator
             arguments
                 dimension (:,1) = [512 512]
                 resolution (:,1) = [1 1 1E-8]
+
             end
 
             % Parse dimension input argument

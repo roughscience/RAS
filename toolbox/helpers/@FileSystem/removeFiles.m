@@ -3,17 +3,17 @@ function FS = removeFiles(FS, request)
 %
 % Syntax
 %
-%     FS = removeFiles(FS, request)
+%     FS = FS.removeFiles(request)
 %
 % Description
 %
 %     removeFiles lists files corresponding to request and removes list
-%     from a FileSytem instance
+%     from a FileSytem instance.
 %
 % Input arguments
 %
-%     FS   FileSystem
-%     request   String
+%     FS        FileSystem
+%     request   string
 %
 % Parameter name/value pairs   {default}
 % 
@@ -21,7 +21,7 @@ function FS = removeFiles(FS, request)
 %  
 % Output
 %
-%     FS   FileSystem instance (FileSystem)
+%     FS        FileSystem
 %
 % Example 1
 %
@@ -41,6 +41,7 @@ function FS = removeFiles(FS, request)
 arguments
     FS FileSystem
     request string
+
 end
 
 % Determine file names differences in a FileSystem files properties and a

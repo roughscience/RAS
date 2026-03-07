@@ -7,7 +7,7 @@ classdef (Abstract) Math
 %
 % Description
 %
-%     Math is a static class gathering mathematical tools
+%     Math is a static class gathering mathematical tools.
 %
 % Input arguments
 %

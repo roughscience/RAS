@@ -15,8 +15,8 @@ function result = splitVariable(result, variable2split, ...
 % Input arguments
 %
 %     result              table
-%     variable2split      String
-%     newVariableNames    String
+%     variable2split      string
+%     newVariableNames    string
 %
 % Parameter name/value pairs   {default}
 % 
@@ -28,7 +28,7 @@ function result = splitVariable(result, variable2split, ...
 %  
 % Output
 %
-%     result table
+%     result         table
 %
 % Example 1
 %
@@ -56,7 +56,7 @@ function result = splitVariable(result, variable2split, ...
 %     None
 %
 % Author: R. Guibert
-% Date: 18/12/2025
+% Date: 25/02/2026
 
 arguments
     result table

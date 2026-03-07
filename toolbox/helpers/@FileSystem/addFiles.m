@@ -3,16 +3,16 @@ function FS = addFiles(FS, request)
 %
 % Syntax
 %
-%     FS = addFiles(FS, request)
+%     FS = FS.addFiles(request)
 %
 % Description
 %
 %     addFiles lists files corresponding to request and adds list to a
-%     FileSytem instance
+%     FileSytem instance.
 %
 % Input arguments
 %
-%     FS   FileSystem
+%     FS        FileSystem
 %     request   String
 %
 % Parameter name/value pairs   {default}
@@ -21,7 +21,7 @@ function FS = addFiles(FS, request)
 %  
 % Output
 %
-%     FS   FileSystem instance (FileSystem)
+%     FS        FileSystem
 %
 % Example 1
 %
@@ -41,6 +41,7 @@ function FS = addFiles(FS, request)
 arguments
     FS FileSystem
     request string
+    
 end
 
 % Add files corresponding to request to an existing FileSytem instance

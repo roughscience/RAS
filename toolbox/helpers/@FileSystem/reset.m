@@ -3,11 +3,11 @@ function FS = reset(FS)
 %
 % Syntax
 %
-%     FS = reset(FS)
+%     FS = FS.reset()
 %
 % Description
 %
-%     reset erases all file names listed in a FileSystem instance
+%     reset erases all file names listed in a FileSystem instance.
 %
 % Input arguments
 %
@@ -19,7 +19,7 @@ function FS = reset(FS)
 %  
 % Output
 %
-%     FS   FileSystem instance (FileSystem)
+%     FS   FileSystem
 %
 % Example 1
 %
@@ -38,6 +38,7 @@ function FS = reset(FS)
 
 arguments
     FS FileSystem
+    
 end
 
 % Empty files property of a FileSystem instance

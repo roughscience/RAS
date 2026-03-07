@@ -3,17 +3,17 @@ function idx = argClosest(data, value)
 %
 % Syntax
 %
-%     idx = argClosest(data, value)
+%     idx = Math.argClosest(data, value)
 %
 % Description
 %
 %     argClosest finds the closest value inside an array based on minimum
-%     of differences
+%     of differences.
 %
 % Input arguments
 %
-%     data     Numeric
-%     value    Numeric
+%     data     numeric
+%     value    numeric
 %
 % Parameter name/value pairs   {default}
 % 
@@ -21,7 +21,7 @@ function idx = argClosest(data, value)
 %  
 % Output
 %
-%     idx     Integer
+%     idx      double (integer)
 %
 % Example 1
 %
@@ -40,6 +40,7 @@ function idx = argClosest(data, value)
 arguments
     data {mustBeNumeric}
     value (1,1) {mustBeNumeric}
+
 end
 
 % Find index of the closest value in the data array

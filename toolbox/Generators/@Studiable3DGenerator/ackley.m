@@ -4,16 +4,16 @@ function S = ackley(SG)
 %
 % Syntax
 %
-%     S = ackley(SG)
+%     S = SG.ackley()
 %
 % Description
 %
 %     ackley creates a Studiable3D instance filled with an Ackley
-%     optimization surface mathematical expression
+%     optimization surface mathematical expression.
 %
 % Input arguments
 %
-%     SG        SurfaceGenerator
+%     SG    SurfaceGenerator
 %
 % Parameter name/value pairs   {default}
 % 
@@ -21,7 +21,7 @@ function S = ackley(SG)
 %  
 % Output
 %
-%     S     Studiable3D instance (Studiable3D)
+%     S     Studiable3D
 %
 % Example 1
 %
@@ -40,6 +40,7 @@ function S = ackley(SG)
 
 arguments
     SG Studiable3DGenerator
+
 end
 
 % Configure generative function
@@ -55,5 +56,3 @@ S = SG.custom(f, domain);
 
 % Add File properties to Studiable3Dinstance
 S.File = "ACKLEY";
-
-end
