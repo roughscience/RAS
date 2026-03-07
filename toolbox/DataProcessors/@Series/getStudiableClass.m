@@ -21,7 +21,7 @@ function studiableClasses = getStudiableClass(SE)
 %
 % Output
 %
-%     studiableClass  String
+%     studiableClass  string
 %
 % Example 1
 %

@@ -14,7 +14,8 @@ function B = run(B, func, varargin)
 % Input arguments
 %
 %     B     Batch
-%     func  Anonymous function handle    Function to apply
+%     func  function_handle Function to apply to all elements in a Batch
+%                           instance
 %
 % Parameter name/value pairs   {default}
 % 

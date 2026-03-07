@@ -16,7 +16,7 @@ classdef Surface < Studiable3D
 %
 % Input arguments
 %
-%     file   string  Filename char designating a surface file 
+%     file   string  Filename designating a surface file 
 %     N      double  Number of element along rows and columns
 %     Ny     double  Number of element along rows
 %     Nx     double  Number of element along columns
@@ -27,7 +27,7 @@ classdef Surface < Studiable3D
 %  
 % Output
 %
-%     S      Surface instance (Surface)
+%     S      Surface
 %
 % Example 1
 %

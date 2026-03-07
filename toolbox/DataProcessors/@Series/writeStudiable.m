@@ -13,7 +13,7 @@ function SE = writeStudiable(SE, varargin)
 % Input arguments
 %
 %     SE        Series object (Series)
-%     filename string
+%     filename  string
 %
 % Parameter name/value pairs   {default}
 % 

@@ -13,7 +13,7 @@ function results = computeRoughnessParameters(P)
 %
 % Input arguments
 %
-%     P     Profile
+%     P        Profile
 %
 % Parameter name/value pairs   {default}
 % 
@@ -21,7 +21,7 @@ function results = computeRoughnessParameters(P)
 %  
 % Output
 %
-%     results     table
+%     results  table
 %
 % Example 1
 %

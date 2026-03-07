@@ -11,7 +11,7 @@ function h = show(R)
 %
 % Input arguments
 %
-%     R        Reflectance
+%     R     Reflectance
 %
 % Parameter name/value pairs   {default}
 % 

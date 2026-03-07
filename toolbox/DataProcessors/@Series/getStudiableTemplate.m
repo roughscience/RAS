@@ -21,7 +21,8 @@ function S = getStudiableTemplate(SE)
 %
 % Output
 %
-%     None
+%     S         Studiable of same class as all Studiable sub-classes in the
+%               Series instance
 %
 % Example 1
 %

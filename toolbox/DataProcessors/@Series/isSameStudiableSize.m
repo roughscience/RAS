@@ -21,7 +21,7 @@ function result = isSameStudiableSize(SE)
 %
 % Output
 %
-%     result    Logical   True if all Studiable instances in the Series
+%     result    logical   True if all Studiable instances in the Series
 %                         instance share the same size
 %
 % Example 1

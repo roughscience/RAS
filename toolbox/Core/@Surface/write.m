@@ -12,15 +12,15 @@ function S  = write(S, filename, options)
 % Input arguments
 %
 %     S               Surface
-%     filename        String
+%     filename        string
 %
 % Parameter name/value pairs   {default}
 % 
-%     fileFormat      String from ["binary", "text"]. Export mode fro .STL
+%     fileFormat      string from ["binary", "text"]. Export mode fro .STL
 %                     file. Only for .stl export
-%     base            Logical (default = false). Add a base to the mesh
+%     base            logical (default = false). Add a base to the mesh
 %                     before writing to .STL file. Only for .stl export
-%     baseThickness   Double (Default = 0). Thickness of the base.
+%     baseThickness   double (Default = 0). Thickness of the base.
 %                     If baseThickness is 0, base height is the lowest
 %                     height of the map.
 %                     If baseThickness > 0, add baseThickness from the
@@ -31,7 +31,7 @@ function S  = write(S, filename, options)
 %
 % Output
 %
-%     S        Surface
+%     S               Surface
 %
 % Example 1
 %

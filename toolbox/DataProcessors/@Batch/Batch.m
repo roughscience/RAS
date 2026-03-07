@@ -12,7 +12,7 @@ classdef Batch
 %
 % Input arguments
 %
-%     varargin{1}   FileSystem or String
+%     varargin{1}   FileSystem or string
 %
 % Parameter name/value pairs   {default}
 % 

@@ -13,7 +13,7 @@ function T = toTensor(SE)
 %
 % Input arguments
 %
-%     SE        Series
+%     SE   Series
 %
 % Parameter name/value pairs   {default}
 % 

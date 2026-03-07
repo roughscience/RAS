@@ -13,7 +13,7 @@ function results = computeRoughnessParameters(S)
 %
 % Input arguments
 %
-%     S       Surface
+%     S        Surface
 %
 % Parameter name/value pairs   {default}
 % 

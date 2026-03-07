@@ -14,10 +14,9 @@ function SE = run(SE, func, varargin)
 % Input arguments
 %
 %     SE        Series
-%     func      Anonymous function handle   Function to apply on each
-%                                           element of the Series instance
-%     varargin  Any                         Input arguments of the
-%                                           anonymous function
+%     func      function_handle   Function to apply on each
+%                                 element of the Series instance
+%     varargin  Any               Input arguments of the anonymous function
 %
 % Parameter name/value pairs   {default}
 % 

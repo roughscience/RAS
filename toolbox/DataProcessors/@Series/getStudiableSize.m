@@ -21,7 +21,7 @@ function studiableSizes = getStudiableSize(SE)
 %
 % Output
 %
-%     studiableSizes  Cell   Cell containing the sizes of all Studiable
+%     studiableSizes  cell   Cell containing the sizes of all Studiable
 %                            instances in the Series instance
 %
 % Example 1

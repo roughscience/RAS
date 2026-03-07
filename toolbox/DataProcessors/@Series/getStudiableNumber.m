@@ -21,7 +21,7 @@ function nStudiable = getStudiableNumber(SE)
 %
 % Output
 %
-%     nStudiable  Double    Number of Studiable instances in the Series
+%     nStudiable  double    Number of Studiable instances in the Series
 %                           instance
 %
 % Example 1

@@ -17,8 +17,8 @@ function P = toProfile(S, options)
 %
 % Parameter name/value pairs   {default}
 %
-%     dim     Double  Dimension along which profile is extracted {1}
-%     index   Double  Indexes of the Z-field of Surface to be extracted. If
+%     dim     double  Dimension along which profile is extracted {1}
+%     index   double  Indexes of the Z-field of Surface to be extracted. If
 %                     index = 0, all indexes along the required dimension
 %                     are extracted {0}
 %
