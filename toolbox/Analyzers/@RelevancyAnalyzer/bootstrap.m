@@ -43,6 +43,17 @@ function RA = bootstrap(RA)
 %                            groupingVariables = ["filter"; "scale"]);
 %     RA = RA.bootstrap();
 %
+% Example 3
+%
+%     % Create a RelevancyAnalyzer instance and generate bootstrapped
+%     values with standard deviation
+%     RA = RelevancyAnalyzer(data = data, ...
+%                            bootstrapNumber = 1000, ...
+%                            bootstrapEstimator = "std", ...
+%                            class = "brightness", ...
+%                            groupingVariables = ["filter"; "scale"]);
+%     RA = RA.bootstrap();
+%
 % See also: RelevancyAnalyzer, computeRelevancy, run
 %
 % References: 
@@ -54,6 +65,24 @@ function RA = bootstrap(RA)
 
 arguments
     RA RelevancyAnalyzer
+
+end
+
+if RA.class == ""
+    % Raise error if the class property of the
+    % RelevancyAnalyzer instance is ""
+    error("RAS:RelevancyAnalyzer:emptyClass", ...
+      "The class property in the RelevancyAnalyzer " + ...
+      "instance is empty.");
+
+end
+
+if RA.groupingVariables == ""
+    % Raise error if the groupingVariables property of the
+    % RelevancyAnalyzer instance is ""
+    error("RAS:RelevancyAnalyzer:emptyGroupingVariables", ...
+      "The groupingVariables property in the RelevancyAnalyzer " + ...
+      "instance is empty.");
 
 end
 
@@ -190,6 +219,10 @@ for ii = 1:uniqueGroupsSize(1)
     subdataVariableNames = subdata.Properties.VariableNames;
     subdata = table2array(subdata);
 
+    % Copy bootstrapEstimator properties to avoid large variable
+    % broadcasting
+    bootstrapEstimator = RA.bootstrapEstimator;
+
     % Bootstrap loop
     parfor jj = 1:RA.bootstrapNumber
         % Randomly pick indexes with replacement
@@ -198,8 +231,18 @@ for ii = 1:uniqueGroupsSize(1)
         % Extract data from picked indexes
         bootPool = subdata(pickIdx, :);
 
-        % Compute and concatenate the bootstrapped value
-        bootstrapTable = [bootstrapTable; mean(bootPool, "omitnan")];
+        % Compute the bootstrapped values and concatenate
+        % the bootstrapped values
+        switch(bootstrapEstimator)
+            case "mean"
+                bootstrapTable = [bootstrapTable; ...
+                    mean(bootPool, "omitnan")];
+
+            case "std"
+                bootstrapTable = [bootstrapTable; ...
+                    std(bootPool, "omitnan")];
+
+        end
 
     end
 

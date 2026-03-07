@@ -16,27 +16,29 @@ classdef RelevancyAnalyzer
 %
 % Parameter name/value pairs   {default}
 % 
-%     data              table   Table containing parameter to test for
-%                               relevancy
-%     bootstrapNumber   double  Number of boostrap values to simulate per
-%                               groups {100}
-%     class             string  Class for which parameter relevancy is
-%                               tested
-%     continuousClass   logical Boolean to specify if class values are
-%                               continuous. If true, ANCOVA is used. Else,
-%                               ANOVA is used. {false}
-%     groupingVariables string  Variables in the data table used for groups
-%                               selection
-%     delimiter         string  Specify which delimiter is used for tabular
-%                               data export {";"}
-%     sortingValue      string  Value used for parameter ranking ("f" or
-%                               "relevancyIndex") {"f"}
-%     verbose           logical If true, methods give additional
-%                               information during process {false}
+%     data               table   Table containing parameter to test for
+%                                relevancy
+%     bootstrapNumber    double  Number of boostrap values to simulate per
+%                                groups {100}
+%     bootstrapEstimator string  Operator used by the bootstrap procedure.
+%                                Can be "mean" or "std" {"mean"}
+%     class              string  Class for which parameter relevancy is
+%                                tested
+%     continuousClass    logical Boolean to specify if class values are
+%                                continuous. If true, ANCOVA is used. Else,
+%                                ANOVA is used {false}
+%     groupingVariables  string  Variables in the data table used for
+%                                group selection
+%     delimiter          string  Specify which delimiter is used for
+%                                tabular data export {";"}
+%     sortingValue       string  Value used for parameter ranking ("f" or
+%                                "relevancyIndex") {"f"}
+%     verbose            logical If true, methods give additional
+%                                information during process {false}
 %
 % Output
 %
-%     RA      RelevancyAnalyzer instance (RelevancyAnalyzer)
+%     RA      RelevancyAnalyzer
 %
 % Example 1
 %
@@ -73,6 +75,9 @@ classdef RelevancyAnalyzer
         bootstrapTable (:,:) table = [];
         relevancyTable (:,:) table = [];
         bootstrapNumber (1,1) double {mustBeInteger} = 100
+        bootstrapEstimator (1,1) string ...
+            {mustBeMember(bootstrapEstimator, ["mean", "std"])} ...
+            = "mean"
         class (1,1) string
         continuousClass (1,1) logical = false
         groupingVariables (:,1) string
@@ -92,6 +97,10 @@ classdef RelevancyAnalyzer
             arguments
                 options.data (:,:) table = []
                 options.bootstrapNumber (1,1) double = 100
+                options.bootstrapEstimator (1,1) string ...
+                    {mustBeMember(options.bootstrapEstimator, ...
+                    ["mean", "std"])} ...
+                    = "mean"
                 options.class (1,1) string = ""
                 options.continuousClass (1,1) logical = false
                 options.groupingVariables (:,1) string = ""

@@ -14,6 +14,7 @@ function RA = run(RA, options)
 % Input arguments
 %
 %     RA          RelevancyAnalyzer
+%
 % Parameter name/value pairs   {default}
 %         
 %     doBootstrap logical Boolean to specify if the bootstrap process
@@ -44,6 +45,18 @@ function RA = run(RA, options)
 %     RA = RA.run();
 %     relevancy = RA.relevancyTable;
 %
+% Example 3
+%
+%     % Create a RelevancyAnalyzer instance, perform bootstrap using
+%     % standard deviation and find relevant parameters
+%     RA = RelevancyAnalyzer(data = data, ...
+%                            bootstrapNumber = 1000, ...
+%                            bootstrapEstimator = "std", ...
+%                            class = "brightness", ...
+%                            groupingVariables = ["filter"; "scale"]);
+%     RA = RA.run();
+%     relevancy = RA.relevancyTable;
+%
 % See also: RelevancyAnalyzer, bootstrap, computerelevancy
 %
 % References: 
@@ -66,9 +79,28 @@ if options.doBootstrap
 else
     if isempty(RA.bootstrapTable)
         % Raise error if the bootstrapTable property of the
-        % RelevancyAnalyzer instance
-        error("The bootstrapTable property in the RelevancyAnalyzer " + ...
-            "instance is empty.");
+        % RelevancyAnalyzer instance is empty
+        error("RAS:RelevancyAnalyzer:emptyBootstrapTable", ...
+          "The bootstrapTable property in the RelevancyAnalyzer " + ...
+          "instance is empty.");
+
+    end
+
+    if RA.class == ""
+        % Raise error if the class property of the
+        % RelevancyAnalyzer instance is ""
+        error("RAS:RelevancyAnalyzer:emptyClass", ...
+          "The class property in the RelevancyAnalyzer " + ...
+          "instance is empty.");
+
+    end
+
+    if RA.groupingVariables == ""
+        % Raise error if the groupingVariables property of the
+        % RelevancyAnalyzer instance is ""
+        error("RAS:RelevancyAnalyzer:emptyGroupingVariables", ...
+          "The groupingVariables property in the RelevancyAnalyzer " + ...
+          "instance is empty.");
 
     end
 

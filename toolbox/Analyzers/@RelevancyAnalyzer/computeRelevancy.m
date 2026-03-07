@@ -62,6 +62,24 @@ arguments
 
 end
 
+if RA.class == ""
+    % Raise error if the class property of the
+    % RelevancyAnalyzer instance is ""
+    error("RAS:RelevancyAnalyzer:emptyClass", ...
+      "The class property in the RelevancyAnalyzer " + ...
+      "instance is empty.");
+
+end
+
+if RA.groupingVariables == ""
+    % Raise error if the groupingVariables property of the
+    % RelevancyAnalyzer instance is ""
+    error("RAS:RelevancyAnalyzer:emptyGroupingVariables", ...
+      "The groupingVariables property in the RelevancyAnalyzer " + ...
+      "instance is empty.");
+
+end
+
 % If verbose is true, give information about the process
 if RA.verbose
     progressMessage = "Starting parameter relevancy ranking...";
@@ -114,6 +132,7 @@ for ii = 1:nGroups
         mainTableVariableTypes = [mainTableVariableTypes; "string"];
 
     end
+    
 end
 
 mainTableVariableTypes = [mainTableVariableTypes; ...
@@ -147,6 +166,7 @@ for ii = 1:uniqueGroupsSize(1)
                     uniqueGroups{ii, jj}), :);
 
             end
+
         else
             if isNumericGroupingVariable(jj)
                 subdata = subdata(subdata.(groupingVariable) ...
@@ -184,11 +204,13 @@ for ii = 1:uniqueGroupsSize(1)
                     [p, gof] = anovan(subdata.(variableName), ...
                         subdata.(RA.class), ...
                         display = "off", continuous = 1);
+
                 else
                     %Perform ANOVA
                     [p, gof] = anovan(subdata.(variableName), ...
                         subdata.(RA.class), ...
                         display = "off");
+
                 end
 
                 % Get values of all variables in the unique group
