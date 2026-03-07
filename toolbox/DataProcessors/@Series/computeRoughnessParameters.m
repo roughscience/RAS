@@ -54,7 +54,7 @@ for ii = 1:numel(SE.data)
 
     % Add file name to the table
     if isprop(SE.data{ii}, "File")
-        temptable.File(:) = SE.data{ii}.File + "_";
+        temptable.File(:) = SE.data{ii}.File;
 
     end
 

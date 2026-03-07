@@ -79,7 +79,22 @@ end
 % Get number of new variables to create
 nNewVariables = numel(newVariableNames);
 
-% Split values of the target column
+% If each char array does not end with the delimiter, add the delimiter
+% character at the end of the char array
+% Reason: If the last character is the delimiter, the textscan function
+% can detect the seperation between the consecutive elements inside a cell
+for ii = 1:numel(resultSplit)
+    % Check if the last character is the delimiter character
+    if ~endsWith(resultSplit{ii}, options.delimiter)
+        %If false, add the delimiter character at the end of the char
+        % array
+        resultSplit{ii} = [resultSplit{ii}, char(options.delimiter)];
+
+    end
+
+end
+
+% Split values of the target column variable
 resultSplit = textscan([resultSplit{:}], "%s", ...
     "delimiter", options.delimiter);
 resultSplit = resultSplit{:};
