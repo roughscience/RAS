@@ -7,7 +7,7 @@ classdef DefaultStyle < PlotStyle
 %
 % Description
 %
-%     DefaultStyle provides plot style settings for plots
+%     DefaultStyle provides plot style settings for plots.
 %
 % Input arguments
 %
@@ -19,7 +19,7 @@ classdef DefaultStyle < PlotStyle
 %  
 % Output
 %
-%     PS    DefaultStyle instance (DefaultStyle)
+%     PS    DefaultStyle
 %
 % Example 1
 %
@@ -37,12 +37,14 @@ classdef DefaultStyle < PlotStyle
 
     methods
         function PS = DefaultStyle()
+            % Initialize a DefaultStyle instance
             PS.FontName = 'times';
             PS.FontSize = 16;
             PS.LineWidth = 2.0;
             PS.FigureColor = 'w';
 
         end
+        
     end
 
 end

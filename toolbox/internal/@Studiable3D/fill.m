@@ -8,11 +8,11 @@ function S = fill(S)
 % Description
 %
 %     fill replaces non-measured points, represented by NaN, with value
-%     computed from neighboring points
+%     computed from neighboring points.
 %
 % Input arguments
 %
-%     S     Studiable3D instance (Studiable3D)
+%     S     Studiable3D
 %
 % Parameter name/value pairs   {default}
 % 
@@ -20,7 +20,7 @@ function S = fill(S)
 %  
 % Output
 %
-%     S     Studiable3D instance (Studiable3D)
+%     S     Studiable3D
 %
 % Example 1
 %
@@ -35,6 +35,11 @@ function S = fill(S)
 %
 % Author: R. Guibert
 % Date: 17/03/2025
+
+arguments
+    S Studiable3D
+    
+end
 
 % Replace NaN with values depending on neighboring points
 NMPMask = isnan(S.Z);

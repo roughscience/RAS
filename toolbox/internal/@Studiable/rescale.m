@@ -3,17 +3,17 @@ function S = rescale(S, a, b)
 %
 % Syntax
 %
-%     S = rescale(S, a, b)
+%     S = S.rescale(a, b)
 %
 % Description
 %
-%     rescale rescales data in a Studiable instance between a and b
+%     rescale rescales data in a Studiable instance between a and b.
 %
 % Input arguments
 %
-%     S    Studiable instance (Studiable)
-%     a    Double
-%     b    Double
+%     S    Studiable
+%     a    double
+%     b    double
 %
 % Parameter name/value pairs   {default}
 % 
@@ -21,7 +21,7 @@ function S = rescale(S, a, b)
 %  
 % Output
 %
-%     S    Studiable instance (Studiable)
+%     S    Studiable
 %
 % Example 1
 %

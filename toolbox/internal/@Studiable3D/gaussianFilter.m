@@ -13,8 +13,8 @@ function [SLP, SHP] = gaussianFilter(S, scales)
 %
 % Input arguments
 %
-%     S      Studiable3D instance (Studiable3D)
-%     scales Double
+%     S      Studiable3D
+%     scales double
 %
 % Parameter name/value pairs   {default}
 % 
@@ -22,10 +22,10 @@ function [SLP, SHP] = gaussianFilter(S, scales)
 %  
 % Output
 %
-%     SLP    Studiable3D instance (Studiable3D) or Series instance (Series)
-%     if multiple scales
-%     SHP    Studiable3D instance (Studiable3D) or Series instance (Series)
-%     if multiple scales
+%     SLP    Studiable3D or Series of Studiable3D if multiple scales are
+%            given
+%     SHP    Studiable3D or Series of Studiable3D if multiple scales are
+%            given
 %
 % Example 1
 %
@@ -51,6 +51,7 @@ function [SLP, SHP] = gaussianFilter(S, scales)
 arguments
     S Studiable3D
     scales double {mustBeNonnegative, mustBeGreaterThan(scales, 0)}
+
 end
 
 % Validate scales and remove scales outside of the scale range of the
@@ -111,6 +112,7 @@ for ii = 1:nScales
         % If multiple scales, add current Studiable3D instance to the
         % output Series
         SLP = SLP.push(SLPtemp);
+
     else
         % Otherwise, output is a Studiable3D instance
         SLP = SLPtemp;
@@ -129,6 +131,7 @@ for ii = 1:nScales
             % If multiple scales, add current Surface instance to the
             % output Series
             SHP = SHP.push(SHPtemp);
+            
         else
             % Otherwise, output is a Studiable3D instance
             SHP = SHPtemp;

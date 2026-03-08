@@ -10,11 +10,12 @@ function S = times(S, value)
 % Description
 %
 %     Multiply another Studiable3D instance or a value from a Studiable3D
-%     instance element-wise
+%     instance element-wise.
 %
 % Input arguments
 %
-%     value  Studiable3D instance or numeric value 
+%     S      Studiable3D
+%     value  Studiable3D or numeric value 
 %
 % Parameter name/value pairs   {default}
 % 
@@ -22,7 +23,7 @@ function S = times(S, value)
 %  
 % Output
 %
-%     S     Studiable3D instance (Studiable3D)
+%     S     Studiable3D
 %
 % Example 1
 %

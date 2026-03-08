@@ -9,7 +9,7 @@ classdef (Abstract) ISO25178
 % Description
 %
 %     ISO25178 offers methods for the computation of roughness parameters
-%     according to the ISO 25 178-2 standard
+%     according to the ISO 25 178-2 standard.
 %
 % Input arguments
 %

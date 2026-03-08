@@ -8,10 +8,11 @@ function S = plus(S, value)
 % Description
 %
 %     Add another Studiable3D instance or a value to a Studiable3D
-%     instance
+%     instance.
 %
 % Input arguments
 %
+%     S      Studiable3D
 %     value  Studiable3D instance or numeric value 
 %
 % Parameter name/value pairs   {default}

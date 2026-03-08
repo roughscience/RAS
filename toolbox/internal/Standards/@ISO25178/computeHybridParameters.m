@@ -9,11 +9,11 @@ function parameters = computeHybridParameters(S)
 % Description
 %
 %     computeHybridParameters computes roughness hybrid parameters
-%     according to ISO 25 178-2 and stores results in a structure
+%     according to ISO 25 178-2 and stores results in a structure.
 %
 % Input arguments
 %
-%     S     Studiable3D instance (Studiable3D)
+%     S           studiable3D
 %
 % Parameter name/value pairs   {default}
 % 
@@ -39,6 +39,7 @@ function parameters = computeHybridParameters(S)
 
 arguments
     S Studiable3D
+    
 end
 
 % Check if there are non-measured points

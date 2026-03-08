@@ -10,7 +10,7 @@ classdef (Abstract) Studiable
 %
 %     Studiable is an abstract class providing a marker to detect
 %     compatible Studiable3D and Studiable2D classes and methods to be
-%     inherited
+%     inherited.
 %
 % Input arguments
 %

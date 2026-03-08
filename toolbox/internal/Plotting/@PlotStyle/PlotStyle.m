@@ -8,7 +8,7 @@ classdef (Abstract) PlotStyle
 % Description
 %
 %     PlotStyle is an abstract class providing methods to the plot style
-%     classes
+%     classes.
 %
 % Input arguments
 %

@@ -1,5 +1,6 @@
 function parameters = computeHeightParameters(P, options)
-% computeHeightParameters - Compute height parameters of a Studiable2D instance
+% computeHeightParameters - Compute height parameters of a Studiable2D
+% instance
 %
 % Syntax
 %
@@ -8,12 +9,12 @@ function parameters = computeHeightParameters(P, options)
 % Description
 %
 %     computeHeightParameters computes roughness height parameters
-%     according to ISO 21 920-2 and stores results in a structure
+%     according to ISO 21 920-2 and stores results in a structure.
 %
 % Input arguments
 %
-%     P                         Studiable2D instance (Studiable2D)
-%     evaluationSectionNumber   Integer (default = 5)
+%     P                         Studiable2D
+%     evaluationSectionNumber   double (integer, default = 5)
 %
 % Parameter name/value pairs   {default}
 % 
@@ -21,7 +22,7 @@ function parameters = computeHeightParameters(P, options)
 %  
 % Output
 %
-%     parameters  Structure
+%     parameters                structure
 %
 % Example 1
 %
@@ -40,6 +41,7 @@ function parameters = computeHeightParameters(P, options)
 arguments
     P Studiable2D
     options.evaluationSectionNumber double = 5
+
 end
 
 % Compute Ra

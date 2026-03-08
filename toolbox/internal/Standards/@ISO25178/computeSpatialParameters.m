@@ -9,12 +9,12 @@ function parameters = computeSpatialParameters(S, s)
 % Description
 %
 %     computeSpatialParameters computes roughness spatial parameters
-%     according to ISO 25 178-2 and stores results in a structure
+%     according to ISO 25 178-2 and stores results in a structure.
 %
 % Input arguments
 %
 %     S     Studiable3D instance (Studiable3D)
-%     s     Real > 0 and < 1 (default = 0.2)
+%     s     double (0 < value  < 1, default = 0.2)
 %
 % Parameter name/value pairs   {default}
 % 
@@ -22,7 +22,7 @@ function parameters = computeSpatialParameters(S, s)
 %  
 % Output
 %
-%     parameters  Structure
+%     parameters  dtructure
 %
 % Example 1
 %

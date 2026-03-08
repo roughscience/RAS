@@ -12,7 +12,7 @@ function P = fill(P)
 %
 % Input arguments
 %
-%     P     Studiable2D instance (Studiable2D)
+%     P     Studiable2D
 %
 % Parameter name/value pairs   {default}
 % 
@@ -20,7 +20,7 @@ function P = fill(P)
 %  
 % Output
 %
-%     P     Studiable3D instance (Studiable2D)
+%     P     Studiable2D
 %
 % Example 1
 %
@@ -35,6 +35,11 @@ function P = fill(P)
 %
 % Author: R. Guibert
 % Date: 08/05/2025
+
+arguments
+    P Studiable2D
+    
+end
 
 % Replace NaN with values depending on neighboring points
 P.Z = fillmissing(P.Z, 'spline');

@@ -3,15 +3,15 @@ function h = plot(P)
 %
 % Syntax
 %
-%     h = plot(P)
+%     h = P.plot()
 %
 % Description
 %
-%     plot plots data from a Studiable2D instance
+%     plot plots data from a Studiable2D instance.
 %
 % Input arguments
 %
-%     P        Studiable2D instance (Studiable2D)
+%     P     Studiable2D
 %
 % Parameter name/value pairs   {default}
 % 
@@ -23,7 +23,7 @@ function h = plot(P)
 %
 % Example 1
 %
-%     % Plot a Surface instance
+%     % Plot a Profile instance
 %     P = Profile("skin.pro");
 %     P.plot();
 %
@@ -38,6 +38,7 @@ function h = plot(P)
 
 arguments
     P Studiable2D
+
 end
 
 % Get Axis handle

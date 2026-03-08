@@ -9,11 +9,11 @@ function P = times(P, value)
 % Description
 %
 %     Multiply another Studiable2D instance or a value from a Studiable2D
-%     instance element-wise
+%     instance element-wise.
 %
 % Input arguments
 %
-%     value  Studiable2D instance or numeric value 
+%     value  Studiable2D or numeric value 
 %
 % Parameter name/value pairs   {default}
 % 
@@ -21,7 +21,7 @@ function P = times(P, value)
 %  
 % Output
 %
-%     P     Studiable2D instance (Studiable2D)
+%     P     Studiable2D
 %
 % Example 1
 %

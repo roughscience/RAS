@@ -8,11 +8,11 @@ function mat = toTensor(P)
 % Description
 %
 %     Convert Studiable2D instance to array. Only keeps Z matrix in
-%     Studiable2D instance
+%     Studiable2D instance.
 %
 % Input arguments
 %
-%     None
+%     P     Studiable2D
 %
 % Parameter name/value pairs   {default}
 % 
@@ -20,7 +20,7 @@ function mat = toTensor(P)
 %  
 % Output
 %
-%     S     Studiable2D instance (Studiable3D)
+%     mat   double
 %
 % Example 1
 %
@@ -36,6 +36,11 @@ function mat = toTensor(P)
 %
 % Author: R. Guibert
 % Date: 17/03/2025
+
+arguments
+    P Studiable2D
+
+end
 
 % Extract S.Z matrix from Studiable2D
 mat = P.Z;

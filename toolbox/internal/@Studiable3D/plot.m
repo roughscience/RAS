@@ -7,11 +7,11 @@ function h = plot(S)
 %
 % Description
 %
-%     plot plots a 3D surface from a Studiable3D instance
+%     plot plots a 3D surface from a Studiable3D instance.
 %
 % Input arguments
 %
-%     S        Studiable3D instance (Studiable3D)
+%     S      Studiable3D
 %
 % Parameter name/value pairs   {default}
 % 
@@ -38,6 +38,7 @@ function h = plot(S)
 
 arguments
     S Studiable3D
+
 end
 
 % Get Axis handle
@@ -100,6 +101,7 @@ function cmap = optimizecolormap(S, percentages)
 arguments
     S Studiable3D
     percentages (1,1) double 
+
 end
 
 % Remove non-measured points from the Studiable3D instance values

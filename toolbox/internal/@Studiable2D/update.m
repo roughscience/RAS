@@ -7,14 +7,14 @@ function P = update(P, Z)
 %
 % Description
 %
-%     update updates a Studiable2D instance with new Z data. Properties Nx
-%     and Ny are also updated, but resolution properties dx, dy, dz are
-%     kept.
+%     update updates a Studiable2D instance with new Z data. Property Nx 
+%     is also updated, but resolution properties dx and dz are kept.
 %
 % Input arguments
 %
-%     P      Studiable2D instance (Studiable2D)
-%     Z      Double
+%     P      Studiable2D
+%     Z      double        New array data to replaced the Z-field in the
+%                          Studiable2D instance
 %
 % Parameter name/value pairs   {default}
 % 
@@ -22,11 +22,11 @@ function P = update(P, Z)
 %  
 % Output
 %
-%     P      Studiable2D instance (Studiable2D)
+%     P      Studiable2D
 %
 % Example 1
 %
-%     % Update Z field of a Surface instance
+%     % Update Z field of a Profile instance
 %     P = Profile(512, [0.1 1e-8];
 %     Z = rand(480, 1);
 %     P = P.update(Z);
@@ -43,12 +43,13 @@ function P = update(P, Z)
 arguments
     P Studiable2D
     Z (:,1) double
+
 end
 
-% Update size properties of the Studiable3D instance
+% Update size properties of the Studiable2D instance
 [P.Nx, ~] = size(Z);
 
-% Update Z property of the Studiable3D instance
+% Update Z property of the Studiable2D instance
 P.Z = Z;
 
 % Update non-measured points percentage in the new Z data

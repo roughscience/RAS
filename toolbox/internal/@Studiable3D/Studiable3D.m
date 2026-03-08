@@ -9,7 +9,7 @@ classdef (Abstract) Studiable3D < Studiable
 % Description
 %
 %     Studiable3D is an abstract class made to be inherited by 3D-based
-%     studiable classes such as the Surface class
+%     studiable classes such as the Surface class.
 %
 % Input arguments
 %

@@ -7,12 +7,12 @@ function mat = toTensor(S)
 %
 % Description
 %
-%     Convert Studiable3D instance to array. Only keeps Z matrix in
-%     Studiable3D instance
+%     Convert Studiable3D instance to array. Only keeps Z-field matrix in
+%     Studiable3D instance.
 %
 % Input arguments
 %
-%     None
+%     S      Studiable3D
 %
 % Parameter name/value pairs   {default}
 % 
@@ -20,7 +20,7 @@ function mat = toTensor(S)
 %  
 % Output
 %
-%     S     Studiable3D instance (Studiable3D)
+%     mat    double
 %
 % Example 1
 %
@@ -36,6 +36,11 @@ function mat = toTensor(S)
 %
 % Author: R. Guibert
 % Date: 17/03/2025
+
+arguments
+    S Studiable3D
+    
+end
 
 % Extract S.Z matrix from Studiable3D
 mat = S.Z;

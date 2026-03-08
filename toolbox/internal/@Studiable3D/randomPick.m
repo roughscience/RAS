@@ -7,14 +7,14 @@ function S = randomPick(S, nPick, length, options)
 %
 % Description
 %
-%     randomPick randomly picks sub-regions from a Studiable3D instance
+%     randomPick randomly picks sub-regions from a Studiable3D instance.
 %
 % Input arguments
 %
-%     S        Studiable3D instance (Studiable3D)
-%     npick    Double
-%     length   Double (1 or 2-element vector)
-%     autosave Logical
+%     S        Studiable3D
+%     npick    double
+%     length   double (1 or 2-element vector)
+%     autosave logical
 %
 % Parameter name/value pairs   {default}
 % 
@@ -22,8 +22,8 @@ function S = randomPick(S, nPick, length, options)
 %  
 % Output
 %
-%     S     Studiable3D instance (Studiable3D) or Series instance if
-%           number of picks is higher than 1
+%     S     Studiable3D or Series of Studiable3D if number of picks is
+%           higher than 1
 %
 % Example 1
 %
@@ -51,6 +51,7 @@ arguments
     nPick double {mustBePositive, mustBeInteger}
     length double
     options.autosave logical = false
+
 end
 
 % Check number of element of length array
@@ -60,6 +61,7 @@ if numel(length) == 1
 
 elseif numel(length) == 2
     % Do nothing, as length array is already in the corret format
+
 else
     % Raise error
     error("Dimensions of length array must be 1 or two");

@@ -9,7 +9,7 @@ classdef (Abstract) ISO21920
 % Description
 %
 %     ISO21920 offers methods for the computation of roughness parameters
-%     according to the ISO 21920-2 standard
+%     according to the ISO 21920-2 standard.
 %
 % Input arguments
 %
@@ -36,7 +36,6 @@ classdef (Abstract) ISO21920
             %% Parameters calculation
             parameters = computeHeightParameters(P, options)
             parameters = computeHybridParameters(P)
-            % parameters = computeSpatialparameters(P, s)
 
             %% Helpers
             sections = getSections(P, options)

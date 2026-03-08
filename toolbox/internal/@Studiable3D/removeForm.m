@@ -14,7 +14,7 @@ function [S, Sform, formCoeff] = removeForm(S, order)
 %
 % Input arguments
 %
-%     S      Studiable3D instance (Studiable3D)
+%     S      Studiable3D
 %     order  Regression order of the Surface form
 %
 % Parameter name/value pairs   {default}
@@ -23,8 +23,8 @@ function [S, Sform, formCoeff] = removeForm(S, order)
 %  
 % Output
 %
-%     S         Studiable3D instance (Studiable3D)
-%     Sform     Studiable3D instance (Studiable3D)
+%     S         Studiable3D
+%     Sform     Studiable3D
 %     formCoeff double
 %
 % Example 1
@@ -70,16 +70,22 @@ yy = linspace(0, S.dy * (S.Ny - 1), S.Ny)';
 switch order
     case 0
         ft = fittype("poly00");
+
     case 1
         ft = fittype("poly11");
+
     case 2
         ft = fittype("poly22");
+
     case 3
         ft = fittype("poly33");
+
     case 4
         ft = fittype("poly44");
+
     case 5
         ft = fittype("poly55");
+
 end
 
 % Fit model to data
@@ -96,6 +102,7 @@ S = S - Sform;
 % Get form regression coefficients
 if nargout >= 3
     formCoeff = coeffvalues(planeFit);
+    
 end
 
 % Reactivate warning as non-measured points can be present (NaN)

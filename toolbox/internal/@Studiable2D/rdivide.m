@@ -8,12 +8,12 @@ function P = rdivide(P, value)
 % Description
 %
 %     Divide another Studiable3D instance or a value from a Studiable2D
-%     instance element-wise
+%     instance element-wise.
 %
 % Input arguments
 %
-%     P     Studiable2D instance (Studiable)
-%     value  Studiable2D instance or numeric value 
+%     P     Studiable2D
+%     value Studiable2D or numeric value 
 %
 % Parameter name/value pairs   {default}
 % 
@@ -21,7 +21,7 @@ function P = rdivide(P, value)
 %  
 % Output
 %
-%     P     Studiable2D instance (Studiable)
+%     P     Studiable2D
 %
 % Example 1
 %

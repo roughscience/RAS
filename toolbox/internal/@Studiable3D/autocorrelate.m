@@ -8,11 +8,11 @@ function S = autocorrelate(S)
 % Description
 %
 %     autocorrelate computes autocorrelation of a Studiable3D instance
-%     and store results in the same class as input
+%     and store results in the same class as input.
 %
 % Input arguments
 %
-%     S     Studiable3D instance (Studiable3D)
+%     S     Studiable3D
 %
 % Parameter name/value pairs   {default}
 % 
@@ -20,7 +20,7 @@ function S = autocorrelate(S)
 %  
 % Output
 %
-%     S     Studiable3D instance (Studiable3D)
+%     S     Studiable3D
 %
 % Example 1
 %
@@ -38,6 +38,7 @@ function S = autocorrelate(S)
 
 arguments
     S Studiable3D
+    
 end
 
 % Check if non-measured points exist

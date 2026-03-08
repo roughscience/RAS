@@ -8,8 +8,8 @@ classdef (Abstract) Studiable2D < Studiable
 %
 % Description
 %
-%     Studiable3D is an abstract class made to be inherited by 2D-based
-%     studiable classes such as the Profile class
+%     Studiable2D is an abstract class made to be inherited by 2D-based
+%     studiable classes such as the Profile class.
 %
 % Input arguments
 %
@@ -57,9 +57,7 @@ classdef (Abstract) Studiable2D < Studiable
 
         %% Profile processing
         P = fill(P)
-        % P = resample(P, targetSize)
         [P, Pform, formCoeff] = removeForm(P, order)
-        % [PLP, PHP] = gaussianfilter(P, scales)
 
         %% Data update
         P = update(P, Z)

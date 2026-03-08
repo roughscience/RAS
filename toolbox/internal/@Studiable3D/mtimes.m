@@ -9,11 +9,12 @@ function S = mtimes(S, value)
 % Description
 %
 %     Multiply another Studiable3D instance or a value from a Studiable3D
-%     instance
+%     instance.
 %
 % Input arguments
 %
-%     value  Studiable3D instance or numeric value 
+%     S      Studiable3D
+%     value  Studiable3D or numeric value 
 %
 % Parameter name/value pairs   {default}
 % 

@@ -1,6 +1,6 @@
 function parameters = computeFunctionalParameters(AFC, p, q)
-% computeFunctionalParameters - Compute functional parameters of a Studiable3D
-% instance
+% computeFunctionalParameters - Compute functional parameters of a
+% Studiable3D instance
 %
 % Syntax
 %
@@ -9,14 +9,13 @@ function parameters = computeFunctionalParameters(AFC, p, q)
 % Description
 %
 %     computeFunctionalParameters computes roughness functional parameters
-%     according to ISO 25 178-2 and stores results in a structure
+%     according to ISO 25 178-2 and stores results in a structure.
 %
 % Input arguments
 %
-%     S     Studiable3D instance (Studiable3D) or AbbotFirestoneCurve
-%     instance (AbbotFirestoneCurve)
-%     p     Real (default = 10)
-%     q     Real (default = 80)
+%     S             Studiable3D or AbbotFirestoneCurve
+%     p             double (default = 10)
+%     q             double (default = 80)
 %
 % Parameter name/value pairs   {default}
 % 
@@ -24,7 +23,7 @@ function parameters = computeFunctionalParameters(AFC, p, q)
 %  
 % Output
 %
-%     parameters  Structure
+%     parameters    structure
 %
 % Example 1
 %
@@ -44,12 +43,14 @@ arguments
     AFC
     p double = 10 % Value from the ISO 25 178-2 standard
     q double = 80 % Value from the ISO 25 178-2 standard
+
 end
 
 % Check input type for shortcut if a Studiable3D is used
 if isa(AFC, "Studiable3D")
     % Compute Abbott-Firestone curve
     AFC = AbbottFirestoneCurve(AFC);
+
 elseif isa(AFC, "AbbottFirestoneCurve")
     % Accept input as-is
 
@@ -57,6 +58,7 @@ else
     % Throw error if input type is not compatible
     error("First input argument should be Studiable3D " ...
         + "or AbbottFirestoneCurve.");
+
 end
 
 % Determine cut level c according to the ISO 25 178-2 standard
@@ -114,5 +116,3 @@ parameters.Vvv = abs(trapz(AFC.heights(idx:end), ...
 idx = Math.argClosest(AFC.heights, AFC.fitSmc(p));
 parameters.Vvc = abs(trapz(AFC.heights(idx:end), ...
     100 - AFC.materialRatio(idx:end)) / 100) - parameters.Vvv;
-
-end

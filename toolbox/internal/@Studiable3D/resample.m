@@ -8,11 +8,12 @@ function S = resample(S, targetSize)
 % Description
 %
 %     Resample a Studiable3D instance to target size and update sampling
-%     intervals
+%     intervals.
 %
 % Input arguments
 %
-%     targetSize  Target number of pixels along row and columns
+%     targetSize  double Target number of pixels along row and columns
+%                        (1 or 2-element array)
 %
 % Parameter name/value pairs   {default}
 % 
@@ -42,6 +43,11 @@ function S = resample(S, targetSize)
 %
 % Author: R. Guibert
 % Date: 17/03/2025
+
+arguments
+    S Studiable3D
+    targetSize double
+end
 
 % Get current size of the Studiable3D data
 currentSize = [S.Ny S.Nx];

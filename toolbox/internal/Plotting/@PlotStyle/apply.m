@@ -8,11 +8,11 @@ function apply(PS)
 % Description
 %
 %     apply applies a plot style defined in a PlotStyle instance to the
-%     current plot
+%     current plot.
 %
 % Input arguments
 %
-%     PS    PlotStyle instance (PlotStyle)
+%     PS    PlotStyle
 %
 % Parameter name/value pairs   {default}
 % 
@@ -41,6 +41,7 @@ function apply(PS)
 
 arguments
     PS PlotStyle
+    
 end
 
 % Get current figure handle

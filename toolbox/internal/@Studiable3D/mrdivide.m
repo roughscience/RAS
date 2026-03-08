@@ -9,11 +9,12 @@ function S = mrdivide(S, value)
 % Description
 %
 %     Divide another Studiable3D instance or a value from a Studiable3D
-%     instance
+%     instance.
 %
 % Input arguments
 %
-%     value  Studiable3D instance or numeric value 
+%     S      Studiable3D
+%     value  Studiable3D or numeric value 
 %
 % Parameter name/value pairs   {default}
 % 
@@ -21,7 +22,7 @@ function S = mrdivide(S, value)
 %  
 % Output
 %
-%     S     Studiable3D instance (Studiable3D)
+%     S     Studiable3D
 %
 % Example 1
 %

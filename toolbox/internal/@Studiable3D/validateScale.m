@@ -10,12 +10,12 @@ function scales = validateScale(S, scales)
 %
 %     validateScale checks if scales are contained inside the scale range
 %     of a Studiable3D instance and remove value if outside of the scale
-%     range
+%     range.
 %
 % Input arguments
 %
-%     S      Studiable3D instance (Studiable3D)
-%     scales Double
+%     S      Studiable3D
+%     scales double
 %
 % Parameter name/value pairs   {default}
 % 
@@ -23,7 +23,7 @@ function scales = validateScale(S, scales)
 %  
 % Output
 %
-%     scales Double
+%     scales double
 %
 % Example 1
 %
@@ -42,6 +42,7 @@ function scales = validateScale(S, scales)
 arguments
     S Studiable3D
     scales double {mustBeNonnegative, mustBeGreaterThan(scales, 0)}
+    
 end
 
 % Determine the highest value of lateral resolution

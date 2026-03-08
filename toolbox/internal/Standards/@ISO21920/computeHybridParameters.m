@@ -9,11 +9,11 @@ function parameters = computeHybridParameters(P)
 % Description
 %
 %     computeHybridParameters computes roughness hybrid parameters
-%     according to ISO 21 920-2 and stores results in a structure
+%     according to ISO 21 920-2 and stores results in a structure.
 %
 % Input arguments
 %
-%     P           Studiable2D instance (Studiable2D)
+%     P           Studiable2D
 %
 % Parameter name/value pairs   {default}
 % 
@@ -21,7 +21,7 @@ function parameters = computeHybridParameters(P)
 %  
 % Output
 %
-%     parameters  Structure
+%     parameters  structure
 %
 % Example 1
 %
@@ -39,6 +39,7 @@ function parameters = computeHybridParameters(P)
 
 arguments
     P Studiable2D
+
 end
 
 % Check if there are non-measured points
@@ -65,6 +66,7 @@ else
     for ii = 4:P.Nx - 4
         subset = P.Z(ii-3:ii+3);
         deltaI(ii-3) = sum(subset .* kernel) ./ (60 .* P.dx);
+        
     end
 
     % Compute Rdq

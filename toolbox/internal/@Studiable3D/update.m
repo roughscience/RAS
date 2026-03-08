@@ -13,8 +13,8 @@ function S = update(S, Z)
 %
 % Input arguments
 %
-%     S      Studiable3D instance (Studiable3D)
-%     Z      Double
+%     S      Studiable3D
+%     Z      double
 %
 % Parameter name/value pairs   {default}
 % 
@@ -22,7 +22,7 @@ function S = update(S, Z)
 %  
 % Output
 %
-%     S      Studiable3D instance (Studiable3D)
+%     S      Studiable3D
 %
 % Example 1
 %
@@ -43,6 +43,7 @@ function S = update(S, Z)
 arguments
     S Studiable3D
     Z double
+    
 end
 
 % Update size properties of the Studiable3D instance

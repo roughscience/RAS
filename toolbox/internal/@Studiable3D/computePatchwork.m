@@ -3,7 +3,7 @@ function Soutput = computePatchwork(S, scales, options)
 %
 % Syntax
 %
-%     Soutput = computePatchwork(S, scales, options)
+%     Soutput = S.computePatchwork(scales, options)
 %
 % Description
 %
@@ -13,9 +13,9 @@ function Soutput = computePatchwork(S, scales, options)
 %
 % Input arguments
 %
-%     S      Studiable3D instance (Studiable3D)
-%     scales Double
-%     method String {"linear", "cubic", "spline"}
+%     S             Studiable3D
+%     scales        double
+%     method        string ["linear", "cubic", "spline"]
 %     keepDimension logical
 %
 % Parameter name/value pairs   {default}
@@ -24,8 +24,8 @@ function Soutput = computePatchwork(S, scales, options)
 %  
 % Output
 %
-%     Soutput    Studiable3D instance (Studiable3D) or Series instance
-%                (Series) if multiple scales are given
+%     Soutput    Studiable3D or Series of Studiable3D if multiple scales
+%                are given
 %
 % Example 1
 %
@@ -53,6 +53,7 @@ arguments
         {mustBeMember(options.method, ["linear", "cubic", "spline"])} ...
         = "linear"
     options.keepDimension logical = false
+
 end
 
 % Validate scales and remove scales outside of the scale range of the
@@ -112,6 +113,7 @@ for ii = 1:nScales
     if ~options.keepDimension
         Stemp.dx = currentScale;
         Stemp.dy = currentScale;
+
     end
 
     % Add operation data to file name
@@ -122,6 +124,7 @@ for ii = 1:nScales
         % If multiple scales, add current Studiable3D instance to the
         % output Series
         Soutput = Soutput.push(Stemp);
+
     else
         % Otherwise, output is a Studiable3D instance
         Soutput = Stemp;

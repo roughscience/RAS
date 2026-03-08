@@ -9,11 +9,11 @@ function parameters = computeHeightParameters(S)
 % Description
 %
 %     computeHeightParameters computes roughness height parameters
-%     according to ISO 25 178-2 and stores results in a structure
+%     according to ISO 25 178-2 and stores results in a structure.
 %
 % Input arguments
 %
-%     S     Studiable3D instance (Studiable3D)
+%     S           Studiable3D
 %
 % Parameter name/value pairs   {default}
 % 
@@ -21,7 +21,7 @@ function parameters = computeHeightParameters(S)
 %  
 % Output
 %
-%     parameters  Structure
+%     parameters  structure
 %
 % Example 1
 %
@@ -39,6 +39,7 @@ function parameters = computeHeightParameters(S)
 
 arguments
     S Studiable3D
+
 end
 
 % Compute Sa

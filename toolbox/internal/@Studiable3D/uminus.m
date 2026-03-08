@@ -7,11 +7,11 @@ function S = uminus(S)
 %
 % Description
 %
-%     Get negative value of Studiable3D instance
+%     Get negative value of Studiable3D instance.
 %
 % Input arguments
 %
-%     S  Studiable3D instance 
+%     S     Studiable3D
 %
 % Parameter name/value pairs   {default}
 % 
@@ -19,7 +19,7 @@ function S = uminus(S)
 %  
 % Output
 %
-%     S     Studiable3D instance (Studiable3D)
+%     S     Studiable3D
 %
 % Example 1
 %
@@ -37,7 +37,8 @@ function S = uminus(S)
 % Date: 22/04/2025
 
 arguments
-    S {mustBeA(S, "Studiable3D")}
+    S Studiable3D
+    
 end
 
 % Get negative value of Z field

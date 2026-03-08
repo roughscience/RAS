@@ -9,12 +9,12 @@ function sections = getSections(P, options)
 % Description
 %
 %     getSections splits the Z field of a Studiable2D instance into
-%     multiple according to ISO 21 920-2 and stores results in a cell
+%     multiple according to ISO 21 920-2 and stores results in a cell.
 %
 % Input arguments
 %
-%     P                         Studiable2D instance (Studiable2D)
-%     evaluationSectionNumber   Integer (default = 5)
+%     P                         Studiable2D
+%     evaluationSectionNumber   double (integer, default = 5)
 %
 % Parameter name/value pairs   {default}
 % 
@@ -22,7 +22,7 @@ function sections = getSections(P, options)
 %  
 % Output
 %
-%     sections  Cell of doubles
+%     sections                  cell of doubles
 %
 % Example 1
 %
@@ -40,7 +40,8 @@ function sections = getSections(P, options)
 
 arguments
     P Profile
-    options.evaluationSectionNumber double = 5
+    options.evaluationSectionNumber double {mustBeInteger} = 5
+
 end
 
 % Determine section length
@@ -63,6 +64,7 @@ else
         % If last index is greater than number of elements, reduce index
         if rowend > P.Nx
             rowend = P.Nx;
+            
         end
         
         % Store segmented sections into sections

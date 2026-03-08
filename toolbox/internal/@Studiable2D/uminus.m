@@ -7,11 +7,11 @@ function P = uminus(P)
 %
 % Description
 %
-%     Get negative value of Studiable2D instance
+%     Get negative value of Studiable2D instance.
 %
 % Input arguments
 %
-%     P  Studiable2D instance 
+%     P     Studiable2D 
 %
 % Parameter name/value pairs   {default}
 % 
@@ -19,7 +19,7 @@ function P = uminus(P)
 %  
 % Output
 %
-%     P     Studiable2D instance (Studiable2D)
+%     P     Studiable2D
 %
 % Example 1
 %
@@ -37,7 +37,8 @@ function P = uminus(P)
 % Date: 22/04/2025
 
 arguments
-    P {mustBeA(P, "Studiable2D")}
+    P Studiable2D
+
 end
 
 % Get negative value of Z field
