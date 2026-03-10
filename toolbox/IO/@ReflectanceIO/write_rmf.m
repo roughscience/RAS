@@ -3,16 +3,16 @@ function R = write_rmf(R, filename)
 %
 % Syntax
 %
-%     write_sur(S, filename)
+%     R = ReflectanceIO.write_rmf(R, filename)
 %
 % Description
 %
-%     write_rmf writes a Reflectance instance into a RAS .rmf file
+%     write_rmf writes a Reflectance instance into a RAS .rmf file.
 %
 % Input arguments
 %
-%     R        Reflectance instance (Reflectance)
-%     filename string
+%     R         Reflectance
+%     filename  string
 %
 % Parameter name/value pairs   {default}
 % 
@@ -20,7 +20,7 @@ function R = write_rmf(R, filename)
 %
 % Output
 %
-%     R        Reflectance instance (Reflectance)
+%     R         Reflectance
 %
 % Example 1
 %
@@ -41,7 +41,8 @@ function R = write_rmf(R, filename)
 
 arguments
     R Reflectance
-    filename string 
+    filename string
+    
 end
 
 %% Core .rmf file writing

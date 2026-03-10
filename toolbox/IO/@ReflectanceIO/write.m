@@ -3,16 +3,16 @@ function R = write(R, filename)
 %
 % Syntax
 %
-%     write(R, filename)
+%     R = ReflectanceIO.write(R, filename)
 %
 % Description
 %
-%     write writes a Surface instance into a topography file
+%     write writes a Surface instance into a topography file.
 %
 % Input arguments
 %
-%     R        Reflectance instance (Reflectance)
-%     filename string
+%     R         Reflectance
+%     filename  string
 %
 % Parameter name/value pairs   {default}
 % 
@@ -20,7 +20,7 @@ function R = write(R, filename)
 %
 % Output
 %
-%     R        Reflectance instance (Reflectance)
+%     R         Reflectance
 %
 % Example 1
 %
@@ -42,6 +42,7 @@ function R = write(R, filename)
 arguments
     R Reflectance
     filename string 
+
 end
 
 % Determine file extension

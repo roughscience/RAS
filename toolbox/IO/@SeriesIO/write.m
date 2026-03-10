@@ -3,16 +3,16 @@ function SE = write(SE, filename)
 %
 % Syntax
 %
-%     write(SE, filename)
+%     SE = SeriesIO.write(SE, filename)
 %
 % Description
 %
-%     write writes a Series instance into a series file
+%     write writes a Series instance into a series file.
 %
 % Input arguments
 %
-%     SE        Series instance (Series)
-%     filename string
+%     SE        Series
+%     filename  string
 %
 % Parameter name/value pairs   {default}
 % 
@@ -20,7 +20,7 @@ function SE = write(SE, filename)
 %
 % Output
 %
-%     None
+%     SE        Series
 %
 % Example 1
 %
@@ -44,6 +44,7 @@ function SE = write(SE, filename)
 arguments
     SE Series
     filename string 
+    
 end
 
 % Determine file extension

@@ -3,16 +3,16 @@ function [S, h] = read_al3d(filename)
 %
 % Syntax
 %
-%     [S, h] = read_al3d(filename)
+%     [S, h] = SurfaceIO.read_al3d(filename)
 %
 % Description
 %
 %     read_sur reads a topography file from an Alicona .al3d file and 
-%     imports data into a Surface instance
+%     imports data into a Surface instance.
 %
 % Input arguments
 %
-%     filename string
+%     filename  string
 %
 % Parameter name/value pairs   {default}
 % 
@@ -20,8 +20,8 @@ function [S, h] = read_al3d(filename)
 %  
 % Output
 %
-%     S      Surface instance (Surface)
-%     h      Structure
+%     S         Surface
+%     h         structure
 %
 % Example 1
 %
@@ -39,7 +39,8 @@ function [S, h] = read_al3d(filename)
 % Date: 19/04/2025
 
 arguments
-    filename string {mustBeFile} 
+    filename string {mustBeFile}
+
 end
 
 %% Core .sur file reading
@@ -109,7 +110,6 @@ end
 
 %% Read the depth data
 if h.DepthImageOffset > 0
-    %status          = fseek(fid, str2double(tags.DepthImageOffset), 'bof');
     rows            = h.Rows;
 
     % The columns should be calculated instead of taking the amount from
@@ -126,7 +126,6 @@ if h.DepthImageOffset > 0
     % Cols is the x-dimension and rows the y-dimension
     fseek(fid, h.DepthImageOffset, 'bof');
     depth_data = reshape(fread(fid, cols * rows, 'float'), cols, rows); 
-    % depth_data      = depth_data(1:end-(cols - h.Cols), :);
 
     depth_data   = rot90(depth_data);
     depth_data(depth_data > 10000) = nan;
@@ -138,7 +137,6 @@ end
 %% Read the texture data
 % Check if there is a texture image in the data file
 if h.TextureImageOffset > 0
-    %status              = fseek(fid, str2double(tags.TextureImageOffset), 'bof');
 
     rows            = h.Rows;
 
@@ -162,28 +160,25 @@ if h.TextureImageOffset > 0
     texture_data        = texture_data(1:end-(cols - ...
                                     str2double(h.Cols)), :, :);                   
 
-    %texture_data        = permute(texture_data, [2 1 3]);
-    % ans = fread(fid, inf, 'uint8'); 
-    % position = ftell(fid);
-
     h.TextureData        = texture_data(:,:,1:3);
     h.TextureData = flipud(h.TextureData);
     h.QualityMap         = texture_data(:,:,4);
     h.QualityMap = flipud(h.QualityMap);
-    %data.TextureAlignment   = texture_alignment;
 
 else
     % Check if there is a texture image in the current directory
     if exist(fullfile(pathname, 'texture.bmp'), 'file')        
         texture_data     = imread(fullfile(pathname, 'texture.bmp'));
+
         % Bring the data in an image coordinate frame    
-        %data.TextureData = uint8(mirror(texture_data, 'y-axis'));
         h.TextureData = texture_data;
         h.TextureData(:,:,1) = uint8(h.TextureData(end:-1:1, :, 1));
         h.TextureData(:,:,2) = uint8(h.TextureData(end:-1:1, :, 2));
         h.TextureData(:,:,3) = uint8(h.TextureData(end:-1:1, :, 3));
         h.TextureData = flipud(h.TextureData);
+
     end
+
     if exist(fullfile(pathname, 'texture.png'), 'file')        
         texture_data     = imread(fullfile(pathname, 'texture.png'));
         % Bring the data in an image coordinate frame   
@@ -193,6 +188,7 @@ else
         h.TextureData(:,:,2) = uint8(h.TextureData(end:-1:1, :, 2));
         h.TextureData(:,:,3) = uint8(h.TextureData(end:-1:1, :, 3));
         h.TextureData = flipud(h.TextureData);
+
     end  
 
     if exist(fullfile(pathname, 'qualitymap.bmp'), 'file')
@@ -200,6 +196,7 @@ else
         % Bring the data in an image coordinate frame
         h.QualityMap = uint8(rot90(qualitymap));
         h.QualityMap = flipud(h.QualityMap);
+
     end
 
     if exist(fullfile(pathname, 'qualitymap.png'), 'file')
@@ -207,7 +204,9 @@ else
         % Bring the data in an image coordinate frame 
         h.QualityMap = uint8(rot90(qualitymap));
         h.QualityMap = flipud(h.QualityMap);
+
     end
+    
 end
 
 % Close file

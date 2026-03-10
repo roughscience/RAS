@@ -3,26 +3,26 @@ function [S, h] = read_opd(filename, options)
 %
 % Syntax
 %
-%     [S, h] = read_opd(filename, options)
+%     [S, h] = SurfaceIO.read_opd(filename, options)
 %
 % Description
 %
 %     read_opd reads a topography file from a Bruker .opd file 
-%     and imports data into a Surface instance
+%     and imports data into a Surface instance.
 %
 % Input arguments
 %
-%     filename String
+%     filename          string
 %
 % Parameter name/value pairs   {default}
 % 
-%     badPixelValue Double {NaN}
-%     scaleByWavelength Logical {true};
+%     badPixelValue     double {NaN}
+%     scaleByWavelength logical {true};
 %  
 % Output
 %
-%     S      Surface instance (Surface)
-%     h      Structure
+%     S                 Surface
+%     h                 structure
 %
 % Example 1
 %
@@ -43,6 +43,7 @@ arguments
     filename string {mustBeFile}
     options.badPixelValue = NaN;
     options.scaleByWavelength = true;
+
 end
 
 %% Core .opd file reading
@@ -88,6 +89,7 @@ h.mult = 1;
 for ii = 1:nBlocks - 1
     if ~(blocks(ii).length > 0)
         continue;
+
     end
     
     switch blocks(ii).name
@@ -241,7 +243,6 @@ end
 %% Helper functions
 function block = readblock(fid)
 % Read a block from a Bruker .opd file
-
 block.name = fread(fid, 16, "char");
 block.name = deblank(char(block.name'));
 block.type = fread(fid, 1, "short");
@@ -252,8 +253,8 @@ end
 
 function [precision, elementSize] = getprecision(fid)
 % Get precision and element size of the next bytes of the binary file
-
 elementSize = fread(fid, 1, "short");
+
 if elementSize == 4
     precision = "float";
 

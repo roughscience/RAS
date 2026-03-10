@@ -3,16 +3,16 @@ function [R, h] = read_rmf(filename)
 %
 % Syntax
 %
-%     [R, h] = read_rmf(filename)
+%     [R, h] = ReflectanceIO.read_rmf(filename)
 %
 % Description
 %
 %     read_rmf reads a topography file from a RAS .rmf file 
-%     and imports data into a Reflectance instance
+%     and imports data into a Reflectance instance.
 %
 % Input arguments
 %
-%     filename string
+%     filename  string
 %
 % Parameter name/value pairs   {default}
 % 
@@ -20,8 +20,8 @@ function [R, h] = read_rmf(filename)
 %  
 % Output
 %
-%     R      Reflectance instance (Reflectance)
-%     h      Structure
+%     R         Reflectance
+%     h         structure
 %
 % Example 1
 %
@@ -39,7 +39,8 @@ function [R, h] = read_rmf(filename)
 % Date: 04/12/2025
 
 arguments
-    filename string {mustBeFile} 
+    filename string {mustBeFile}
+
 end
 
 %% Core .sur file reading
@@ -49,6 +50,7 @@ fid = fopen(filename, "r");
 % Check if file is opened
 if ~fid
     error("Unable to open file " + filename + ".");
+
 end
 
 % Create header structure
@@ -118,6 +120,7 @@ tmp = strfind((str), (char(0)));
 
 if ~isempty(tmp)
     str = str(1:tmp(1));
+    
 end
 
 % Fix encoding

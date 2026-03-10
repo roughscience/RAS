@@ -3,16 +3,16 @@ function [S, h] = read_zygodat(filename)
 %
 % Syntax
 %
-%     [S, h] = read_zygodat(filename)
+%     [S, h] = SurfaceIO.read_zygodat(filename)
 %
 % Description
 %
 %     read_zygodat reads a topography file from a Zygo .dat file 
-%     and imports data into a Surface instance
+%     and imports data into a Surface instance.
 %
 % Input arguments
 %
-%     filename string
+%     filename  string
 %
 % Parameter name/value pairs   {default}
 % 
@@ -20,8 +20,8 @@ function [S, h] = read_zygodat(filename)
 %  
 % Output
 %
-%     S      Surface instance (Surface)
-%     h      Structure
+%     S         Surface
+%     h         structure
 %
 % Example 1
 %
@@ -39,7 +39,8 @@ function [S, h] = read_zygodat(filename)
 % Date: 31/03/2025
 
 arguments
-    filename string {mustBeFile} 
+    filename string {mustBeFile}
+
 end
 
 %% Core zygo .dat file reading
@@ -49,6 +50,7 @@ fid = fopen(filename, "r");
 % Check if file is opened
 if ~fid
     error("Unable to open file " + filename + ".");
+
 end
 
 % Create header structure
@@ -63,7 +65,9 @@ h.header_size        = fread(fid, 1,  'int32',   0, 'b');
 % header size can be 4096 (newer versions) or 834 (older versions)
 if h.header_size ~= 4096
     h.header_size = 834;
+
 end
+
 h.swinfo.type        = fread(fid, 1,  'int16',   0, 'b');
 h.swinfo.date        = fread(fid, 30, '*char'         )';
 h.swinfo.vers.maj    = fread(fid, 1,  'int16',   0, 'b');
@@ -118,7 +122,7 @@ h.part_name          = fread(fid, 40, '*char'         )';
 h.codev_type         = fread(fid, 1,  'int16',   0, 'b');
 h.phase_avg_count    = fread(fid, 1,  'int16',   0, 'b');
 h.sub_sys_err        = fread(fid, 1,  'int16',   0, 'b');
-                          fread(fid, 16, 'int8'           ); % Not used
+                       fread(fid, 16, 'int8'           ); % Not used
 h.part_ser_num       = fread(fid, 40, '*char'         )';
 h.refractive_index   = fread(fid, 1,  'float32', 0, 'b');
 h.rem_tilt_bias      = fread(fid, 1,  'int16',   0, 'b');
@@ -162,11 +166,11 @@ h.cam_split_trans_y  = fread(fid, 1,  'int16',   0, 'l');
 h.material_a         = fread(fid, 24, '*char'         )';
 h.material_b         = fread(fid, 24, '*char'         )';
 h.cam_split_unused   = fread(fid, 1,  'int16',   0, 'l');
-                          fread(fid, 1,  'int16',   0, 'l'); % Not used
+                       fread(fid, 1,  'int16',   0, 'l'); % Not used
 h.dmi_ctr_x          = fread(fid, 1,  'float32', 0, 'l');
 h.dmi_ctr_y          = fread(fid, 1,  'float32', 0, 'l');
 h.sph_dist_corr      = fread(fid, 1,  'int16',   0, 'l');
-                          fread(fid, 1,  'int16',   0, 'l'); % Not used
+                       fread(fid, 1,  'int16',   0, 'l'); % Not used
 h.sph_dist_part_na   = fread(fid, 1,  'float32', 0, 'l');
 h.sph_dist_part_radius=fread(fid, 1,  'float32', 0, 'l');
 h.sph_dist_cal_na    = fread(fid, 1,  'float32', 0, 'l');
@@ -185,13 +189,13 @@ h.ftp_roll_pos       = fread(fid, 1,  'float32', 0, 'l');
 h.min_mod_pct        = fread(fid, 1,  'float32', 0, 'l');
 h.max_inten          = fread(fid, 1,  'int32',   0, 'l');
 h.ring_of_fire       = fread(fid, 1,  'int16',   0, 'l');
-                          fread(fid, 1,  'int8',    0, 'l'); % Not used
+                       fread(fid, 1,  'int8',    0, 'l'); % Not used
 h.rc_orientation     = fread(fid, 1,  '*char'         )';
 h.rc_distance        = fread(fid, 1,  'float32', 0, 'l');
 h.rc_angle           = fread(fid, 1,  'float32', 0, 'l');
 h.rc_diameter        = fread(fid, 1,  'float32', 0, 'l');
 h.rem_fringes_mode   = fread(fid, 1,  'int16',   0, 'b');
-                          fread(fid, 1,  'int8'          ); % not used
+                       fread(fid, 1,  'int8'          ); % not used
 h.ftpsi_phase_res    = fread(fid, 1,  'int8'           );
 h.frames_acquired    = fread(fid, 1,  'int16',   0, 'l');
 h.cavity_type        = fread(fid, 1,  'int16',   0, 'l');
@@ -209,9 +213,9 @@ h.flash_phase_cd_mask =fread(fid, 1,  'float32', 0, 'l');
 h.flash_phase_alias_ma=fread(fid, 1,  'float32', 0, 'l');
 h.flash_ogase_filter = fread(fid, 1,  'float32', 0, 'l');
 h.scan_direction     = fread(fid, 1,  'int8'           );
-                          fread(fid, 3,  'int8'           ); % Bot used
+                       fread(fid, 3,  'int8'           ); % Bot used
 h.ftpsi_res_factor   = fread(fid, 1,  'int32',   0, 'l');
-                          fread(fid, 16, 'int8'           ); % Bot used
+                       fread(fid, 16, 'int8'           ); % Bot used
 
 % For MetroPro versions < 8.1.1 the header size is 834 bytes
 % for higher versions the header size is 4096 bytes
@@ -219,8 +223,10 @@ fseek(fid, h.header_size, -1);
 if h.swinfo.vers.maj <= 8 && h.swinfo.vers.min <= 1 ...
         && h.swinfo.vers.bug < 1
     fseek(fid, 834, -1);
+
 else                    
     fseek(fid, 4096, -1);
+
 end
 
 % Process intensity data
@@ -230,14 +236,17 @@ h.IntensityData = [];
 
 if ndata>0
     [tmp, count] = fread(fid, ndata, 'uint16', 0, 'b');
+
     if count<ndata
         fclose(fid);
         error('corrupted file in intensity data');
+
     end
     
     h.IntensityData = reshape(tmp, h.ac_width, h.ac_height, h.ac_n_buckets);
     idx = h.IntensityData >= BAD;
     h.IntensityData(idx) = NaN;
+
 end
 
 % Process phase data
@@ -250,11 +259,13 @@ if ndata>0
     if count<ndata
         fclose(fid);
         error('corrupted file in phase data');
+
     end
     
     h.PhaseData = reshape(tmp, h.cn_width, h.cn_height);
     idx = h.PhaseData >= BAD;
     h.PhaseData(idx) = NaN;
+
 end
 
 fclose(fid);
@@ -265,12 +276,16 @@ fclose(fid);
 switch h.phase_res
     case 0
         res = 4096;
+
     case 1
         res = 32768;
+
     case 2
         res = 131072;
+
     otherwise
         res = 1;
+        
 end
         
 % Convert phase data in waves

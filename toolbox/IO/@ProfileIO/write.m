@@ -3,16 +3,16 @@ function P = write(P, filename)
 %
 % Syntax
 %
-%     write(P, filename)
+%     P = ProfileIO.write(P, filename)
 %
 % Description
 %
-%     write writes a Profile instance into a profile topography file
+%     write writes a Profile instance into a profile topography file.
 %
 % Input arguments
 %
-%     P        Profile instance (Profile)
-%     filename string
+%     P         Profile
+%     filename  string
 %
 % Parameter name/value pairs   {default}
 % 
@@ -20,7 +20,7 @@ function P = write(P, filename)
 %
 % Output
 %
-%     P        Profile instance (Profile)
+%     P         Profile
 %
 % Example 1
 %
@@ -42,6 +42,7 @@ function P = write(P, filename)
 arguments
     P Profile
     filename string
+    
 end
 
 % Determine file extension

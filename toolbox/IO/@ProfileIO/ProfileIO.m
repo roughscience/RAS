@@ -4,12 +4,12 @@ classdef (Abstract) ProfileIO
 %
 % Syntax
 %
-%     PIO = ProfileIO
+%     None
 %
 % Description
 %
 %     ProfileIO provides methods that can read and write profile
-%     topography files
+%     topography files.
 %
 % Input arguments
 %

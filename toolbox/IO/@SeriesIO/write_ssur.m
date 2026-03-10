@@ -3,16 +3,17 @@ function SE = write_ssur(SE, filename)
 %
 % Syntax
 %
-%     write_ssur(SE, filename)
+%     SE = SeriesIO.write_ssur(SE, filename)
 %
 % Description
 %
-%     write writes a Series instance into a Digital Surf .ssur or .sur file
+%     write writes a Series instance into a Digital Surf .ssur or
+%     .sur file.
 %
 % Input arguments
 %
-%     SE        Series instance (Series)
-%     filename string
+%     SE        Series
+%     filename  string
 %
 % Parameter name/value pairs   {default}
 % 
@@ -20,7 +21,7 @@ function SE = write_ssur(SE, filename)
 %
 % Output
 %
-%     None
+%     SE        Series
 %
 % Example 1
 %
@@ -43,7 +44,8 @@ function SE = write_ssur(SE, filename)
 
 arguments
     SE Series
-    filename string 
+    filename string
+
 end
 
 %% Get info from Series instance
@@ -80,9 +82,6 @@ if ~SE.isSameStudiableSize()
         + "to be written into a file.");
 
 end
-
-% Get filename without extension
-[~, File] = fileparts(char(filename));
 
 %% Open file for writing
 fid = fopen(filename, 'w');
@@ -122,10 +121,13 @@ for ii = 1:numel(SE.data)
                 % Propagate function to the Series instance
                 currentObj.data{jj} = ...
                     recursivewrite(fid, currentObj.data{jj}, nStudiables);
+
             end
+
         end
 
     end
+
 end
 
 end

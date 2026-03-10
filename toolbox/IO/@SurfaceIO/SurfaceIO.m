@@ -4,12 +4,12 @@ classdef (Abstract) SurfaceIO
 %
 % Syntax
 %
-%     SIO = SurfaceIO
+%     None
 %
 % Description
 %
 %     SurfaceIO provides methods that can read and write surface 
-%     topography files
+%     topography files.
 %
 % Input arguments
 %

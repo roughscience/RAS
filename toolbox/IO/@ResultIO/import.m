@@ -3,7 +3,7 @@ function result = import(filename, newVariableNames, options)
 %
 % Syntax
 %
-%     result = ResultIO.import(filename, newVariableNames);
+%     result = ResultIO.import(filename, newVariableNames)
 %
 % Description
 %
@@ -14,19 +14,25 @@ function result = import(filename, newVariableNames, options)
 % Input arguments
 %
 %     filename string
-%     newVariableNames string
+%     newVariableNames string   Names of the new variables in the result
+%                               table
 %
 % Parameter name/value pairs   {default}
 % 
-%     batchSize double {100000}
-%     delimiter string {"auto"}
-%     variableDelimiter string {"_"}
-%     outputFiler string {"result.csv"}
-%     verbose logical {false}    
+%     batchSize         double  Number of files to process per batch
+%                               {100000}
+%     delimiter         string  Delimiter for tabular data reading
+%                               {"auto"}
+%     variableDelimiter string  Delimiter for variable decomposition
+%                               {"_"}
+%     outputFiler       string  Name of the exported tabular file
+%                               {"result.csv"}
+%     verbose           logical Print message to follow the process
+%                               {false}    
 %  
 % Output
 %
-%     result table
+%     result            table
 %
 % Example 1
 %
@@ -63,7 +69,6 @@ arguments
     options.verbose (1,1) logical = false
     
 end
-
 
 if strcmpi(options.delimiter, "auto")
     % Detect tabular file delimiter

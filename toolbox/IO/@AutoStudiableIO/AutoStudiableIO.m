@@ -4,12 +4,12 @@ classdef (Abstract) AutoStudiableIO
 %
 % Syntax
 %
-%     ASIO = AutoStudiableIO
+%     None
 %
 % Description
 %
 %     AutoStudiableIO provides methods that can read and write
-%     topography files
+%     topography files.
 %
 % Input arguments
 %

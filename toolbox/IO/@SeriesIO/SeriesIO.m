@@ -3,7 +3,7 @@ classdef (Abstract) SeriesIO
 %
 % Syntax
 %
-%     SIO = SeriesIO
+%     None
 %
 % Description
 %
@@ -42,4 +42,5 @@ classdef (Abstract) SeriesIO
         SE = write_ssur(SE, filename)
         
     end
+    
 end

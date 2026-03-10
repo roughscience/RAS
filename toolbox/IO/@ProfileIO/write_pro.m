@@ -3,16 +3,16 @@ function P = write_pro(P, filename)
 %
 % Syntax
 %
-%     write_pro(P, filename)
+%     P = ProfileIO.write_pro(P, filename)
 %
 % Description
 %
-%     write writes a Profile instance into a Digital Surf .pro file
+%     write writes a Profile instance into a Digital Surf .pro file.
 %
 % Input arguments
 %
-%     P        Profile instance (Profile)
-%     filename string
+%     P         Profile
+%     filename  string
 %
 % Parameter name/value pairs   {default}
 % 
@@ -20,7 +20,7 @@ function P = write_pro(P, filename)
 %
 % Output
 %
-%     P        Profile instance (Profile)
+%     P         Profile
 %
 % Example 1
 %
@@ -41,7 +41,8 @@ function P = write_pro(P, filename)
 
 arguments
     P Profile
-    filename string 
+    filename string
+
 end
 
 % Create temporary Profile instance for unit conversion
@@ -158,5 +159,3 @@ fwrite(fid, Zint, 'int32');
 
 % Close file
 fclose(fid);
-
-end

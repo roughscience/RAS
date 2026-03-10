@@ -9,7 +9,7 @@ classdef (Abstract) ResultIO
 % Description
 %
 %     ResultIO provides methods that can read and write result tabular
-%     files
+%     files.
 %
 % Input arguments
 %
@@ -37,4 +37,5 @@ classdef (Abstract) ResultIO
         result = import(filename, newVariableNames, options)
 
     end
+    
 end

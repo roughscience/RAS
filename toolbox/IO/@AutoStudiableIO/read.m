@@ -7,11 +7,12 @@ function [S, h] = read(filename)
 %
 % Description
 %
-%     read reads a studiable file and imports data into a suitable instance
+%     read reads a studiable file and imports data into a suitable
+%     instance.
 %
 % Input arguments
 %
-%     filename string
+%     filename   string
 %
 % Parameter name/value pairs   {default}
 % 
@@ -19,7 +20,7 @@ function [S, h] = read(filename)
 %
 % Output
 %
-%     S      Studiable instance with suitable class (Studiable)
+%     S          Studiable with suitable class
 %
 % Example 1
 %
@@ -37,7 +38,8 @@ function [S, h] = read(filename)
 % Date: 29/04/2025
 
 arguments
-    filename string {mustBeFile} 
+    filename string {mustBeFile}
+    
 end
 
 % Determine file extension

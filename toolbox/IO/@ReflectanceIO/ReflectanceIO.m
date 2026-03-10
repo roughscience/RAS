@@ -4,12 +4,12 @@ classdef (Abstract) ReflectanceIO
 %
 % Syntax
 %
-%     SIO = Reflectance
+%     None
 %
 % Description
 %
 %     ReflectanceIO provides methods that can read and write reflectance
-%     map files
+%     map files.
 %
 % Input arguments
 %

@@ -3,16 +3,16 @@ function [S, h] = read(filename)
 %
 % Syntax
 %
-%     [S, h] = read(SIO, filename)
+%     [S, h] = SurfaceIO.read(filename)
 %
 % Description
 %
-%     read reads a topography file and imports data into a Surface instance
+%     read reads a topography file and imports data into a Surface
+%     instance.
 %
 % Input arguments
 %
-%     SIO      SurfaceIO instance (SurfaceIO)
-%     filename string
+%     filename  string
 %
 % Parameter name/value pairs   {default}
 % 
@@ -20,8 +20,8 @@ function [S, h] = read(filename)
 %
 % Output
 %
-%     S      Surface instance (Surface)
-%     h      Structure
+%     S         Surface
+%     h         structure
 %
 % Example 1
 %
@@ -45,7 +45,8 @@ function [S, h] = read(filename)
 % Date: 29/03/2025
 
 arguments
-    filename string {mustBeFile} 
+    filename string {mustBeFile}
+
 end
 
 % Determine file extension
@@ -70,9 +71,6 @@ switch extension
         % Read Bruker .opd file
         [S, h] = SurfaceIO.read_opd(filename);
 
-    % case "txt"
-    %     % Read .txt file
-    %     [S, h] = SurfaceIO.read_txt(filename);
         
     otherwise
         % Raise error if used file format is not supported

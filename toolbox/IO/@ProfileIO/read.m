@@ -3,16 +3,16 @@ function [P, h] = read(filename)
 %
 % Syntax
 %
-%     [P, h] = read(filename)
+%     [P, h] = ProfileIO.read(filename)
 %
 % Description
 %
 %     read reads a profile topography file and imports data into a Profile
-%     instance
+%     instance.
 %
 % Input arguments
 %
-%     filename string
+%     filename  string
 %
 % Parameter name/value pairs   {default}
 % 
@@ -20,8 +20,8 @@ function [P, h] = read(filename)
 %
 % Output
 %
-%     P      Profile instance (Profile)
-%     h      Structure
+%     P         Profile
+%     h         structure
 %
 % Example 1
 %
@@ -40,6 +40,7 @@ function [P, h] = read(filename)
 
 arguments
     filename string {mustBeFile} 
+    
 end
 
 % Determine file extension

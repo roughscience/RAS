@@ -3,20 +3,20 @@ function S = write_sur(S, filename)
 %
 % Syntax
 %
-%     write_sur(S, filename)
+%     S = SurfaceIO.write_sur(S, filename)
 %
 % Description
 %
-%     write_sur writes a Surface instance into a Digital Surf .sur file
+%     write_sur writes a Surface instance into a Digital Surf .sur file.
 %
 % Input arguments
 %
-%     S        Surface instance (Surface)
-%     filename string
+%     S         Surface
+%     filename  string
 %
 % Parameter name/value pairs   {default}
 % 
-%     None
+%     S         Surface
 %
 % Output
 %
@@ -41,7 +41,8 @@ function S = write_sur(S, filename)
 
 arguments
     S Surface
-    filename string 
+    filename string
+    
 end
 
 % Create temporary Surface instance for unit conversion

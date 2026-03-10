@@ -3,17 +3,17 @@ function [R, h] = read(filename)
 %
 % Syntax
 %
-%     [R, h] = read(RIO, filename)
+%     [R, h] = ReflectanceIO.read(RIO, filename)
 %
 % Description
 %
 %     read reads a reflectance map file and imports data into a Reflectance
-%     instance
+%     instance.
 %
 % Input arguments
 %
-%     RIO      ReflectanceIO instance (ReflectanceIO)
-%     filename string
+%     RIO       ReflectanceIO
+%     filename  string
 %
 % Parameter name/value pairs   {default}
 % 
@@ -21,8 +21,8 @@ function [R, h] = read(filename)
 %
 % Output
 %
-%     R      Reflectance instance (Reflectance)
-%     h      Structure
+%     R         Reflectance
+%     h         structure
 %
 % Example 1
 %
@@ -40,7 +40,8 @@ function [R, h] = read(filename)
 % Date: 04/12/2025
 
 arguments
-    filename string {mustBeFile} 
+    filename string {mustBeFile}
+    
 end
 
 % Determine file extension

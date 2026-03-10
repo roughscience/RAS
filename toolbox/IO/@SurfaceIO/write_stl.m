@@ -3,26 +3,36 @@ function S = write_stl(S, filename, options)
 %
 % Syntax
 %
-%     write_stl(S, filename)
+%     S = SurfaceIO.write_stl(S, filename)
 %
 % Description
 %
-%     write_stl writes a Surface instance into a .stl mesh file
+%     write_stl writes a Surface instance into a .stl mesh file.
 %
 % Input arguments
 %
-%     S               Surface instance (Surface)
-%     filename        String
+%     S               Surface
+%     filename        string
 %
 % Parameter name/value pairs   {default}
 % 
-%     fileFormat      String from ["binary", "text"]
-%     base            Logical (default = false)
-%     baseThickness   Double (Default = 0)
+%     fileFormat      string Data format for exported file. Choose from
+%                     ["binary", "text"]. Only for .stl export {"binary"}
+%     base            logical Add a base to the mesh
+%                     before writing to .STL file. Only for .stl export
+%                     {false}
+%     baseThickness   double Thickness of the base.
+%                     If baseThickness is 0, base height is the lowest
+%                     height of the map.
+%                     If baseThickness > 0, add baseThickness from the
+%                     lowest height of the map.
+%                     If baseThickness < 0, add baseThickness from the
+%                     highest height of the map.
+%                     Only for .stl export {0}
 %
 % Output
 %
-%     S               Surface instance (Surface)
+%     S               Surface
 %
 % Example 1
 %
@@ -103,6 +113,7 @@ end
 
 %% Helper functions
 function [F, V] = addBase(F, V, baseheight)
+% Add a base to the mesh
 
 % Create mesh for original Studiable instance from faces and vertices
 T = triangulation(F, V);

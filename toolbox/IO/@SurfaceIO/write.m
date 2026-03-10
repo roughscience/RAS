@@ -3,26 +3,36 @@ function S = write(S, filename, options)
 %
 % Syntax
 %
-%     write(S, filename)
+%     S = SurfaceIO.write(S, filename)
 %
 % Description
 %
-%     write writes a Surface instance into a topography file
+%     write writes a Surface instance into a topography file.
 %
 % Input arguments
 %
-%     S        Surface instance (Surface)
-%     filename string
+%     S               Surface
+%     filename        string
 %
 % Parameter name/value pairs   {default}
 % 
-%     fileFormat      String from ["binary", "text"]. Only for .stl export.
-%     base            Logical (default = false). Only for .stl export.
-%     baseThickness   Double (Default = 0). Only for .stl export.
+%     fileFormat      string Data format for exported file. Choose from
+%                     ["binary", "text"]. Only for .stl export {"binary"}
+%     base            logical Add a base to the mesh
+%                     before writing to .STL file. Only for .stl export
+%                     {false}
+%     baseThickness   double Thickness of the base.
+%                     If baseThickness is 0, base height is the lowest
+%                     height of the map.
+%                     If baseThickness > 0, add baseThickness from the
+%                     lowest height of the map.
+%                     If baseThickness < 0, add baseThickness from the
+%                     highest height of the map.
+%                     Only for .stl export {0}
 %
 % Output
 %
-%     None
+%     S               Surface
 %
 % Example 1
 %
@@ -48,6 +58,7 @@ arguments
         ["binary", "text"])} = "binary"
     options.base logical = false
     options.baseThickness double {mustBeNumeric} = 0
+
 end
 
 % Determine file extension
