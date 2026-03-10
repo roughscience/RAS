@@ -12,9 +12,9 @@ function RO = writeOutput(RO, fid, studiable)
 %
 % Input arguments
 %
-%     RO        ResultOutput instance (ResultOutput)
-%     fid       double
-%     studiable string
+%     RO            ResultOutput
+%     fid           double
+%     studiable     string
 %
 % Parameter name/value pairs   {default}
 % 
@@ -22,7 +22,7 @@ function RO = writeOutput(RO, fid, studiable)
 %  
 % Output
 %
-%     RO      ResultOutput instance (ResultOutput)
+%     RO            ResultOutput
 %
 % Example 1
 %
@@ -46,6 +46,7 @@ arguments
     RO ResultOutput
     fid
     studiable (1,1) string
+
 end
 
 % Get file name without path nor extension
@@ -77,6 +78,7 @@ function commandChar = getCommandChar(byLine)
 
 if byLine
     commandChar = 'EXPORT_CSV_BY_LINE "';
+    
 else
     commandChar = 'EXPORT_RESULTS "';
 

@@ -9,20 +9,20 @@ classdef AbbottFirestoneCurve
 %
 %     AbbottFirestoneCurve creates a AbbottFirestoneCurve instance of a
 %     Studiable3D instance and fits data useful for the computation of
-%     functional roughness parameters from the ISO 25 178-2 standard
+%     functional roughness parameters from the ISO 25 178-2 standard.
 %
 % Input arguments
 %
 %     S            Studiable3D
-%     binsNumber   Number of bins of the histogram
 %
 % Parameter name/value pairs   {default}
 % 
-%     None
+%     binsNumber   double       Number of bins of the histogram
+%                               {10000}
 %  
 % Output
 %
-%     AFC      AbbottFirestoneCurve instance (AbbottFirestoneCurve)
+%     AFC           AbbottFirestoneCurve
 %
 % Example 1
 %
@@ -40,8 +40,8 @@ classdef AbbottFirestoneCurve
 % Date: 11/05/2025
     
     properties
-        binsNumber
-        equivalenceLineWidth = 40;
+        binsNumber double = 10000
+        equivalenceLineWidth double = 40;
         slope
         intercept
         yupper
@@ -50,6 +50,7 @@ classdef AbbottFirestoneCurve
         fitSmr
         heights
         materialRatio
+
     end
     
     methods
@@ -57,12 +58,14 @@ classdef AbbottFirestoneCurve
             arguments
               S Studiable3D
               binsNumber double = 10000
+
             end
             
             % Check if non-measured points exist
             if isnan(S.Z)
-                % Raise error
+                % Raise error if non-measured points exist
                 error("Non measured points detected");
+
             end
 
             % Set the binsNumber properties

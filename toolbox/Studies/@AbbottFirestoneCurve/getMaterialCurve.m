@@ -1,5 +1,5 @@
 function AFC = getMaterialCurve(AFC, S)
-% getMaterialCurve - Compute the Abbott-Firestone curve
+% getMaterialCurve - Compute the Abbott-Firestone material curve
 %
 % Syntax
 %
@@ -7,12 +7,12 @@ function AFC = getMaterialCurve(AFC, S)
 %
 % Description
 %
-%     getMaterialCurve compute values of the Abbott-Firestone curve
+%     getMaterialCurve compute values of the Abbott-Firestone curve.
 %
 % Input arguments
 %
-%     AFC   AbbottFirestoneCurve
-%     S     Studiable3D
+%     AFC       AbbottFirestoneCurve
+%     S         Studiable3D
 %
 % Parameter name/value pairs   {default}
 % 
@@ -20,7 +20,7 @@ function AFC = getMaterialCurve(AFC, S)
 %  
 % Output
 %
-%     AFC      AbbottFirestoneCurve instance (AbbottFirestoneCurve)
+%     AFC       AbbottFirestoneCurve
 %
 % Example 1
 %
@@ -41,6 +41,7 @@ function AFC = getMaterialCurve(AFC, S)
 arguments
     AFC AbbottFirestoneCurve
     S Studiable3D
+
 end
 
 % Compute histogram values of the Z field of a Studiable3D instance
@@ -55,5 +56,3 @@ materialRatio = [1, cumsum(histogramValues)];
 
 % Rescale material ratio data from 0 to 100
 AFC.materialRatio = materialRatio ./ max(materialRatio) .* 100;
-
-end

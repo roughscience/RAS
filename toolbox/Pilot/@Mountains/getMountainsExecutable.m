@@ -3,7 +3,7 @@ function exeString = getMountainsExecutable(MNT)
 %
 % Syntax
 %
-%     MNT.getMountainsExecutable()
+%     exeString = MNT.getMountainsExecutable()
 %
 % Description
 %
@@ -12,7 +12,7 @@ function exeString = getMountainsExecutable(MNT)
 %
 % Input arguments
 %
-%     MNT      Mountains instance (Mountains) 
+%     MNT           Mountains
 %
 % Parameter name/value pairs   {default}
 % 
@@ -20,7 +20,7 @@ function exeString = getMountainsExecutable(MNT)
 %  
 % Output
 %
-%     exeString   String: Path to the Mountains software executable
+%     exeString     string      Path to the Mountains software executable
 %
 % Example 1
 %

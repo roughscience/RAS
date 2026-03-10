@@ -12,7 +12,7 @@ function OC = reset(OC)
 %
 % Input arguments
 %
-%     OC      OutputCollection instance (OutputCollection)
+%     OC      OutputCollection
 %
 % Parameter name/value pairs   {default}
 % 
@@ -20,7 +20,7 @@ function OC = reset(OC)
 %  
 % Output
 %
-%     OC      OutputCollection instance (OutputCollection)
+%     OC      OutputCollection
 %
 % Example 1
 %
@@ -44,6 +44,7 @@ function OC = reset(OC)
 
 arguments
     OC OutputCollection
+    
 end
 
 % Empty list property of a FileSystem instance

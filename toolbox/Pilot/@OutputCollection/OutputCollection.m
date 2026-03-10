@@ -20,8 +20,7 @@ classdef OutputCollection
 %  
 % Output
 %
-%     OC      OutputCollection instance (OutputCollection)
-%
+%     OC      OutputCollection
 % Example 1
 %
 %     % Create a Mountains instance

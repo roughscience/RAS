@@ -3,7 +3,7 @@ function MNT = log(MNT, options)
 %
 % Syntax
 %
-%     MNT.log()
+%     MNT = MNT.log()
 %
 % Description
 %
@@ -12,16 +12,16 @@ function MNT = log(MNT, options)
 %
 % Input arguments
 %
-%     MNT      Mountains instance (Mountains) 
+%     MNT       Mountains
 %
 % Parameter name/value pairs   {default}
 % 
-%     Parallel Logical: Option for compatibility for batch with multiple
-%     processes
+%     Parallel  logical  Option for compatibility for batch with multiple
+%                        processes
 %  
 % Output
 %
-%     MNT      Mountains instance (Mountains)
+%     MNT       Mountains
 %
 % Example 1
 %

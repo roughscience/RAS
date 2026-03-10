@@ -16,15 +16,19 @@ classdef StudiableOutput < IMountainsOutput
 %
 % Parameter name/value pairs   {default}
 % 
-%     prefix string: Prefix to append to output file name
-%     suffix string: Suffix to append to output file name
-%     studiableID double: Select studiable to export in the template
-%     document
-%     extension string: File format to export
+%     prefix        string  Prefix to append to output file name
+%                           {""}
+%     suffix        string  Suffix to append to output file name
+%                           {""}
+%     studiableID   double  Select studiable to export in the template
+%                           document
+%                           {1}
+%     extension     string  File format to export
+%                           {"sur"}
 %  
 % Output
 %
-%    SO      StudiableOutput instance (StudiableOutput)
+%    SO             StudiableOutput
 %
 % Example 1
 %
@@ -51,6 +55,7 @@ classdef StudiableOutput < IMountainsOutput
         extension (1,1) string ...
             {mustBeMember(extension, ["sur", "pro", "ssur", "spro"])} ...
             = "sur"
+
     end
     
     methods

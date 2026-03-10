@@ -3,7 +3,7 @@ function MNT = wait(MNT)
 %
 % Syntax
 %
-%     MNT.wait()
+%     MNT = MNT.wait()
 %
 % Description
 %
@@ -12,7 +12,7 @@ function MNT = wait(MNT)
 %
 % Input arguments
 %
-%     MNT      Mountains instance (Mountains) 
+%     MNT       Mountains
 %
 % Parameter name/value pairs   {default}
 % 
@@ -20,7 +20,7 @@ function MNT = wait(MNT)
 %  
 % Output
 %
-%     MNT      Mountains instance (Mountains)
+%     MNT       Mountains
 %
 % Example 1
 %
@@ -44,6 +44,7 @@ function MNT = wait(MNT)
 
 arguments
     MNT Mountains
+    
 end
 
 % Configure a file system watcher

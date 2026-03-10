@@ -3,8 +3,8 @@ function MNT = run(MNT, options)
 %
 % Syntax
 %
-%     MNT.run()
-%     MNT.run(makeLog = false)
+%     MNT = MNT.run()
+%     MNT = MNT.run(makeLog = false)
 %
 % Description
 %
@@ -12,16 +12,16 @@ function MNT = run(MNT, options)
 %
 % Input arguments
 %
-%     MNT      Mountains instance (Mountains) 
+%     MNT       Mountains
 %
 % Parameter name/value pairs   {default}
 % 
-%     makeLog   logical  If true, create a "mountains.log" file for batch
-%     commands
+%     makeLog   logical         If true, create a "mountains.log" file
+%                               for batch commands
 %  
 % Output
 %
-%     MNT      Mountains instance (Mountains)
+%     MNT        Mountains
 %
 % Example 1
 %

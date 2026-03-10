@@ -1,5 +1,6 @@
 function MNT = combine(MNT, request, options)
-% combine - Combine result .csv files exported from MountainsMap batch mode
+% combine - Combine result .csv files exported from MountainsMap batch
+% mode
 %
 % Syntax
 %
@@ -12,26 +13,33 @@ function MNT = combine(MNT, request, options)
 %
 % Input arguments
 %
-%     MNT      Mountains instance (Mountains)
-%     request  string Pattern for file detection (e.g., "*.csv")
+%     MNT           Mountains
+%     request       string    Pattern for file detection
+%                             (e.g., "*.csv")
 %
 % Parameter name/value pairs   {default}
 % 
-%     batchSize     double  Number of files to process per batch {100}
-%     outputFolder  string  Path where to export the output file {pwd}
-%     outputFile    string  Filename of the output file {"out.csv"}
-%     convertName   logical Boolean to specify if variable names should be
-%                           converted to standard names {true}
-%     subset        string  Language subset for variable name
-%                           convertion ["full", "en", "fr"] {"full"}
+%     batchSize     double    Number of files to process per batch
+%                             {100}
+%     outputFolder  string    Path where to export the output file
+%                             {pwd}
+%     outputFile    string    Filename of the output file
+%                             {"out.csv"}
+%     convertName   logical   Boolean to specify if variable names
+%                             should be converted to standard names
+%                             {true}
+%     subset        string    Language subset for variable name
+%                             conversion ["full", "en", "fr"]
+%                             {"full"}
 %
 % Output
 %
-%     MNT      Mountains instance (Mountains)
+%     MNT           Mountains
 %
 % Example 1
 %
-%     % Configure a Mountains instance, run batch and combine result files
+%     % Configure a Mountains instance, run batch and combine result
+%     % files
 %     mnt = Mountains(version = "9");
 %     mnt.studiables = mnt.studiables.addFiles("*.sur");
 %     mnt.templates = mnt.templates.addFiles("roughnessparameters.mnt");
@@ -60,6 +68,7 @@ arguments
     options.convertName (1,1) logical = true;
     options.subset (1,1) string ...
         {mustBeMember(options.subset, ["full", "en", "fr"])} = "full"
+
 end
 
 % Check type of the request input argument
@@ -175,6 +184,7 @@ while true
     % Break while condition if all files were processed
     if batchEnd == nFiles
         break;
+
     end
 
     % Determine next file batch beginning index
@@ -263,6 +273,7 @@ currentTable = array2table(currentTable2, ...
 for variableName = variableNames.'
     currentTable.(variableName)(counterTable.(variableName) + 1:end) ...
         = {[]};
+
 end
 
 % Add current filename to a File variable in the currentTable
@@ -326,6 +337,7 @@ function str = standardizeVariableNames(str, subset)
 arguments
     str (:,1) string
     subset (1,1) string
+
 end
 
 % Get string array for the shared parameter name look-up table

@@ -12,9 +12,9 @@ function SO = writeOutput(SO, fid, studiable)
 %
 % Input arguments
 %
-%     SO        StudiableOutput instance (StudiableOutput)
-%     fid       double
-%     studiable string
+%     SO            StudiableOutput
+%     fid           double
+%     studiable     string
 %
 % Parameter name/value pairs   {default}
 % 
@@ -22,7 +22,7 @@ function SO = writeOutput(SO, fid, studiable)
 %  
 % Output
 %
-%     SO      StudiableOutput instance (StudiableOutput)
+%     SO            StudiableOutput
 %
 % Example 1
 %
@@ -46,6 +46,7 @@ arguments
     SO StudiableOutput
     fid
     studiable (1,1) string
+
 end
 
 % Get file name without path nor extension
@@ -65,5 +66,3 @@ outputString = string(outputString);
 
 % Write string in file
 fprintf(fid, "%s\n", outputString);
-
-end

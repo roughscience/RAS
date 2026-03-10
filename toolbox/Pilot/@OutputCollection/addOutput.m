@@ -14,8 +14,8 @@ function OC = addOutput(OC, output)
 %
 % Input arguments
 %
-%     OC      OutputCollection instance (OutputCollection)
-%     output  IMountainsOutput child class instance (IMountainsOutput)
+%     OC        OutputCollection
+%     output    IMountainsOutput child class instance
 %
 % Parameter name/value pairs   {default}
 % 
@@ -23,7 +23,7 @@ function OC = addOutput(OC, output)
 %  
 % Output
 %
-%     OC      OutputCollection instance (OutputCollection)
+%     OC        OutputCollection
 %
 % Example 1
 %
@@ -47,6 +47,7 @@ function OC = addOutput(OC, output)
 arguments
     OC OutputCollection
     output IMountainsOutput
+    
 end
 
 % Add Output instance to an existing OutputCollection instance

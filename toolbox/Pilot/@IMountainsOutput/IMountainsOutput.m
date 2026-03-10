@@ -16,11 +16,7 @@ classdef (Abstract) IMountainsOutput
 %
 % Parameter name/value pairs   {default}
 % 
-%     prefix string: Prefix to append to output file name
-%     suffix string: Suffix to append to output file name
-%     studiableID double: Select studiable to export in the template
-%     document
-%     extension string: File format to export
+%     None
 %  
 % Output
 %

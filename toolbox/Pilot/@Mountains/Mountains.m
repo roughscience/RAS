@@ -17,11 +17,11 @@ classdef Mountains
 %
 % Parameter name/value pairs   {default}
 % 
-%     version   string Version number of the Mountains software
+%     version   string      Version number of the Mountains software
 %  
 % Output
 %
-%     MNT      Mountains instance (Mountains)
+%     MNT       Mountains
 %
 % Example 1
 %
@@ -44,7 +44,7 @@ classdef Mountains
 
     properties
         version (1,1) string {mustBeMember(version, ...
-            ["7.4", "8.0", "8.1", "8.2", "9", "10", "11"])} = "9"
+            ["7.4", "8.0", "8.1", "8.2", "9", "10", "11"])} = "11"
         studiables (1,1) FileSystem = FileSystem(fullPath = true)
         templates (1,1) FileSystem = FileSystem(fullPath = true)
         outputs (1,1) OutputCollection

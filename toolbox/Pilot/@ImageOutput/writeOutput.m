@@ -12,9 +12,9 @@ function IO = writeOutput(IO, fid, studiable)
 %
 % Input arguments
 %
-%     IO        ImageOutput instance (ImageOutput)
-%     fid       double
-%     studiable string
+%     IO            ImageOutput
+%     fid           double
+%     studiable     string
 %
 % Parameter name/value pairs   {default}
 % 
@@ -22,7 +22,7 @@ function IO = writeOutput(IO, fid, studiable)
 %  
 % Output
 %
-%     IO      ImageOutput instance (ImageOutput)
+%     IO            ImageOutput
 %
 % Example 1
 %
@@ -46,6 +46,7 @@ arguments
     IO ImageOutput
     fid
     studiable (1,1) string
+    
 end
 
 % Get file name without path nor extension

@@ -16,13 +16,16 @@ classdef PDFOutput < IMountainsOutput
 %
 % Parameter name/value pairs   {default}
 % 
-%     prefix string: Prefix to append to output file name
-%     suffix string: Suffix to append to output file name
-%     extension string: File format to export
+%     prefix        string  Prefix to append to output file name
+%                           {""}
+%     suffix        string  Suffix to append to output file name
+%                           {""}
+%     extension     string  File format to export
+%                           {"pdf"}
 %  
 % Output
 %
-%     PO      PDFOutput instance (PDFOutput)
+%     PO            PDFOutput
 %
 % Example 1
 %
@@ -43,9 +46,8 @@ classdef PDFOutput < IMountainsOutput
 % Date: 10/12/2025
 
     properties
-        extension (1,1) string ...
-            {mustBeMember(extension, "pdf")} ...
-            = "pdf"
+        extension (1,1) string {mustBeMember(extension, "pdf")} = "pdf"
+
     end
     
     methods
@@ -55,6 +57,7 @@ classdef PDFOutput < IMountainsOutput
                 options.prefix (1,1) string = ""
                 options.suffix (1,1) string = ""
                 options.extension (1,1) string = "pdf"
+                
             end
 
             PO.prefix = options.prefix;

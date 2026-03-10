@@ -9,12 +9,12 @@ function AFC = fitCurve(AFC, S)
 %
 %     fitCurve fits data of the of the Abbott-Firestone curve to provide
 %     useful values for the computation of functional parameters from the
-%     ISO 25 178-2 standard
+%     ISO 25 178-2 standard.
 %
 % Input arguments
 %
-%     AFC   AbbottFirestoneCurve
-%     S     Studiable3D
+%     AFC       AbbottFirestoneCurve
+%     S         Studiable3D
 %
 % Parameter name/value pairs   {default}
 % 
@@ -22,7 +22,7 @@ function AFC = fitCurve(AFC, S)
 %  
 % Output
 %
-%     AFC      AbbottFirestoneCurve instance (AbbottFirestoneCurve)
+%     AFC       AbbottFirestoneCurve
 %
 % Example 1
 %
@@ -43,6 +43,7 @@ function AFC = fitCurve(AFC, S)
 arguments
     AFC AbbottFirestoneCurve
     S Studiable3D
+    
 end
 
 % Compute material curve from Studiable3D instance

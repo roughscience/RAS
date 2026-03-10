@@ -16,14 +16,18 @@ classdef ResultOutput < IMountainsOutput
 %
 % Parameter name/value pairs   {default}
 % 
-%     prefix string: Prefix to append to output file name
-%     suffix string: Suffix to append to output file name
-%     byLine logical: Activate result export by line
-%     extension string: File format to export
+%     prefix        string          Prefix to append to output file name
+%                                   {""}
+%     suffix        string          Suffix to append to output file name
+%                                   {""}
+%     byLine        logical         Activate result export by line
+%                                   {true"}
+%     extension     string          File format to export
+%                                   {"tif"}
 %  
 % Output
 %
-%    RO      ResultOutput instance (ResultOutput)
+%    RO             ResultOutput
 %
 % Example 1
 %
@@ -45,9 +49,8 @@ classdef ResultOutput < IMountainsOutput
 
     properties
         byLine (1,1) logical = true
-        extension (1,1) string ...
-            {mustBeMember(extension, "csv")} ...
-            = "csv"
+        extension (1,1) string {mustBeMember(extension, "csv")} = "csv"
+
     end
     
     methods
@@ -58,6 +61,7 @@ classdef ResultOutput < IMountainsOutput
                 options.suffix (1,1) string = ""
                 options.byLine (1,1) logical = true
                 options.extension (1,1) string = "csv"
+
             end
 
             RO.prefix = options.prefix;

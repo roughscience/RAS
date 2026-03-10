@@ -16,15 +16,19 @@ classdef ImageOutput < IMountainsOutput
 %
 % Parameter name/value pairs   {default}
 % 
-%     prefix string: Prefix to append to output file name
-%     suffix string: Suffix to append to output file name
-%     studiableID double: Select studiable to export in the template
-%     document
-%     extension string: File format to export
+%     prefix        string  Prefix to append to output file name
+%                           {""}
+%     suffix        string  Suffix to append to output file name
+%                           {""}
+%     studiableID   double  Select studiable to export in the template
+%                           document
+%                           {1}
+%     extension     string  File format to export
+%                           {"tif"}
 %  
 % Output
 %
-%    IO      ImageOutput instance (ImageOutput)
+%    IO             ImageOutput
 %
 % Example 1
 %
@@ -49,11 +53,13 @@ classdef ImageOutput < IMountainsOutput
         studiableID (1,1) double ...
             {mustBeInteger, mustBeGreaterThanOrEqual(studiableID, 1)} = 1
         extension (1,1) string ...
-            {mustBeMember(extension, ["tif", "jpg", "jpeg", "bmp", "gif", "png"])} ...
-            = "tif"
+            {mustBeMember(extension, ...
+            ["tif", "jpg", "jpeg", "bmp", "gif", "png"])} = "tif"
+
     end
     
     methods
+
         function IO = ImageOutput(options)
             % Create a StudiableOutput instance
             arguments

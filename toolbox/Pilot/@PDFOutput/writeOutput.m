@@ -12,9 +12,9 @@ function PO = writeOutput(PO, fid, studiable)
 %
 % Input arguments
 %
-%     PO        PDFOutput instance (PDFOutput)
-%     fid       double
-%     studiable string
+%     PO            PDFOutput
+%     fid           double
+%     studiable     string
 %
 % Parameter name/value pairs   {default}
 % 
@@ -22,7 +22,7 @@ function PO = writeOutput(PO, fid, studiable)
 %  
 % Output
 %
-%     PO      PDFOutput instance (PDFOutput)
+%     PO            PDFOutput
 %
 % Example 1
 %
@@ -46,6 +46,7 @@ arguments
     PO PDFOutput
     fid
     studiable (1,1) string
+
 end
 
 % Get file name without path nor extension
@@ -65,5 +66,3 @@ outputString = string(outputString);
 
 % Write string in file
 fprintf(fid, "%s\n", outputString);
-
-end

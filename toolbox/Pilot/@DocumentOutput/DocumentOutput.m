@@ -17,13 +17,16 @@ classdef DocumentOutput < IMountainsOutput
 %
 % Parameter name/value pairs   {default}
 % 
-%     prefix string: Prefix to append to output file name
-%     suffix string: Suffix to append to output file name
-%     extension string: File format to export
+%     prefix    string  Prefix to append to output file name
+%                       {""}
+%     suffix    string  Suffix to append to output file name
+%                       {""}
+%     extension string  File format to export
+%                       {"mnt"}
 %  
 % Output
 %
-%     DO      DocumentOutput instance (DocumentOutput)
+%     DO      DocumentOutput
 %
 % Example 1
 %
@@ -44,18 +47,19 @@ classdef DocumentOutput < IMountainsOutput
 % Date: 10/12/2025
 
     properties
-        extension (1,1) string ...
-            {mustBeMember(extension, "mnt")} ...
-            = "mnt"
+        extension (1,1) string {mustBeMember(extension, "mnt")} = "mnt"
+
     end
     
     methods
+
         function DO = DocumentOutput(options)
             % Create a DocumentOutput instance
             arguments
                 options.prefix (1,1) string = ""
                 options.suffix (1,1) string = ""
                 options.extension (1,1) string = "mnt"
+                
             end
 
             DO.prefix = options.prefix;

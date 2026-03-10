@@ -12,9 +12,9 @@ function DO = writeOutput(DO, fid, studiable)
 %
 % Input arguments
 %
-%     DO        DocumentOutput instance (DocumentOutput)
-%     fid       double
-%     studiable string
+%     DO            DocumentOutput
+%     fid           double
+%     studiable     string
 %
 % Parameter name/value pairs   {default}
 % 
@@ -22,7 +22,7 @@ function DO = writeOutput(DO, fid, studiable)
 %  
 % Output
 %
-%     DO      DocumentOutput instance (DocumentOutput)
+%     DO            DocumentOutput
 %
 % Example 1
 %
@@ -46,6 +46,7 @@ arguments
     DO DocumentOutput
     fid
     studiable (1,1) string
+
 end
 
 % Get file name without path nor extension
@@ -65,5 +66,3 @@ outputString = string(outputString);
 
 % Write string in file
 fprintf(fid, "%s\n", outputString);
-
-end
