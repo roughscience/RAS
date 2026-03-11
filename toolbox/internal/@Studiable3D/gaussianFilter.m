@@ -1,4 +1,4 @@
-function [SLP, SHP] = gaussianFilter(S, scales)
+function [SLP, SHP] = gaussianFilter(S, scales, options)
 % gaussianFilter - Apply gaussian filtering to Studiable3D instance
 %
 % Syntax
@@ -13,19 +13,23 @@ function [SLP, SHP] = gaussianFilter(S, scales)
 %
 % Input arguments
 %
-%     S      Studiable3D
-%     scales double
+%     S                    Studiable3D
+%     scales               double
 %
 % Parameter name/value pairs   {default}
 % 
-%     None
+%     stringScalingFactor  double Scaling factor for the scale string added
+%                                 to the File properties of the Studiable3D
+%                                 instance. Useful when working with scales
+%                                 smaller that Studiable3D instance lateral
+%                                 resolutions (dx, dy)
 %  
 % Output
 %
-%     SLP    Studiable3D or Series of Studiable3D if multiple scales are
-%            given
-%     SHP    Studiable3D or Series of Studiable3D if multiple scales are
-%            given
+%     SLP                  Studiable3D or Series of Studiable3D if
+%                          multiple scales are given
+%     SHP                  Studiable3D or Series of Studiable3D if
+%                          multiple scales are given
 %
 % Example 1
 %
@@ -51,6 +55,9 @@ function [SLP, SHP] = gaussianFilter(S, scales)
 arguments
     S Studiable3D
     scales double {mustBeNonnegative, mustBeGreaterThan(scales, 0)}
+    options.stringScalingFactor double ...
+        {mustBeNonnegative, ...
+        mustBeGreaterThan(options.stringScalingFactor, 0)} = 1
 
 end
 
@@ -105,8 +112,11 @@ for ii = 1:nScales
     SLPtemp.Z = imgaussfilt(S.Z, sigma, 'FilterSize', kernelSize);
 
     % Add prefix and suffix to Studiable3D instance File property
-    SLPtemp.File = "gaussian_" + SLPtemp.File + "_LP_" ...
-        + string(pad(num2str(scales(ii)), 9, 'left', '0'));
+    % A scaling factor is applied to the scale to allowed scales smaller
+    % than unit, e.g., nm scale with µm units
+    scaleString = round(scales(ii) .* options.stringScalingFactor);
+    scaleString = string(pad(num2str(scaleString), 9, 'left', '0'));
+    SLPtemp.File = "gaussian_" + SLPtemp.File + "_LP_" + scaleString;
     
     if nScales > 1
         % If multiple scales, add current Studiable3D instance to the
@@ -124,8 +134,7 @@ for ii = 1:nScales
         SHPtemp = SHPtemp - SLPtemp;
 
         % Add prefix and suffix to Surface instance File property
-        SHPtemp.File = "gaussian_" + SHPtemp.File + "_HP_" ...
-            + string(pad(num2str(scales(ii)), 9, 'left', '0'));
+        SHPtemp.File = "gaussian_" + SHPtemp.File + "_HP_" + scaleString;
 
         if nScales > 1
             % If multiple scales, add current Surface instance to the
