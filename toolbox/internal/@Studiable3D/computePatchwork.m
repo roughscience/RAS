@@ -13,19 +13,28 @@ function Soutput = computePatchwork(S, scales, options)
 %
 % Input arguments
 %
-%     S             Studiable3D
-%     scales        double
-%     method        string ["linear", "cubic", "spline"]
-%     keepDimension logical
+%     S                   Studiable3D
+%     scales              double
 %
 % Parameter name/value pairs   {default}
-% 
-%     None
+%
+%     method              string  Interpolation method for the patchwork
+%                                 Choose from ["linear", "cubic", 
+%                                 "spline"]
+%                                 {"linear"}
+%     keepDimension       logical If true, the return Studiable3D instance
+%                                 will be the same size as the input
+%                                 Studiable3D instance
+%     stringScalingFactor double  Scaling factor for the scale string added
+%                                 to the File properties of the Studiable3D
+%                                 instance. Useful when working with scales
+%                                 smaller that Studiable3D instance lateral
+%                                 resolutions (dx, dy)
 %  
 % Output
 %
-%     Soutput    Studiable3D or Series of Studiable3D if multiple scales
-%                are given
+%     Soutput             Studiable3D or Series of Studiable3D if
+%                         multiple scales are given
 %
 % Example 1
 %
@@ -53,6 +62,9 @@ arguments
         {mustBeMember(options.method, ["linear", "cubic", "spline"])} ...
         = "linear"
     options.keepDimension logical = false
+    options.stringScalingFactor double ...
+        {mustBeNonnegative, ...
+        mustBeGreaterThan(options.stringScalingFactor, 0)} = 1
 
 end
 
@@ -117,8 +129,11 @@ for ii = 1:nScales
     end
 
     % Add operation data to file name
-    Stemp.File = "patchwork_" + S.File + "_" ...
-        + string(pad(num2str(currentScale), 9, 'left', '0'));
+    % A scaling factor is applied to the scale to allowed scales smaller
+    % than unit, e.g., nm scale with µm units
+    scaleString = round(scales(ii) .* options.stringScalingFactor);
+    scaleString = string(pad(num2str(scaleString), 9, 'left', '0'));
+    Stemp.File = "patchwork_" + S.File + "_" + scaleString;
 
     if nScales > 1
         % If multiple scales, add current Studiable3D instance to the

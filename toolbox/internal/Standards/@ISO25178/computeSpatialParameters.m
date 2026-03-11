@@ -41,6 +41,7 @@ function parameters = computeSpatialParameters(S, s)
 arguments
     S Studiable3D
     s double {mustBeGreaterThan(s, 0), mustBeLessThan(s, 1)} = 0.2
+    
 end
 
 % Compute binary mask over threshold s
