@@ -24,13 +24,22 @@ function OC = reset(OC)
 %
 % Example 1
 %
-%     % Create a Mountains instance
+%     % Configure a Mountains instance and reset output collection
 %     mnt = Mountains(version = "9");
-%     mnt.studiables = mnt.studiables.addFiles("*.sur");
-%     mnt.templates = mnt.templates.addFiles("process.mnt");
-%     mnt.outputs = mnt.outputs.addOutput(StudiableOutput(studiableId =
-%     4));
-%     mnt.outputs = mnt.outputs.reset()
+%     mnt = mnt.addStudiable("*.sur");
+%     mnt = mnt.addTemplate("process.mnt");
+%     mnt = mnt.addOutput(StudiableOutput(studiableId = 4));
+%     mnt.outputs = mnt.outputs.reset();
+%
+% Example 2
+%
+%     % Configure a Mountains instance with method chaining and reset
+%     %output collection
+%     mnt = Mountains(version = "9") ...
+%               .addStudiable("*.sur") ...
+%               .addTemplate("process.mnt") ...
+%               .addOutput(StudiableOutput(studiableId = 4));
+%     mnt.outputs = mnt.outputs.reset();
 %
 % See also: StudiableOutput, ImageOutput, ResultOutput, DocumentOutput,
 % PDFOutput

@@ -33,9 +33,18 @@ classdef ResultOutput < IMountainsOutput
 %
 %     % Configure a Mountains instance and run batch
 %     mnt = Mountains(version = "9");
-%     mnt.studiables = mnt.studiables.addFiles("*.sur");
-%     mnt.templates = mnt.templates.addFiles("process.mnt");
-%     mnt.outputs = mnt.outputs.addOutput(ResultOutput());
+%     mnt = mnt.addStudiable("*.sur");
+%     mnt = mnt.addTemplate("process.mnt");
+%     mnt = mnt.addOutput(ResultOutput);
+%     mnt.run();
+%
+% Example 2
+%
+%     % Configure a Mountains instance and run batch with method chaining
+%     mnt = Mountains(version = "9") ...
+%               .addStudiable("*.sur") ...
+%               .addTemplate("process.mnt") ...
+%               .addOutput(ResultOutput);
 %     mnt.run();
 %
 % See also: Mountains, StudiableOutput, ImageOutput, PDFOutput

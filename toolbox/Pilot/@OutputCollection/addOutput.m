@@ -27,12 +27,22 @@ function OC = addOutput(OC, output)
 %
 % Example 1
 %
-%     % Create a Mountains instance
+%     % Configure a Mountains instance and add a StudiableOutput instance
 %     mnt = Mountains(version = "9");
-%     mnt.studiables = mnt.studiables.addFiles("*.sur");
-%     mnt.templates = mnt.templates.addFiles("process.mnt");
-%     mnt.outputs = mnt.outputs.addOutput(StudiableOutput(studiableId =
-%     4));
+%     mnt = mnt.addStudiable("*.sur");
+%     mnt = mnt.addTemplate("process.mnt");
+%     mnt.outputs = mnt.outputs.addOutput( ...
+%                       StudiableOutput(studiableId = 4));
+%
+% Example 2
+%
+%     % Configure a Mountains instance with method chaining add
+%     % a StudiableOutput instance
+%     mnt = Mountains(version = "9") ...
+%               .addStudiable("*.sur") ...
+%               .addTemplate("process.mnt");
+%     mnt.outputs = mnt.outputs.addOutput( ...
+%                       StudiableOutput(studiableId = 4));
 %
 % See also: StudiableOutput, ImageOutput, ResultOutput, DocumentOutput,
 % PDFOutput

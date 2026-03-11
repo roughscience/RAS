@@ -21,14 +21,25 @@ classdef OutputCollection
 % Output
 %
 %     OC      OutputCollection
+%
 % Example 1
 %
-%     % Create a Mountains instance
+%     % Configure a Mountains instance and run batch
 %     mnt = Mountains(version = "9");
-%     mnt.studiables = mnt.studiables.addfiles("*.sur");
-%     mnt.templates = mnt.templates.addfiles("process.mnt");
-%     mnt.outputs = mnt.outputs.addoutput(StudiableOutput(studiableId =
-%     4));
+%     mnt = mnt.addStudiable("*.sur");
+%     mnt = mnt.addTemplate("process.mnt");
+%     mnt.outputs = mnt.outputs.addOutput(...
+%                       StudiableOutput(studiableId = 4));
+%     mnt.run();
+%
+% Example 2
+%
+%     % Configure a Mountains instance and run batch with method chaining
+%     mnt = Mountains(version = "9") ...
+%               .addStudiable("*.sur") ...
+%               .addTemplate("process.mnt");
+%     mnt.outputs = mnt.outputs.addOutput(...
+%                       StudiableOutput(studiableId = 4));
 %     mnt.run();
 %
 % See also: StudiableOutput, ImageOutput, ResultOutput, DocumentOutput,

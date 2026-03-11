@@ -25,12 +25,22 @@ function MNT = log(MNT, options)
 %
 % Example 1
 %
-%     % Configure a Mountains instance and run batch
+%     % Configure a Mountains instance and create command file for
+%     % MountainsMap
 %     mnt = Mountains(version = "9");
-%     mnt.studiables = mnt.studiables.addFiles("*.sur");
-%     mnt.templates = mnt.templates.addFiles("process.mnt");
-%     mnt.outputs = mnt.outputs.addOutput(...
-%                               StudiableOutput(studiableId = 4));
+%     mnt = mnt.addStudiable("*.sur");
+%     mnt = mnt.addTemplate("process.mnt");
+%     mnt = mnt.addOutput(StudiableOutput(studiableId = 4));
+%     mnt.log();
+%
+% Example 2
+%
+%     % Configure a Mountains instance with method chaining and create
+%     % command file for MountainsMap
+%     mnt = Mountains(version = "9") ...
+%               .addStudiable("*.sur") ...
+%               .addTemplate("process.mnt") ...
+%               .addOutput(StudiableOutput(studiableId = 4));
 %     mnt.log();
 %
 % See also: Mountains, StudiableOutput, ImageOutput, ResultOutput
