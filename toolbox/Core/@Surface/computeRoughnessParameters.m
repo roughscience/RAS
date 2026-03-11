@@ -60,7 +60,7 @@ results = table;
 
 % Compute height parameters
 if any(ismember(parameters, ["all"; "height"; "sa"; "sp"; "sv"; ...
-                                     "sz"; "sq"; "ssk"; "sku"]))
+                             "sz"; "sq"; "ssk"; "sku"]))
     heightParameters = ISO25178.computeHeightParameters(S);
 
     if any(ismember(parameters, ["all"; "height"; "sa"]))
@@ -134,9 +134,9 @@ end
 
 % Compute functional parameters
 if any(ismember(parameters, ["all"; "functional"; "sk"; "smr"; ...
-                                     "smr"; "smc"; "sdc"; "smrk1"; ...
-                                     "smrk2"; "spk"; "svk"; "vmp"; ...
-                                     "vmc"; "vvv"; "vvc"]))
+                             "smr"; "smc"; "sdc"; "smrk1"; ...
+                             "smrk2"; "spk"; "svk"; "vmp"; ...
+                             "vmc"; "vvv"; "vvc"]))
     functionalParameters = ISO25178.computeFunctionalParameters(S);
 
     if any(ismember(parameters, ["all"; "functional"; "sk"]))
