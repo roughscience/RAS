@@ -13,23 +13,34 @@ function [SLP, SHP] = gaussianFilter(S, scales, options)
 %
 % Input arguments
 %
-%     S                    Studiable3D
-%     scales               double
+%     S                     Studiable3D
+%     scales                double
 %
 % Parameter name/value pairs   {default}
 % 
-%     stringScalingFactor  double Scaling factor for the scale string added
-%                                 to the File properties of the Studiable3D
-%                                 instance. Useful when working with scales
-%                                 smaller that Studiable3D instance lateral
-%                                 resolutions (dx, dy)
+%     stringScalingFactor   double  Scaling factor for the scale string
+%                                   added to the File properties of the
+%                                   Studiable3D instance. Useful when
+%                                   working with scales smaller that
+%                                   Studiable3D instance lateral
+%                                   resolutions (dx, dy)
+%                                   {1}
+%     collectOutput         logical If true, output instances SLP and SHP
+%                                   are merged into a Series instance in
+%                                   SLP. SHP is then empty.
+%                                   Useful for automation.
+%                                   {false}
 %  
 % Output
 %
-%     SLP                  Studiable3D or Series of Studiable3D if
-%                          multiple scales are given
-%     SHP                  Studiable3D or Series of Studiable3D if
-%                          multiple scales are given
+%     SLP                   Studiable3D
+%                           or Series of Studiable3D if multiple scales are
+%                           given
+%                           or Series of Series if collectOutput is true
+%     SHP                   Studiable3D
+%                           or Series of Studiable3D if multiple scales are
+%                           given
+%                           or empty (double) if collectOutput is true
 %
 % Example 1
 %
@@ -58,6 +69,7 @@ arguments
     options.stringScalingFactor double ...
         {mustBeNonnegative, ...
         mustBeGreaterThan(options.stringScalingFactor, 0)} = 1
+    options.collectOutput logical = 0
 
 end
 
@@ -88,8 +100,9 @@ if nScales > 1
     % If multiple scales, output is a Series instance. Otherwise, output is
     % a Studiable3D instance
     SLP = Series();
-    if nargout > 1
-        % Same if second output argument is asked
+    if nargout > 1 || options.collectOutput
+        % Same if second output argument is asked or collectOuput options
+        % is true
         SHP = Series();
 
     end
@@ -129,8 +142,9 @@ for ii = 1:nScales
 
     end
     
-    if nargout > 1
-        % Compute high-pass filtered data is second output is asked
+    if nargout > 1 || options.collectOutput
+        % Compute high-pass filtered data is second output is asked or
+        % collectOuput options is true
         SHPtemp = SHPtemp - SLPtemp;
 
         % Add prefix and suffix to Surface instance File property
@@ -150,3 +164,18 @@ for ii = 1:nScales
     end
 
 end
+
+% If collectOutput is true, gather output into a Series
+if options.collectOutput
+
+    % Add SLP to a new Series instance
+    SLP = Series().push(SLP);
+
+    % Add SHP to the new SLP Series
+    SLP = SLP.push(SHP);
+
+    % Make second output argument empty
+    SHP = [];
+
+end
+
