@@ -1,4 +1,4 @@
-function results = computeRoughnessParameters(S, options)
+function results = computeRoughnessParameters(S, parameters)
 % computeRoughnessParameters - Compute roughness parameters of a Surface
 % instance
 %
@@ -14,9 +14,6 @@ function results = computeRoughnessParameters(S, options)
 % Input arguments
 %
 %     S           Surface
-%
-% Parameter name/value pairs   {default}
-% 
 %     parameters  string    Parameter or group names to be computed.
 %                           Choose from 
 %                           ["all";
@@ -26,6 +23,10 @@ function results = computeRoughnessParameters(S, options)
 %                            "smr"; "smc"; "sdc"; "smrk1"; "smrk2"; "spk";
 %                            "svk"; "vmp"; "vmc"; "vvv"; "vvc"]
 %                           {"All"}
+%
+% Parameter name/value pairs   {default}
+% 
+%     None
 %  
 % Output
 %
@@ -47,154 +48,154 @@ function results = computeRoughnessParameters(S, options)
 
 arguments
     S Surface
-    options.parameters (:,1) string = "All"
+    parameters (:,1) string = "All"
 
 end
 
 % Lower case of the parameters argument to avoid case sensitivity
-options.parameters = lower(options.parameters);
+parameters = lower(parameters);
 
 % Initialize result table
 results = table;
 
 % Compute height parameters
-if any(ismember(options.parameters, ["all"; "height"; "sa"; "sp"; "sv"; ...
+if any(ismember(parameters, ["all"; "height"; "sa"; "sp"; "sv"; ...
                                      "sz"; "sq"; "ssk"; "sku"]))
-    parameters = ISO25178.computeHeightParameters(S);
+    heightParameters = ISO25178.computeHeightParameters(S);
 
-    if any(ismember(options.parameters, ["all"; "height"; "sa"]))
-        results.Sa = parameters.Sa;
-
-    end
-
-    if any(ismember(options.parameters, ["all"; "height"; "sp"]))
-        results.Sp = parameters.Sp;
+    if any(ismember(parameters, ["all"; "height"; "sa"]))
+        results.Sa = heightParameters.Sa;
 
     end
 
-    if any(ismember(options.parameters, ["all"; "height"; "sv"]))
-        results.Sv = parameters.Sv;
+    if any(ismember(parameters, ["all"; "height"; "sp"]))
+        results.Sp = heightParameters.Sp;
 
     end
 
-    if any(ismember(options.parameters, ["all"; "height"; "sz"]))
-        results.Sz = parameters.Sz;
+    if any(ismember(parameters, ["all"; "height"; "sv"]))
+        results.Sv = heightParameters.Sv;
 
     end
 
-    if any(ismember(options.parameters, ["all"; "height"; "sq"]))
-        results.Sq = parameters.Sq;
+    if any(ismember(parameters, ["all"; "height"; "sz"]))
+        results.Sz = heightParameters.Sz;
 
     end
 
-    if any(ismember(options.parameters, ["all"; "height"; "ssk"]))
-        results.Ssk = parameters.Ssk;
+    if any(ismember(parameters, ["all"; "height"; "sq"]))
+        results.Sq = heightParameters.Sq;
 
     end
 
-    if any(ismember(options.parameters, ["all"; "height"; "sku"]))
-        results.Sku = parameters.Sku;
+    if any(ismember(parameters, ["all"; "height"; "ssk"]))
+        results.Ssk = heightParameters.Ssk;
+
+    end
+
+    if any(ismember(parameters, ["all"; "height"; "sku"]))
+        results.Sku = heightParameters.Sku;
 
     end
 
 end
 
 % Compute hybrid parameters
-if any(ismember(options.parameters, ["all"; "hybrid"; "sdq"; "sdr"]))
-    parameters = ISO25178.computeHybridParameters(S);
+if any(ismember(parameters, ["all"; "hybrid"; "sdq"; "sdr"]))
+    hybridParameters = ISO25178.computeHybridParameters(S);
 
-    if any(ismember(options.parameters, ["all"; "hybrid"; "sdq"]))
-        results.Sdq = parameters.Sdq;
+    if any(ismember(parameters, ["all"; "hybrid"; "sdq"]))
+        results.Sdq = hybridParameters.Sdq;
 
     end
 
-    if any(ismember(options.parameters, ["all"; "hybrid"; "sdr"]))
-        results.Sdr = parameters.Sdr;
+    if any(ismember(parameters, ["all"; "hybrid"; "sdr"]))
+        results.Sdr = hybridParameters.Sdr;
 
     end
 
 end
 
 % Compute spatial parameters
-if any(ismember(options.parameters, ["all"; "spatial"; "sal"; "str"]))
-    parameters = ISO25178.computeSpatialParameters(S);
+if any(ismember(parameters, ["all"; "spatial"; "sal"; "str"]))
+    spatialParameters = ISO25178.computeSpatialParameters(S);
 
-    if any(ismember(options.parameters, ["all"; "spatial"; "sal"]))
-        results.Sal = parameters.Sal;
+    if any(ismember(parameters, ["all"; "spatial"; "sal"]))
+        results.Sal = spatialParameters.Sal;
 
     end
 
-    if any(ismember(options.parameters, ["all"; "spatial"; "str"]))
-        results.Str = parameters.Str;
+    if any(ismember(parameters, ["all"; "spatial"; "str"]))
+        results.Str = spatialParameters.Str;
 
     end
 
 end
 
 % Compute functional parameters
-if any(ismember(options.parameters, ["all"; "functional"; "sk"; "smr"; ...
+if any(ismember(parameters, ["all"; "functional"; "sk"; "smr"; ...
                                      "smr"; "smc"; "sdc"; "smrk1"; ...
                                      "smrk2"; "spk"; "svk"; "vmp"; ...
                                      "vmc"; "vvv"; "vvc"]))
-    parameters = ISO25178.computeFunctionalParameters(S);
+    functionalParameters = ISO25178.computeFunctionalParameters(S);
 
-    if any(ismember(options.parameters, ["all"; "functional"; "sk"]))
-        results.Sk = parameters.Sk;
-
-    end
-
-    if any(ismember(options.parameters, ["all"; "functional"; "smr"]))
-        results.Smr = parameters.Smr;
+    if any(ismember(parameters, ["all"; "functional"; "sk"]))
+        results.Sk = functionalParameters.Sk;
 
     end
 
-    if any(ismember(options.parameters, ["all"; "functional"; "smc"]))
-        results.Smc = parameters.Smc;
+    if any(ismember(parameters, ["all"; "functional"; "smr"]))
+        results.Smr = functionalParameters.Smr;
 
     end
 
-    if any(ismember(options.parameters, ["all"; "functional"; "sdc"]))
-        results.Sdc = parameters.Sdc;
+    if any(ismember(parameters, ["all"; "functional"; "smc"]))
+        results.Smc = functionalParameters.Smc;
 
     end
 
-    if any(ismember(options.parameters, ["all"; "functional"; "smrk1"]))
-        results.Smrk1 = parameters.Smrk1;
+    if any(ismember(parameters, ["all"; "functional"; "sdc"]))
+        results.Sdc = functionalParameters.Sdc;
 
     end
 
-    if any(ismember(options.parameters, ["all"; "functional"; "smrk2"]))
-        results.Smrk2 = parameters.Smrk2;
+    if any(ismember(parameters, ["all"; "functional"; "smrk1"]))
+        results.Smrk1 = functionalParameters.Smrk1;
 
     end
 
-    if any(ismember(options.parameters, ["all"; "functional"; "spk"]))
-        results.Spk = parameters.Spk;
+    if any(ismember(parameters, ["all"; "functional"; "smrk2"]))
+        results.Smrk2 = functionalParameters.Smrk2;
 
     end
 
-    if any(ismember(options.parameters, ["all"; "functional"; "svk"]))
-        results.Svk = parameters.Svk;
+    if any(ismember(parameters, ["all"; "functional"; "spk"]))
+        results.Spk = functionalParameters.Spk;
 
     end
 
-    if any(ismember(options.parameters, ["all"; "functional"; "vmp"]))
-        results.Vmp = parameters.Vmp;
+    if any(ismember(parameters, ["all"; "functional"; "svk"]))
+        results.Svk = functionalParameters.Svk;
 
     end
 
-    if any(ismember(options.parameters, ["all"; "functional"; "vmc"]))
-        results.Vmc = parameters.Vmc;
+    if any(ismember(parameters, ["all"; "functional"; "vmp"]))
+        results.Vmp = functionalParameters.Vmp;
 
     end
 
-    if any(ismember(options.parameters, ["all"; "functional"; "vvv"]))
-        results.Vvv = parameters.Vvv;
+    if any(ismember(parameters, ["all"; "functional"; "vmc"]))
+        results.Vmc = functionalParameters.Vmc;
 
     end
 
-    if any(ismember(options.parameters, ["all"; "functional"; "vvc"]))
-        results.Vvc = parameters.Vvc;
+    if any(ismember(parameters, ["all"; "functional"; "vvv"]))
+        results.Vvv = functionalParameters.Vvv;
+
+    end
+
+    if any(ismember(parameters, ["all"; "functional"; "vvc"]))
+        results.Vvc = functionalParameters.Vvc;
 
     end
 
