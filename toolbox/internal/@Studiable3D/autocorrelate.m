@@ -42,10 +42,10 @@ arguments
 end
 
 % Check if non-measured points exist
-if isnan(S.Z)
+if any(isnan(S.Z))
     % If yes, autocorrelation fails
     error("Cannot compute autocorrelation " ...
-        + "due to presence of non-measured points");
+          + "due to presence of non-measured points");
     
 else
     % Else, compute autocorrelation

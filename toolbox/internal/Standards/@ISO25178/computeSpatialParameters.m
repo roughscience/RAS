@@ -44,44 +44,54 @@ arguments
 
 end
 
-% Autocorrelate the Z-field of the Studiable3D instance
-S = S.autocorrelate();
-
-% Compute binary mask over threshold s
-mask = S.Z >= s .* max(S.Z, [], 'all');
-
-% Find perimeter of binary mask)
-mask = bwperim(mask);
-
-% Determine binary mask size
-maskSize = size(mask);
-
-% Find position of true values
-[row, column] = find(mask);
-
-% Adapt positions to the center of map
-midpos = maskSize ./ 2;
-row = row - midpos(1);
-column = column - midpos(2);
-
-% Compute perimeter distance to the center of the map
-distPerim = sqrt((row .* S.dy).^2 + (column .* S.dx).^2);
-
-% Determine shortest distance, i.e., Sal roughness parameter
-parameters.Sal = min(distPerim);
-
-% If Sal is empty, replace value with NaN
-if isempty(parameters.Sal)
+if any(isnan(S.Z))
+    % If the Surface instance contains non-measured points, set Sal and Str
+    % to NaN
     parameters.Sal = NaN;
-
-end
-
-% Compute shortest distance over largest distance, i.e., Str roughness
-% parameter
-parameters.Str = parameters.Sal ./ max(distPerim);
-
-% If Str is empty, replace value with NaN
-if isempty(parameters.Str)
     parameters.Str = NaN;
+
+else
+
+    % Autocorrelate the Z-field of the Surface instance
+    S = S.autocorrelate();
+    
+    % Compute binary mask over threshold s
+    mask = S.Z >= s .* max(S.Z, [], 'all');
+    
+    % Find perimeter of binary mask)
+    mask = bwperim(mask);
+    
+    % Determine binary mask size
+    maskSize = size(mask);
+    
+    % Find position of true values
+    [row, column] = find(mask);
+    
+    % Adapt positions to the center of map
+    midpos = maskSize ./ 2;
+    row = row - midpos(1);
+    column = column - midpos(2);
+    
+    % Compute perimeter distance to the center of the map
+    distPerim = sqrt((row .* S.dy).^2 + (column .* S.dx).^2);
+    
+    % Determine shortest distance, i.e., Sal roughness parameter
+    parameters.Sal = min(distPerim);
+    
+    % If Sal is empty, replace value with NaN
+    if isempty(parameters.Sal)
+        parameters.Sal = NaN;
+    
+    end
+    
+    % Compute shortest distance over largest distance, i.e., Str roughness
+    % parameter
+    parameters.Str = parameters.Sal ./ max(distPerim);
+    
+    % If Str is empty, replace value with NaN
+    if isempty(parameters.Str)
+        parameters.Str = NaN;
+    
+    end
 
 end
