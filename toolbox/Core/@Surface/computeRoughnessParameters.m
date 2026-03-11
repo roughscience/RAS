@@ -1,4 +1,4 @@
-function results = computeRoughnessParameters(S)
+function results = computeRoughnessParameters(S, options)
 % computeRoughnessParameters - Compute roughness parameters of a Surface
 % instance
 %
@@ -13,15 +13,23 @@ function results = computeRoughnessParameters(S)
 %
 % Input arguments
 %
-%     S        Surface
+%     S           Surface
 %
 % Parameter name/value pairs   {default}
 % 
-%     None
+%     parameters  string    Parameter or group names to be computed.
+%                           Choose from 
+%                           ["all";
+%                            "height"; "hybrid"; "spatial"; "functional"; 
+%                            "sa"; "sp"; "sv"; "sz"; "sq"; "ssk"; "sku";  
+%                            "sdq"; "sdr";  "sal"; "str";  "sk"; "smr"; 
+%                            "smr"; "smc"; "sdc"; "smrk1"; "smrk2"; "spk";
+%                            "svk"; "vmp"; "vmc"; "vvv"; "vvc"]
+%                           {"All"}
 %  
 % Output
 %
-%     results  table
+%     results     table
 %
 % Example 1
 %
@@ -39,43 +47,155 @@ function results = computeRoughnessParameters(S)
 
 arguments
     S Surface
+    options.parameters (:,1) string = "All"
 
 end
+
+% Lower case of the parameters argument to avoid case sensitivity
+options.parameters = lower(options.parameters);
 
 % Initialize result table
 results = table;
 
 % Compute height parameters
-parameters = ISO25178.computeHeightParameters(S);
-results.Sa = parameters.Sa;
-results.Sp = parameters.Sp;
-results.Sv = parameters.Sv;
-results.Sz = parameters.Sz;
-results.Sq = parameters.Sq;
-results.Ssk = parameters.Ssk;
-results.Sku = parameters.Sku;
+if any(ismember(options.parameters, ["all"; "height"; "sa"; "sp"; "sv"; ...
+                                     "sz"; "sq"; "ssk"; "sku"]))
+    parameters = ISO25178.computeHeightParameters(S);
+
+    if any(ismember(options.parameters, ["all"; "height"; "sa"]))
+        results.Sa = parameters.Sa;
+
+    end
+
+    if any(ismember(options.parameters, ["all"; "height"; "sp"]))
+        results.Sp = parameters.Sp;
+
+    end
+
+    if any(ismember(options.parameters, ["all"; "height"; "sv"]))
+        results.Sv = parameters.Sv;
+
+    end
+
+    if any(ismember(options.parameters, ["all"; "height"; "sz"]))
+        results.Sz = parameters.Sz;
+
+    end
+
+    if any(ismember(options.parameters, ["all"; "height"; "sq"]))
+        results.Sq = parameters.Sq;
+
+    end
+
+    if any(ismember(options.parameters, ["all"; "height"; "ssk"]))
+        results.Ssk = parameters.Ssk;
+
+    end
+
+    if any(ismember(options.parameters, ["all"; "height"; "sku"]))
+        results.Sku = parameters.Sku;
+
+    end
+
+end
 
 % Compute hybrid parameters
-parameters = ISO25178.computeHybridParameters(S);
-results.Sdq = parameters.Sdq;
-results.Sdr = parameters.Sdr;
+if any(ismember(options.parameters, ["all"; "hybrid"; "sdq"; "sdr"]))
+    parameters = ISO25178.computeHybridParameters(S);
+
+    if any(ismember(options.parameters, ["all"; "hybrid"; "sdq"]))
+        results.Sdq = parameters.Sdq;
+
+    end
+
+    if any(ismember(options.parameters, ["all"; "hybrid"; "sdr"]))
+        results.Sdr = parameters.Sdr;
+
+    end
+
+end
 
 % Compute spatial parameters
-parameters = ISO25178.computeSpatialParameters(S);
-results.Sal = parameters.Sal;
-results.Str = parameters.Str;
+if any(ismember(options.parameters, ["all"; "spatial"; "sal"; "str"]))
+    parameters = ISO25178.computeSpatialParameters(S);
+
+    if any(ismember(options.parameters, ["all"; "spatial"; "sal"]))
+        results.Sal = parameters.Sal;
+
+    end
+
+    if any(ismember(options.parameters, ["all"; "spatial"; "str"]))
+        results.Str = parameters.Str;
+
+    end
+
+end
 
 % Compute functional parameters
-parameters = ISO25178.computeFunctionalParameters(S);
-results.Sk = parameters.Sk;
-results.Smr = parameters.Smr;
-results.Smc = parameters.Smc;
-results.Sdc = parameters.Sdc;
-results.Smrk1 = parameters.Smrk1;
-results.Smrk2 = parameters.Smrk2;
-results.Spk = parameters.Spk;
-results.Svk = parameters.Svk;
-results.Vmp = parameters.Vmp;
-results.Vmc = parameters.Vmc;
-results.Vvv = parameters.Vvv;
-results.Vvc = parameters.Vvc;
+if any(ismember(options.parameters, ["all"; "functional"; "sk"; "smr"; ...
+                                     "smr"; "smc"; "sdc"; "smrk1"; ...
+                                     "smrk2"; "spk"; "svk"; "vmp"; ...
+                                     "vmc"; "vvv"; "vvc"]))
+    parameters = ISO25178.computeFunctionalParameters(S);
+
+    if any(ismember(options.parameters, ["all"; "functional"; "sk"]))
+        results.Sk = parameters.Sk;
+
+    end
+
+    if any(ismember(options.parameters, ["all"; "functional"; "smr"]))
+        results.Smr = parameters.Smr;
+
+    end
+
+    if any(ismember(options.parameters, ["all"; "functional"; "smc"]))
+        results.Smc = parameters.Smc;
+
+    end
+
+    if any(ismember(options.parameters, ["all"; "functional"; "sdc"]))
+        results.Sdc = parameters.Sdc;
+
+    end
+
+    if any(ismember(options.parameters, ["all"; "functional"; "smrk1"]))
+        results.Smrk1 = parameters.Smrk1;
+
+    end
+
+    if any(ismember(options.parameters, ["all"; "functional"; "smrk2"]))
+        results.Smrk2 = parameters.Smrk2;
+
+    end
+
+    if any(ismember(options.parameters, ["all"; "functional"; "spk"]))
+        results.Spk = parameters.Spk;
+
+    end
+
+    if any(ismember(options.parameters, ["all"; "functional"; "svk"]))
+        results.Svk = parameters.Svk;
+
+    end
+
+    if any(ismember(options.parameters, ["all"; "functional"; "vmp"]))
+        results.Vmp = parameters.Vmp;
+
+    end
+
+    if any(ismember(options.parameters, ["all"; "functional"; "vmc"]))
+        results.Vmc = parameters.Vmc;
+
+    end
+
+    if any(ismember(options.parameters, ["all"; "functional"; "vvv"]))
+        results.Vvv = parameters.Vvv;
+
+    end
+
+    if any(ismember(options.parameters, ["all"; "functional"; "vvc"]))
+        results.Vvc = parameters.Vvc;
+
+    end
+
+end
