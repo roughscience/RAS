@@ -13,8 +13,8 @@ function parameters = computeSpatialParameters(S, s)
 %
 % Input arguments
 %
-%     S     Studiable3D instance (Studiable3D)
-%     s     double (0 < value  < 1, default = 0.2)
+%     S             Studiable3D instance (Studiable3D)
+%     s             double (0 < value  < 1, default = 0.2)
 %
 % Parameter name/value pairs   {default}
 % 
@@ -22,7 +22,7 @@ function parameters = computeSpatialParameters(S, s)
 %  
 % Output
 %
-%     parameters  dtructure
+%     parameters    structure
 %
 % Example 1
 %
@@ -41,8 +41,11 @@ function parameters = computeSpatialParameters(S, s)
 arguments
     S Studiable3D
     s double {mustBeGreaterThan(s, 0), mustBeLessThan(s, 1)} = 0.2
-    
+
 end
+
+% Autocorrelate the Z-field of the Studiable3D instance
+S = S.autocorrelate();
 
 % Compute binary mask over threshold s
 mask = S.Z >= s .* max(S.Z, [], 'all');
@@ -67,6 +70,18 @@ distPerim = sqrt((row .* S.dy).^2 + (column .* S.dx).^2);
 % Determine shortest distance, i.e., Sal roughness parameter
 parameters.Sal = min(distPerim);
 
+% If Sal is empty, replace value with NaN
+if isempty(parameters.Sal)
+    parameters.Sal = NaN;
+
+end
+
 % Compute shortest distance over largest distance, i.e., Str roughness
 % parameter
 parameters.Str = parameters.Sal ./ max(distPerim);
+
+% If Str is empty, replace value with NaN
+if isempty(parameters.Str)
+    parameters.Str = NaN;
+
+end
