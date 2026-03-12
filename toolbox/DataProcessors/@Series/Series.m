@@ -91,7 +91,7 @@ classdef Series
         SE = pop(SE)
         
         %% Series analysis
-        results = computeRoughnessParameters(SE)
+        results = computeRoughnessParameters(SE, parameters)
 
         %% Data read and write
         SE = write(SE, filename)

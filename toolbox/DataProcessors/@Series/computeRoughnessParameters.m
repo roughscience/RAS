@@ -1,4 +1,4 @@
-function results = computeRoughnessParameters(SE)
+function results = computeRoughnessParameters(SE, parameters)
 % computeRoughnessParameters - Compute roughness parameters of data stored
 % in a Series instances
 %
@@ -14,7 +14,12 @@ function results = computeRoughnessParameters(SE)
 %
 % Input arguments
 %
-%     SE       Series
+%     SE          Series
+%     parameters  string    Parameter or group names to be computed.
+%                           See the computeRoughnessParameters method of
+%                           the processed Studiable instances for allowed
+%                           values
+%                           {"All"}
 %
 % Parameter name/value pairs   {default}
 % 
@@ -22,7 +27,7 @@ function results = computeRoughnessParameters(SE)
 %  
 % Output
 %
-%     results  table
+%     results     table
 %
 % Example 1
 %
@@ -41,6 +46,7 @@ function results = computeRoughnessParameters(SE)
 
 arguments
     SE Series
+    parameters (:,1) string = "All"
 
 end
 
@@ -50,7 +56,7 @@ results = table;
 % Loop through data stored in the Series instance
 for ii = 1:numel(SE.data)
     % Compute roughness parameters
-    temptable = SE.data{ii}.computeRoughnessParameters();
+    temptable = SE.data{ii}.computeRoughnessParameters(parameters);
 
     % Add file name to the table
     if isprop(SE.data{ii}, "File")
