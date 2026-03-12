@@ -95,7 +95,7 @@ classdef Profile < Studiable2D
         end
 
         %% Profile analysis
-        results = computeRoughnessParameters(P)
+        results = computeRoughnessParameters(P, parameters)
 
         %% Export
         P = write(P, filename)
