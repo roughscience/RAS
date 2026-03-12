@@ -45,10 +45,10 @@ arguments
 end
 
 % Compute Ra
-parameters.Ra = mean(abs(P.Z - mean(P.Z)), 'omitnan');
+parameters.Ra = mean(abs(P.Z - mean(P.Z)), "omitnan");
 
 % Compute Rq
-parameters.Rq = rms(P.Z, 'omitnan');
+parameters.Rq = rms(P.Z, "omitnan");
 
 % Compute Rsk
 parameters.Rsk = skewness(P.Z);
@@ -61,31 +61,31 @@ sections = ISO21920.getSections(P, ...
     evaluationSectionNumber = options.evaluationSectionNumber);
 
 % Compute Rt
-parameters.Rt = max(P.Z, [], 'omitnan') - min(P.Z, [], 'omitnan');
+parameters.Rt = max(P.Z, [], "omitnan") - min(P.Z, [], "omitnan");
 
 % Compute Rpt
-parameters.Rpt = max(cellfun(@(x) max(x, [], 'omitnan'), sections), ...
-                     [], 'omitnan');
+parameters.Rpt = max(cellfun(@(x) max(x, [], "omitnan"), sections), ...
+                     [], "omitnan");
 
 % Compute Rp
-parameters.Rp = mean(cellfun(@(x) max(x, [], 'omitnan'), sections), ...
-                    'omitnan');
+parameters.Rp = mean(cellfun(@(x) max(x, [], "omitnan"), sections), ...
+                    "omitnan");
 
 % Compute Rvt
-parameters.Rvt = max(cellfun(@(x) abs(min(x, [], 'omitnan')), ...
-                     sections), [], 'omitnan');
+parameters.Rvt = max(cellfun(@(x) abs(min(x, [], "omitnan")), ...
+                     sections), [], "omitnan");
 
 % Compute Rv
-parameters.Rv = mean(cellfun(@(x) abs(min(x, [], 'omitnan')), ...
-                     sections), 'omitnan');
+parameters.Rv = mean(cellfun(@(x) abs(min(x, [], "omitnan")), ...
+                     sections), "omitnan");
 
 % Compute Rzx
 parameters.Rzx = max(cellfun(@(x) ...
-                    max(x, [], 'omitnan') - min(x, [], 'omitnan'), ...
-                    sections), [], 'omitnan');
+                    max(x, [], "omitnan") - min(x, [], "omitnan"), ...
+                    sections), [], "omitnan");
 
 % Compute Rz
 parameters.Rz = mean(cellfun(@(x) ...
-                    max(x, [], 'omitnan') - min(x, [], 'omitnan'), ...
-                    sections), 'omitnan');
+                    max(x, [], "omitnan") - min(x, [], "omitnan"), ...
+                    sections), "omitnan");
 
