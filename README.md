@@ -10,7 +10,7 @@ RAS can help you with hot topics, such as tribological wear, measurement uncerta
 
 ## Key features
 
-- **Three core classes for surface topography analysis**: Surface, Profile and Reflectance
+- **Core classes**: Surface, Profile and Reflectance to analyse surface topography efficiently
 - **Data reading**: RAS can read .pro/.sur files (Digital Surf), .opd files(Bruker), .al3d files (Bruker Alicona), .dat files (Zygo).
 - **ISO standards**: Compute roughness parameters from ISO 25178 (surface) and ISO 21920 (profile)
 - **Fight the Parameter Rash**: Determine the relevant parameters for your analysis with the RelevancyAnalyzer class.
@@ -62,9 +62,7 @@ Option 2: Installation from GitHub
 Option 3: Clone the GitHub repository
 1. Clone the repository by entering the following command in a terminal (MacOs, Linux) or CMD prompt (Windows):
 ```
-
 git clone https://github.com/roughscience/RAS.git
-
 ```
 2. Add the RAS folder and its subfolders to your MATLAB path.
 
