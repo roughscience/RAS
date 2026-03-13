@@ -70,6 +70,6 @@ git clone https://github.com/roughscience/RAS.git
 
 RAS is an open-source project and contributions from engineers and researchers are welcome.
 
-- Found a bug? Please open an Issue on GitHub.
-- Want more compatible formats or new parameters ? Open an Issue or a Pull request on GitHub.
+- `Found a bug?` Please open an Issue on GitHub.
+- `Want more compatible formats or new parameters?` Open an Issue or a Pull request on GitHub.
 Please add appropriate unit tests to your contribution to RAS to ensure validation. 
