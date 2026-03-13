@@ -1,60 +1,77 @@
-# RAS: Roughness Analysis System
+# RAS: An open-source MATLAB framework for surface topography and roughness multiscale analysis
 
-The Roughness Analysis System (RAS) is a MATLAB toolbox dedicated to the analysis of surface and profile topographies. Especially, this toolbox provides a framework for the development of new algorithms related to surface topography.
+[![MATLAB](https://img.shields.io/badge/MATLAB-R2023a%2B-blue.svg)](https://www.mathworks.com/)
 
+RAS (stands for Roughness Analysis System) is an object-oriented MATLAB framework for the analysis of surface topography.
 
-## Should I use this toolbox ?
+Surface topography is an ever growing research and engineering field, but lacks a dedicated framework. Often, in-house codes are rebuilt entirely, rewriting complex math operations and software architecture. RAS solves these problems by providing a vectorized MATLAB framework so that researchers and engineers focus on science, instead of software implementation.
 
-If you aim to analyze surface topographies or to development new algorithms, RAS will be of interest.
-However, this toolbox does not provide a graphical interface (GUI).
+RAS can help you with hot topics, such as tribological wear, measurement uncertainties and additive manufacturing surfaces. But also, with emerging topics such as the study of art pieces. RAS gives you the surface topography framework that turns data into insights.
 
-## Installing this toolbox
+## Key features
 
-Two installation methods exist for the Roughness Analysis System.
+- **Three core classes for surface topography analysis**: Surface, Profile and Reflectance
+- **Data reading**: RAS can read .pro/.sur files (Digital Surf), .opd files(Bruker), .al3d files (Bruker Alicona), .dat files (Zygo).
+- **ISO standards**: Compute roughness parameters from ISO 25178 (surface) and ISO 21920 (profile)
+- **Fight the Parameter Rash**: Determine the relevant parameters for your analysis with the RelevancyAnalyzer class.
+- **Multiscale analysis**: Perform roughness multiscale analysis with a simple workflow.
+- **Batch**: Use the Batch class to perform calculations with RAS or control MountainsMap batch with the Mountains class.
+- **Studiable algebra**: Mathematical operators can be directly applied on the core classes.
+- **Modern MATLAB features**: RAS uses classes, argument validation with the arguments block (game changer) and the class-based unit test framework.
 
-### If you are a user (Recommended)
+## Quick start
 
-Check the latest release in GitHub and download it.
-You will find a file called RAS.mtlbx that contains all useful codes but it does not provide development files such as tests.
-Double-click on the RAS.mtlbx inside MATLAB IDE to install the toolbox.
-All codes will be added to your MATLAB path, so that you can use the Roughness Analysis System from any directory.
+RAS adopts a simple workflow for the analysis of surface topography:
+1. Import
+2. Clean
+3. Analyze
+4. Visualize
 
-### If you are a developer
+Here is a simple example to get started with RAS:
 
-Use git clone by entering the following command in CMD Prompt (Windows 10) or Terminal (MacOS).
+```matlab
 
+% Import data
+filename = fullfile("data", "abrasion.sur");
+S = Surface(filename);
+
+% Clean data
+S = S.removeForm(3).fill().removeForm(3);
+
+% Analyze data
+parameters = S.computeRoughnessParameters();
+
+% Visualize data
+figure;
+S.plot();
+
+```
+
+## Installation
+
+RAS requires MATLAB R2023a or newer.
+
+Option 1: Installation from MATLAB Central File Exchange (Recommended)
+1. Download the latest RAS.mltbx file from the File Exchange page.
+2. Double-click the file in MATLAB to install RAS on your computer.
+
+Option 2: Installation from GitHub
+1. Download the latest RAS.mltbx file from the Releases page on GitHub.
+2. Double-click the file in MATLAB to install RAS on your computer.
+
+Option 3: Clone the GitHub repository
+1. Clone the repository by entering the following command in a terminal (MacOs, Linux) or CMD prompt (Windows):
 ```
 
 git clone https://github.com/roughscience/RAS.git
 
 ```
+2. Add the RAS folder and its subfolders to your MATLAB path.
 
-All files from the project will be download in a RAS directory on your computer, including tests and project files.
+## Contributing
 
-Note: Those files will not be added automatically to your MATLAB path.
-To ease development, opening the RAS.prj file will add all files to your MATLAB path.
-Closing the RAS.prj file will remove all files from your MATLAB path.
+RAS is an open-source project and contributions from engineers and researchers are welcome.
 
-You can also add permanently the toolbox to your MATLAB path by using the Set Path menu from the MATLAB IDE and by adding all folders and sub-folders from the toolbox directory.
-
-## How to use this toolbox ?
-
-This toolbox contains multiple toolsets for the analysis of maps.
-
-### Map processing
-
-```matlab
-
-    A = Surface("Abrasion.sur");
-    A = A.removeform(3).fill().removeform(3);
-
-    [SELP, SEHP] = A.gaussianfilter(20:20:120);
-    
-    SE = Series();
-    SE = SE.push(SELP);
-    SE = SE.push(SEHP);
-
-    results = SE.roughnessparameters();
-    writetable(results, 'out.csv', 'delimiter', ';');
-
-```
+- Found a bug? Please open an Issue on GitHub.
+- Want more compatible formats or new parameters ? Open an Issue or a Pull request on GitHub.
+Please add appropriate unit tests to your contribution to RAS to ensure validation. 
