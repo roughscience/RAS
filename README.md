@@ -51,7 +51,7 @@ S.plot();
 
 RAS requires MATLAB R2023a or newer.
 
-'Option 1': Installation from MATLAB Central File Exchange (Recommended)
+==Option 1==: Installation from MATLAB Central File Exchange (Recommended)
 1. Download the latest RAS.mltbx file from the File Exchange page.
 2. Double-click the file in MATLAB to install RAS on your computer.
 
