@@ -8,7 +8,7 @@
 
 Surface topography is an ever growing research and engineering field, but lacks a dedicated framework. Often, in-house codes are rebuilt entirely, rewriting complex math operations and software architecture. **RAS** solves these problems by providing a vectorized MATLAB framework so that researchers and engineers focus on science, instead of software implementation.
 
-**RAS** can help you with hot topics, such as **tribological wear**, **measurement uncertainties** and **additive manufacturing** surfaces. But also, with emerging topics such as the study of **art pieces**. **RAS** gives you the surface topography **framework that turns data into insights**.
+**RAS** can help you with hot topics, such as **tribological wear**, **materials science**, **measurement uncertainties** and **additive manufacturing**. But also, with emerging topics such as the study of **art pieces**. **RAS** gives you the surface topography **framework that turns data into insights**.
 
 ## Key features
 
@@ -20,7 +20,7 @@ Surface topography is an ever growing research and engineering field, but lacks 
 - **Batch**: Use the `Batch` class to perform calculations with **RAS** or control MountainsMap (Digital Surf) batch with the `Mountains` class.
 - **Studiable algebra**: Mathematical operators can be directly applied on the core classes.
 - **Turn your simulation into real life**: Simulate and optimize parametrable surfaces with the `SurfaceGenerator` class, export them in a .stl file and make them real with additive manufacturing or femtosecond laser.
-- **Publication-grade plots**: **RAS** produces high-quality interactive figures suitable for reports and research publications
+- **Publication-grade plots**: **RAS** produces high-quality interactive figures suitable for reports and research publications.
 - **Modern MATLAB features**: **RAS** uses `OOP` classes, method chaining, argument validation with the `arguments` block (game changer) and the `class-based unit test framework`.
 
 ## Quick start
@@ -64,7 +64,7 @@ RAS requires MATLAB R2023a or newer.
 2. Double-click the file in MATLAB to install RAS on your computer.
 
 `Option 3`: Clone the GitHub repository
-1. Clone the repository by entering the following command in a terminal (MacOs, Linux) or CMD prompt (Windows):
+1. Clone the repository by entering the following command in a terminal (MacOs, Linux) or CMD Prompt (Windows):
 ```
 git clone https://github.com/roughscience/RAS.git
 ```
@@ -72,7 +72,7 @@ git clone https://github.com/roughscience/RAS.git
 
 ## Contributing
 
-RAS is an open-source project and contributions from engineers and researchers are welcome.
+RAS is an open-source project and contributions are welcome.
 
 - `Found a bug?` Please open an Issue on GitHub.
 - `Want more compatible formats or new parameters?` Open an Issue or a Pull request on GitHub.
