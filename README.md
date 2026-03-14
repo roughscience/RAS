@@ -12,9 +12,9 @@ Surface topography is an ever growing research and engineering field, but lacks 
 
 ## Key features
 
-- **Core classes**: `Surface`, `Profile` and `Reflectance` to analyze surface topography efficiently
+- **Core classes**: `Surface`, `Profile` and `Reflectance` to analyze surface topography efficiently.
 - **Data compatibility**: **RAS** can read .pro/.sur files (Digital Surf), .opd files (Bruker), .al3d files (Bruker Alicona), .dat files (Zygo).
-- **ISO standards**: Compute roughness parameters from **ISO 25178** (surface) and **ISO 21920** (profile)
+- **ISO standards**: Compute roughness parameters from **ISO 25178** (surface) and **ISO 21920** (profile).
 - **Fight the Parameter Rash**: Determine the relevant parameters for your analysis with the `RelevancyAnalyzer` class.
 - **Multiscale analysis**: Perform roughness multiscale analysis with a simple workflow.
 - **Batch**: Use the `Batch` class to perform calculations with **RAS** or control MountainsMap (Digital Surf) batch with the `Mountains` class.
