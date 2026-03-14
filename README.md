@@ -1,5 +1,7 @@
 # RAS: An open-source MATLAB framework for surface topography and roughness multiscale analysis
 
+![Surface Topography Workflow with RAS](images/abrasion_RAS_workflow.png)
+
 [![MATLAB](https://img.shields.io/badge/MATLAB-R2023a%2B-blue.svg)](https://www.mathworks.com/)
 
 **RAS** (stands for **Roughness Analysis System**) is an object-oriented MATLAB framework for the analysis of surface topography.
@@ -11,7 +13,7 @@ Surface topography is an ever growing research and engineering field, but lacks 
 ## Key features
 
 - **Core classes**: `Surface`, `Profile` and `Reflectance` to analyze surface topography efficiently
-- **Data compatibility**: **RAS** can read .pro/.sur files (Digital Surf), .opd files(Bruker), .al3d files (Bruker Alicona), .dat files (Zygo).
+- **Data compatibility**: **RAS** can read .pro/.sur files (Digital Surf), .opd files (Bruker), .al3d files (Bruker Alicona), .dat files (Zygo).
 - **ISO standards**: Compute roughness parameters from **ISO 25178** (surface) and **ISO 21920** (profile)
 - **Fight the Parameter Rash**: Determine the relevant parameters for your analysis with the `RelevancyAnalyzer` class.
 - **Multiscale analysis**: Perform roughness multiscale analysis with a simple workflow.
