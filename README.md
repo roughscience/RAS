@@ -17,14 +17,15 @@ Surface topography is an ever growing research and engineering field, but lacks 
 - **ISO standards**: Compute roughness parameters from **ISO 25178** (surface) and **ISO 21920** (profile)
 - **Fight the Parameter Rash**: Determine the relevant parameters for your analysis with the `RelevancyAnalyzer` class.
 - **Multiscale analysis**: Perform roughness multiscale analysis with a simple workflow.
-- **Batch**: Use the `Batch` class to perform calculations with RAS or control MountainsMap batch with the `Mountains` class.
+- **Batch**: Use the `Batch` class to perform calculations with **RAS** or control MountainsMap (Digital Surf) batch with the `Mountains` class.
 - **Studiable algebra**: Mathematical operators can be directly applied on the core classes.
 - **Turn your simulation into real life**: Simulate and optimize parametrable surfaces with the `SurfaceGenerator` class, export them in a .stl file and make them real with additive manufacturing or femtosecond laser.
+- **Publication-grade plots**: **RAS** produces high-quality interactive figures suitable for reports and research publications
 - **Modern MATLAB features**: **RAS** uses `OOP` classes, method chaining, argument validation with the `arguments` block (game changer) and the `class-based unit test framework`.
 
 ## Quick start
 
-RAS adopts a simple workflow for the analysis of surface topography:
+**RAS** adopts a simple workflow for the analysis of surface topography:
 1. Import
 2. Clean
 3. Analyze
