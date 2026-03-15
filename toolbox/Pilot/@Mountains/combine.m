@@ -25,9 +25,9 @@ function MNT = combine(MNT, request, options)
 %                             {pwd}
 %     outputFile    string    Filename of the output file
 %                             {"out.csv"}
-%     convertName   logical   Boolean to specify if variable names
+%     convertNames  logical   Boolean to specify if variable names
 %                             should be converted to standard names
-%                             {true}
+%                             {false}
 %     subset        string    Language subset for variable name
 %                             conversion ["full", "en", "fr"]
 %                             {"full"}
@@ -65,7 +65,7 @@ arguments
         = 100
     options.outputFolder (1,1) string = pwd;
     options.outputFile (1,1) string = "out.csv";
-    options.convertName (1,1) logical = true;
+    options.convertNames (1,1) logical = false;
     options.subset (1,1) string ...
         {mustBeMember(options.subset, ["full", "en", "fr"])} = "full"
 
@@ -121,7 +121,7 @@ while true
     resultTable = table;
 
     % Parallel loop on the file list of the current batch
-    parfor ii = batchBegin:batchEnd
+    for ii = batchBegin:batchEnd
         % Get current filename
         file = FS.files(ii);
 
@@ -139,11 +139,22 @@ while true
     end
 
     % Convert variable names if required
-    if options.convertName
-        resultTable.Properties.VariableNames = ...
-            standardizeVariableNames(...
-            resultTable.Properties.VariableNames, ...
-            options.subset);
+    if options.convertNames
+        % Standardize variable names
+        standardizedNames = standardizeVariableNames(...
+                            resultTable.Properties.VariableNames, ...
+                            options.subset);
+
+        % If some variable names are duplicated
+        if ~(numel(standardizedNames) == numel(unique(standardizedNames)))
+            % Add an ID to duplicated names to make them unique
+            % This is necessary as tables do not allowed duplicated
+            % variable names
+            standardizedNames = getUniqueVariableNames(standardizedNames);
+
+        end
+
+        resultTable.Properties.VariableNames = standardizedNames;
 
     end
 
@@ -289,28 +300,38 @@ function value = cleanValue(value)
 % Sanitize missing parameter values
 
 % Sanitize motif type from french for MoutainsMap 7.4 and older
-idx = ismember(value(:), 'Motif intérieur');
-value(idx) = {'1'};
-idx = ismember(value(:), 'Motif au bord');
-value(idx) = {'0'};
+idx = ismember(value(:), "Motif intérieur");
+value(idx) = {"1"};
+idx = ismember(value(:), "Motif au bord");
+value(idx) = {"0"};
 
-% Sanitize motif type from french for MoutainsMap 8.0 and later
-idx = ismember(value(:), 'Intérieur');
-value(idx) = {'1'};
-idx = ismember(value(:), 'Bord');
-value(idx) = {'0'};
+% Sanitize motif type from french for MoutainsMap 8.0 and newer
+idx = ismember(value(:), "Intérieur");
+value(idx) = {"1"};
+idx = ismember(value(:), "Bord");
+value(idx) = {"0"};
 
 % Sanitize motif type from english for MoutainsMap 7.4 and older
-idx = ismember(value(:), 'Interior motif');
-value(idx) = {'1'};
-idx = ismember(value(:), 'Edge motif');
-value(idx) = {'0'};
+idx = ismember(value(:), "Interior motif");
+value(idx) = {"1"};
+idx = ismember(value(:), "Edge motif");
+value(idx) = {"0"};
+
+% Sanitize motif type from english for MoutainsMap 8.0 and newer
+idx = ismember(value(:), "Interior");
+value(idx) = {"1"};
+idx = ismember(value(:), "Edge");
+value(idx) = {"0"};
+idx = ismember(value(:), "Open");
+value(idx) = {"1"};
+idx = ismember(value(:), "Close");
+value(idx) = {"0"};
 
 % Replaces special values by NaN value
-idx = ismember(value(:), '*****') ...
-    | ismember(value(:), '#') ...
-    | ismember(value(:), '-nan(ind)');
-value(idx) = {'NaN'};
+idx = ismember(value(:), "*****") ...
+    | ismember(value(:), "#") ...
+    | ismember(value(:), "-nan(ind)");
+value(idx) = {"NaN"};
 
 end
 
@@ -421,6 +442,8 @@ parameterStr = [
                 "Svq_", "Svq"
                 "Smr1_", "Smr1"
                 "Smr2_", "Smr2"
+                "Smrk1_", "Smrk1"
+                "Smrk2_", "Smrk2"
                 "Sdc_", "Sdc"
                 "Sak1_", "Sak1"
                 "Sak2_", "Sak2"
@@ -486,72 +509,180 @@ if ismember(subset, ["full", "fr"])
                     "Grain_n_", "GrainID"
                     "Nombre_de_motifs", "MotifNumber"
                     "Hauteur", "Height"
+                    "AireProjet_e", "ProjectedArea"
                     "Aire", "Area"
-                    "Volume_de_mat", "VolumeCore"
-                    "Volume_de_vide", "VolumeVoid"
-                    "Volume_local", "VolumeLocal"
+                    "Volume_de_mat", "VolumeOfMaterial"
+                    "Volume_de_vide", "VolumeOfVoid"
+                    "Volume_local", "LocalVolume"
                     "Volume_", "Volume"
-                    "Dimension_fractale", "DimFrac"
-                    "ProfondeurMaximaleDesPlis", "PMaxPlis"
-                    "ProfondeurMoyenneDesPlis", "PMoyPlis"
-                    "Densit_DePlis", "DensPlis"
-                    "XDeLaValeurExtr_meZ", "ValX"
-                    "YDeLaValeurExtr_meZ", "ValY"
-                    "ValeurExtr_meX", "ValX"
-                    "ValeurExtr_meY", "ValY"
-                    "ValeurExtr_meZ", "ValZ"
-                    "Nbre_de_voisins", "Nvoisin"
-                    "x_cart_Pitch", "Epitch"
-                    "x_cartMaximum", "Emax"
-                    "x_cartMinimum", "Emin"
-                    "Coplan_it_", "Copla"
-                    "P_rim_tre", "Peri"
-                    "AngleDuDiam_treMin", "AngDmin"
-                    "AngleDuDiam_treMax", "AngDmax"
-                    "Diam_tre_quivalent", "Dequi"
-                    "Diam_treMoyen_", "Dmoy"
-                    "Diam_treMin_", "Dmin"
-                    "Diam_treMax_", "Dmax"
-                    "Type_de_motif", "Type_motif"
-                    "FacteurDeForme", "Forme"
-                    "RapportD_aspect", "Aspect"
-                    "Circularit_", "Circu"
-                    "Compacit_", "Compac"
-                    "Orientation", "Orient"
-                    "XDuCentreDeLaSph_re", "Xcentre"
-                    "YDuCentreDeLaSph_re", "Ycentre"
-                    "ZDuCentreDeLaSph_re", "Zcentre"
-                    "Rayon_de_la_sph_re", "Rsphere"
-                    "Local_height__", "Hlocal"
-                    "Nombre_de_voisins_", "Nvoisin"
-                    "NombreDeParticules", "Nparticle"
-                    "TypeD__l_ment", "Type_motif"
-                    "Rayon_sph_re", "Rsphere"
-                    "Bord_Int_rieur", "Type_motif"
-                    "Convexit_", "Convex"
-                    "MoyenneZ", "Zmoy"
-                    "NombreDeVoisins", "Nvoisin"
-                    "P_rim_tre_externe", "PeriExt"
-                    "Rayon__quivalent", "Requi"
-                    "Solidit_", "Solid"
-                    "X_de_Z_max", "ValXZmax"
-                    "X_de_Z_min", "ValXZmin"
-                    "X_du_centre_géométrique", "Xcentregeo"
-                    "Y_de_Z_max", "ValYZmax"
-                    "Y_de_Z_min", "ValYZmin"
-                    "Y_du_centre_g_om_trique", "Ycentregeo"
-                    "Z_max", "ValZmax"
-                    "Z_min", "ValZmin"
-                    "x_longation", "Elong"
-                    "x_tendue_X", "EtendueX"
-                    "x_tendue_Y", "EtendueY"
+                    "Dimension_fractale", "FractalDimension"
+                    "ProfondeurMaximaleDesPlis", "FurrowsMaxDepth"
+                    "ProfondeurMoyenneDesPlis", "FurrowsMeanDepth"
+                    "Densit_DePlis", "FurrowsDensity"
+                    "XDeLaValeurExtr_meZ", "ExtremeZX"
+                    "YDeLaValeurExtr_meZ", "ExtremeZY"
+                    "ValeurExtr_meX", "ExtremeZX"
+                    "ValeurExtr_meY", "ExtremeZY"
+                    "ValeurExtr_meZ", "ExtremeZ"
+                    "x_cart__pitch__Maximum", "MaxPitch"
+                    "x_cart__pitch__Minimum", "MinPitch"
+                    "x_cart_Pitch_", "Pitch"
+                    "Coplan_it_", "Coflatness"
+                    "P_rim_tre", "Perimeter"
+                    "AngleDuDiam_treMin", "MinDiameterAngle"
+                    "AngleDuDiam_treMax", "MaxDiameterAngle"
+                    "Diam_tre_quivalent", "EquivalentDiameter"
+                    "Diam_treMoyen", "MeanDiameter"
+                    "Diam_treMin", "MinDiameter"
+                    "Diam_treMax", "MaxDiameter"
+                    "Type_de_motif", "MotifType"
+                    "FacteurDeForme", "FormFactor"
+                    "RapportD_aspect", "AspectRatio"
+                    "Circularit_", "Roundness"
+                    "Compacit_", "Compactness"
+                    "Orientation", "Orientation"
+                    "XDuCentreDeLaSph_re", "SphereCenterX"
+                    "YDuCentreDeLaSph_re", "SphereCenterY"
+                    "ZDuCentreDeLaSph_re", "SphereCenterZ"
+                    "Rayon_de_la_sph_re", "SphereRadius"
+                    "Local_height__", "LocalHeight"
+                    "Nombre_de_voisins", "NumberOfNeighbors"
+                    "NombreDeParticules", "NumberOfParticles"
+                    "TypeD__l_ment", "MotifType"
+                    "Rayon_sph_re", "SphereRadius"
+                    "Bord_Int_rieur", "MotifType"
+                    "Convexit_", "Convexity"
+                    "MoyenneZ", "MeanZ"
+                    "NombreDeVoisins", "NumberOfNeighbors"
+                    "P_rim_tre_externe", "ExternalPerimeter"
+                    "Rayon__quivalent", "EquivalentRadius"
+                    "Solidit_", "Solidity"
+                    "X_de_Z_max", "ZMaxX"
+                    "X_de_Z_min", "ZMinX"
+                    "X_du_centre_géométrique", "GeometricCenterX"
+                    "Y_de_Z_max", "ZMaxY"
+                    "Y_de_Z_min", "ZMinY"
+                    "Y_du_centre_g_om_trique", "GeometricCenterY"
+                    "Z_max", "ZMax"
+                    "Z_min", "ZMin"
+                    "x_longation", "Elongation"
+                    "x_tendue_X", "ExtentX"
+                    "x_tendue_Y", "ExtentY"
                     "LargeurDeFibre", "FiberWidth"
                     "LongueurDeFibre", "FiberLength"
                     "LongueurDuSquelette", "SkeletonLength"
+                    "Couverture", "Coverage"
                       ];
 
     % Concatenate french subset to the parameter string array look-up table
     parameterStr = [parameterStr; parameterStrFr];
+
+end
+
+% if ismember(subset, ["full", "en"])
+%     % If subset is "full" or "en", define parameter string array for
+%     % english
+%     parameterStrEN = [
+%                     "Height", "Height"
+%                     "ProjectedArea", "ProjectedArea"
+%                     "Area_", "Area"
+%                     "VolumeOfMaterial", "VolumeOfMaterial"
+%                     "VolumeOfVoid", "VolumeOfVoid"
+%                     "LocalVolume", "LocalVolume"
+%                     "Volume", "Volume"
+%                     "MaximumDepthOfFurrows", "FurrowsMaxDepth"
+%                     "MeanDepthOfFurrows", "FurrowsMeanDepth"
+%                     "MeanDensityOfFurrows", "FurrowsDensity"
+%                     "XOfZ_extremum", "ExtremeZX"
+%                     "YOfZ_extremum", "ExtremeZY"
+%                     "Z_extremum", "ExtremeZ"
+%                     "MaxPitch", "MaxPitch"
+%                     "MinPitch", "MinPitch"
+%                     "MaximumPitch", "MaximumPitch"
+%                     "Coflatness", "Coflatness"
+%                     "Perimeter", "Perimeter"
+%                     "AngleOfMinDiameter", "MinDiameterAngle"
+%                     "AngleOfMaxDiameter", "MaxDiameterAngle"
+%                     "EquivalentDiameter", "EquivalentDiameter"
+%                     "MeanDiameter", "MeanDiameter"
+%                     "MinDiameter", "MinDiameter"
+%                     "MaxDiameter", "MaxDiameter"
+%                     "FormFactor", "FormFactor"
+%                     "AspectRatio", "AspectRatio"
+%                     "Roundness", "Roundness"
+%                     "Compactness", "Compactness"
+%                     "Orientation", "Orientation"
+%                     "Radius_sphere", "SphereRadius"
+%                     "LocalHeight", "LocalHeight"
+%                     "NumberOfNeighbors", "NumberOfNeighbors"
+%                     "NumberOfParticles", "NumberOfParticles"
+%                     "Edge_Interior", "MotifType"
+%                     "Convexity", "Convexity"
+%                     "Z_mean", "MeanZ"
+%                     "NumberOfNeighbors", "NumberOfNeighbors"
+%                     "ExternalPerimeter", "ExternalPerimeter"
+%                     "EquivalentRadius", "EquivalentRadius"
+%                     "Solidity", "Solidity"
+%                     "XOfZ_maximum", "ZMaxX"
+%                     "XOfZ_minimum", "ZMinX"
+%                     "XOfGeometricCenter", "GeometricCenterX"
+%                     "XOfGravityCenter_material", "GravityCenterMaterialX"
+%                     "XOfGravityCenter_void", "GravityCenterVoidX"
+%                     "XOfSphereCenter", "SphereCenterX"
+%                     "YOfZ_maximum", "ZMaxY"
+%                     "YOfZ_minimum", "ZMinY"
+%                     "YOfGeometricCenter", "GeometricCenterY"
+%                     "YOfGravityCenter_material", "GravityCenterMaterialY"
+%                     "YOfGravityCenter_void", "GravityCenterVoidY"
+%                     "YOfSphereCenter", "SphereCenterY"
+%                     "Z_maximum", "ZMax"
+%                     "Z_minimum", "ZMin"
+%                     "ZOfSphereCenter", "SphereCenterZ"
+%                     "Elongation", "Elongation"
+%                     "X_extent", "ExtentX"
+%                     "Y_extent", "ExtentY"
+%                     "FiberWidth", "FiberWidth"
+%                     "FiberLength", "FiberLength"
+%                     "SkeletonLength", "SkeletonLength"
+%                     "Coverage", "Coverage"
+%                     "MaxFeretDiameter", "MaxFeretDiameter"
+%                     "MaximumContourHeight", "MaximumContourHeight"
+%                     "MaximumDepth", "MaximumDepth"
+%                     "MinFeretDiameter", "MinFeretDiameter"
+%                     "MinimumContourHeight", "MinimumContourHeight"
+%                     "Open_closed", "OpenClosed"
+%                     "PerpendicularFeretDiameter", ...
+%                                              "PerpendicularFeretDiameter"
+%                       ];
+% 
+%     % Concatenate english subset to the parameter string array look-up
+%     % table
+%     parameterStr = [parameterStr; parameterStrEN];
+% 
+% end
+
+end
+
+function str = getUniqueVariableNames(str)
+% Add an ID to duplicated strings to make them unique
+
+% Get list of unique strings
+uniqueNames = unique(str);
+
+for uniqueName = uniqueNames.'
+    % Find indexes of the current unique string
+    mask = ismember(str, uniqueName);
+
+    % If the unique string is duplicated
+    if sum(mask) > 1
+        % Add an ID behind all duplications of the unique string
+        newUniqueString = str(mask);
+        nDuplicates = numel(str(mask));
+        newUniqueString = ...
+            newUniqueString + "_" + string(num2str((1:nDuplicates).'));
+        str(mask) = newUniqueString;
+
+    end
 
 end
 
