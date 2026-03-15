@@ -45,13 +45,10 @@ end
 if any(isnan(S.Z))
     % If yes, autocorrelation fails
     error("Cannot compute autocorrelation " ...
-          + "due to presence of non-measured points");
+        + "due to presence of non-measured points");
     
 else
     % Else, compute autocorrelation
-    
-    % Determine number of points in Studiable3D instance
-    totalPoints = S.Ny .* S.Nx;
     
     % Go to frequency domain
     S.Z = fft2(S.Z);
@@ -69,6 +66,6 @@ else
     S.Z = real(S.Z);
     
     % Normalize
-    S.Z = S.Z ./ totalPoints;
+    S.Z = S.Z ./ max(S.Z, [], "all");
     
 end
