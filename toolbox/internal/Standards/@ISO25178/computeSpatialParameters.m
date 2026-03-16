@@ -13,8 +13,10 @@ function parameters = computeSpatialParameters(S, s)
 %
 % Input arguments
 %
-%     S             Studiable3D instance (Studiable3D)
-%     s             double (0 < value  < 1, default = 0.2)
+%     S             Studiable3D
+%     s             double       Threshold for central blob detection in
+%                                the autocorrelated map (0 < value < 1)
+%                                {0.2} as defined in ISO 25 178-2 standard
 %
 % Parameter name/value pairs   {default}
 % 
@@ -55,56 +57,90 @@ else
     % Autocorrelate the Z-field of the Surface instance
     S = S.autocorrelate();
     
-    % Compute binary mask over threshold s
-    % Note: s is an absolute value, not a percentage of maximum value of
-    % S.Z, according to ISO25178-2 standard
-    mask = S.Z >= s;
+    % Get the coordinates of the center of the map
+    centerY = (S.Ny + 1) ./ 2;
+    centerX = (S.Nx + 1) ./ 2;
 
-    % Determine binary mask size
-    maskSize = size(mask);
+    % Define a centered grid
+    [x, y] = meshgrid((1:S.Nx) - centerX, (1:S.Ny) - centerY);
 
-    % Adapt positions to the center of map
-    middlePixelPosition = maskSize ./ 2;
-    rowCentralBlob = round(middlePixelPosition(1));
-    columnCentralBlob = round(middlePixelPosition(2));
+    % Scale the centered grid with lateral resolutions
+    X = x .* S.dx;
+    Y = y .* S.dy;
 
-    % Define connectivity for morphological operations
-    connectivity = 8;
+    % Compute distance of each element to the center of the grid,
+    R = sqrt(X .^ 2 + Y .^ 2);
+    
+    % Define number of angles to explore in the central blob
+    nAngles = 360;
 
-    % Keep only the central blob
-    mask = bwselect(mask, columnCentralBlob, rowCentralBlob, connectivity);
+    % Define number of points along the dimension with highest number of
+    % points
+    nR = max(S.Ny, S.Nx);
+
+    % Define angles to test in the central blob
+    angles = linspace(-pi, pi, nAngles);
+
+    % Create a polar grid
+    rLinear = linspace(0, max(R, [], "all"), nR);
+    [thetaGrid, rGrid] = meshgrid(angles, rLinear);
     
-    % Find perimeter of binary mask
-    mask = bwperim(mask, connectivity);
+    % Interpolate the centered grid into the polar grid
+    ACFPolar = interp2(X, Y, S.Z, ...
+                    rGrid .* cos(thetaGrid), rGrid .* sin(thetaGrid), ...
+                    "linear");
     
-    % Find position of true values
-    [row, column] = find(mask);
+    % Apply threshold to keep values below threshold
+    below = ACFPolar <= s;
     
-    % Adapt positions to the center of map
-    mapMiddlePosition = (maskSize ./ 2) + 0.5;
-    row = row - mapMiddlePosition(1);
-    column = column - mapMiddlePosition(2);
+    % Preallocate array to store minimum radius, i.e., potential Sal values
+    SalDirectional = nan(1, nAngles);
     
-    % Compute perimeter distance to the center of the map
-    distPerim = sqrt((row .* S.dy).^2 + (column .* S.dx).^2);
+    % Loop through defined angles
+    for k = 1:nAngles
+        % Find the index of the first point below threshold for the current
+        % angle
+        idx = find(below(:,k), 1, "first");
+
+        if ~isempty(idx) && idx > 1
+            % If not empty and index higher than one, retrieve values for
+            % the current point and the previous one
+            r1 = rLinear(idx - 1);
+            r2 = rLinear(idx);
+            z1 = ACFPolar(idx - 1, k);
+            z2 = ACFPolar(idx, k);
+
+            if z2 ~= z1
+                % If Z1 and Z2 values are different, find interpolated
+                % value of rLinear
+                SalDirectional(k) = r1 ...
+                    + (s - z1) .* (r2 - r1) ./ (z2 - z1);
+
+            else
+                % Else, keep the current value of rLinear as the current
+                % and previous values are equal
+                SalDirectional(k) = r1;
+
+            end
+
+        end
+
+    end
     
-    % Determine shortest distance, i.e., Sal roughness parameter
-    parameters.Sal = min(distPerim);
-    
+    % Compute Sal and Str
+    parameters.Sal = min(SalDirectional, [], "omitnan");
+    parameters.Str = parameters.Sal ./ max(SalDirectional, [], "omitnan");
+
     % If Sal is empty, replace value with NaN
     if isempty(parameters.Sal)
         parameters.Sal = NaN;
     
     end
     
-    % Compute shortest distance over largest distance, i.e., Str roughness
-    % parameter
-    parameters.Str = parameters.Sal ./ max(distPerim);
-    
     % If Str is empty, replace value with NaN
     if isempty(parameters.Str)
         parameters.Str = NaN;
-    
+
     end
 
 end
