@@ -21,7 +21,7 @@ function parameters = computeHybridParameters(S)
 %  
 % Output
 %
-%     parameters  Structure
+%     parameters  structure
 %
 % Example 1
 %
@@ -50,15 +50,52 @@ if isnan(S.Z)
 
 else
     % If no, do calculations
-    % Compute gradients
-    [Gdx, Gdy] = gradient(S.Z, S.dy, S.dx);
+    % For Sdq and Sdr, MountainsMap computes local triangles to determine
+    % the local slopes of the surface
 
-    % Compute Sdq
-    parameters.Sdq = sqrt(sqrt(mean(Gdx .^ 2 + Gdy .^ 2, ...
-                     'all', 'omitnan')));
+    % Extract height values, excluding border points
+    Z1 = S.Z(1:end - 1,1:end - 1);
+    Z2 = S.Z(1:end - 1,2:end);
+    Z3 = S.Z(2:end,1:end - 1);
+    Z4 = S.Z(2:end,2:end);
 
-    % Compute Sdr
-    parameters.Sdr = 100 * mean(sqrt(1 + Gdx .^ 2 + Gdy .^ 2) - 1, ...
-                           'all', 'omitnan');
+    % Compute slopes for first triangle % pentes triangle 1
+    dzdx1 = (Z2 - Z1) ./ S.dx;
+    dzdy1 = (Z3 - Z1) ./ S.dy;
     
+    % Compute slopes for second triangle
+    dzdx2 = (Z4 - Z3) ./ S.dx;
+    dzdy2 = (Z4 - Z2) ./ S.dy;
+    
+    % Compute gradients based on triangles
+    g1 = sqrt(dzdx1 .^ 2 + dzdy1 .^ 2);
+    g2 = sqrt(dzdx2 .^ 2 + dzdy2 .^ 2);
+    
+    % Compute Sdq
+    parameters.Sdq = sqrt(mean([g1(:).^2 ; g2(:).^2]));
+
+    % Define resolutions to compute area of local triangles
+    v1x = S.dx;
+    v1y = 0;
+    v2x = 0; 
+    v2y = S.dy;
+    
+    % Area of each local triangle is computed
+    A1 = 0.5 .* sqrt((v1y .* (Z3 - Z1) - (Z2 - Z1) .* v2y) .^ 2 + ...
+                    ((Z2 - Z1) .* v2x - v1x .* (Z3 - Z1)) .^ 2 + ...
+                    (v1x * v2y - v1y * v2x) .^ 2);
+    
+    A2 = 0.5 .* sqrt((v1y .* (Z3 - Z4) - (Z2 - Z4) .* v2y) .^2 + ...
+                    ((Z2 - Z4) .* v2x - v1x .* (Z3 - Z4)).^2 + ...
+                    (v1x * v2y - v1y * v2x) .^ 2);
+    
+    % Compute surface area by adding the area of all local triangles
+    areaReal = sum(A1 + A2, "all");
+    
+    % Compute surface projected area
+    areaProjected = (S.Nx - 1) .* S.dx .* (S.Ny - 1) .* S.dy;
+    
+    % Compute Sdr
+    parameters.Sdr = (areaReal ./ areaProjected - 1) .* 100;
+
 end
