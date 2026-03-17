@@ -121,7 +121,7 @@ while true
     resultTable = table;
 
     % Parallel loop on the file list of the current batch
-    for ii = batchBegin:batchEnd
+    parfor ii = batchBegin:batchEnd
         % Get current filename
         file = FS.files(ii);
 
