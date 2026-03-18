@@ -3,11 +3,11 @@ function [SLP, SHP] = gaussianFilter(S, scales, options)
 %
 % Syntax
 %
-%     [SLP, SHP] = S.gaussianFilter(scales)
+%     [SLP, SHP] = S.filterGaussian(scales)
 %
 % Description
 %
-%     gaussianFilter applies a gaussian filter to a Studiable3D instance.
+%     filterGaussian applies a gaussian filter to a Studiable3D instance.
 %     Multiple scales, i.e., cut-offs can be used. In that case, a Series
 %     instance is returned.
 %
@@ -81,7 +81,8 @@ scales = S.validateScale(scales);
 lowestResolution = min([S.dx, S.dy]);
 
 % Convert resolution in kernel sizes 
-kernelSizes = round(scales ./ lowestResolution ./ 2);
+% kernelSizes = round(scales ./ lowestResolution ./ 2);
+kernelSizes = round(scales ./ lowestResolution);
 
 for ii = 1:numel(kernelSizes)
     % If kernel size is even, add 1 so that kernel size is odd
@@ -111,18 +112,8 @@ end
 
 % Loop through scales
 for ii = 1:nScales
-    % Get kernel size
-    kernelSize = kernelSizes(ii);
-
-    % Compute standard deviation for the kernel
-    sigma = (kernelSize - 1) / 6;
-
-    % Create temporary Surface instances
-    SLPtemp = S;
-    SHPtemp = S;
-
-    % Apply gaussian filter and get low-pass filtered data
-    SLPtemp.Z = imgaussfilt(S.Z, sigma, 'FilterSize', kernelSize);
+    % Compute the low-pass filtered Studiable3D instance
+    SLPtemp = filterGaussianISO16610(S, scales(ii));
 
     % Add prefix and suffix to Studiable3D instance File property
     % A scaling factor is applied to the scale to allowed scales smaller
@@ -145,7 +136,7 @@ for ii = 1:nScales
     if nargout > 1 || options.collectOutput
         % Compute high-pass filtered data is second output is asked or
         % collectOuput options is true
-        SHPtemp = SHPtemp - SLPtemp;
+        SHPtemp = S - SLPtemp;
 
         % Add prefix and suffix to Surface instance File property
         SHPtemp.File = "gaussian_" + SHPtemp.File + "_HP_" + scaleString;
@@ -179,3 +170,27 @@ if options.collectOutput
 
 end
 
+end
+
+%% Helper function
+function S = filterGaussianISO16610(S, cutoff)
+% Compute a Studiable3D instance filtered by a gaussian filter according to
+% ISO 16610-61 standard
+    
+% Compute spatial sigma, i.e., sigma in µm
+alpha = sqrt(log(2) ./ pi);
+sigmaSpatial = (alpha .* cutoff) / sqrt(2 .* pi); 
+
+% Convert spatial sigma in pixels
+sigma = sigmaSpatial ./ [S.dy, S.dx];
+
+% Define the gaussian filter size depending on sigma
+filterSize = 2 .* ceil(3 .* sigma) + 1;
+
+% Compute the filtered Studiable3D instance, i.e., low-pass filtered
+% Surface
+S.Z = imgaussfilt(S.Z, sigma, ...
+                  "FilterSize", filterSize, ...
+                  "Padding", "symmetric");
+
+end
