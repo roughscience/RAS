@@ -109,7 +109,7 @@ classdef Series
         T = toTensor(SE)
 
         %% Metrology
-        S = computeUncertainties(SE)
+        S = uncertainties(SE)
         
     end
 

@@ -1,14 +1,14 @@
-function S = computeUncertainties(SE)
-% computeUncertainties - Compute uncertainty map of all Studiable instances
+function S = uncertainties(SE)
+% uncertainties - Compute uncertainty map of all Studiable instances
 % in a Series instance
 %
 % Syntax
 %
-%     S = SE.computeUncertainties()
+%     S = SE.uncertainties()
 %
 % Description
 %
-%     computeUncertainties computes the uncertainties map from data of all
+%     uncertainties computes the uncertainties map from data of all
 %     Studiable instances from a Series instance and store the
 %     uncertainties map into an instance of the same class than all
 %     Studiable instances.
@@ -35,7 +35,7 @@ function S = computeUncertainties(SE)
 %     S2.Z = rand(512);
 %     SE = Series(S);
 %     SE = SE.push(S2);
-%     uncertaintymap = SE.computeUncertainties();
+%     uncertaintymap = SE.uncertainties();
 %
 % See also: Series
 %
