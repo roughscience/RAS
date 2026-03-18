@@ -1,14 +1,14 @@
-function RA = computeRelevancy(RA, options)
-% computeRelevancy - Determine parameter relevancy of a RelevancyAnalyzer
-% instance
+function RA = rankRelevancy(RA, options)
+% rankRelevancy - Determine parameter relevancy of a RelevancyAnalyzer
+% instance and rank according to relevancy indicator
 %
 % Syntax
 %
-%     RA = RA.computeRelevancy()
+%     RA = RA.rankRelevancy()
 %
 % Description
 %
-%     computeRelevancy computes the parameter relevancy from the variables
+%     rankRelevancy computes the parameter relevancy from the variables
 %     in the bootstrapped table property of a RelevancyAnalyzer instance
 %     and ranks relevancy.
 %
@@ -34,7 +34,7 @@ function RA = computeRelevancy(RA, options)
 %     RA.bootstrapNumber = 1000;
 %     RA.class = "brightness";
 %     RA.groupingVariables = ["filter"; "scale"];
-%     RA = RA.computeRelevancy();
+%     RA = RA.rankRelevancy();
 %     relevancy = RA.relevancyTable;
 %
 % Example 2
@@ -44,7 +44,7 @@ function RA = computeRelevancy(RA, options)
 %                            bootstrapNumber = 1000, ...
 %                            class = "brightness", ...
 %                            groupingVariables = ["filter"; "scale"]);
-%     RA = RA.computeRelevancy();
+%     RA = RA.rankRelevancy();
 %     relevancy = RA.relevancyTable;
 %
 % See also: RelevancyAnalyzer, bootstrap, run

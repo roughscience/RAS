@@ -126,7 +126,7 @@ classdef RelevancyAnalyzer
 
         %% Process methods
         RA = bootstrap(RA)
-        RA = computeRelevancy(RA, options)
+        RA = rankRelevancy(RA, options)
         RA = run(RA, options)
 
     end
