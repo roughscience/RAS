@@ -1,15 +1,15 @@
-function results = computeRoughnessParameters(S, parameters)
-% computeRoughnessParameters - Compute roughness parameters of a Surface
-% instance
+function results = fieldParameters(S, parameters)
+% fieldParameters - Compute field parameters of a Surface instance, such as
+% Sa, Sq, Sdr, Sdq, Sal, Vmc
 %
 % Syntax
 %
-%     results = S.computeRoughnessParameters()
+%     results = S.fieldParameters()
 %
 % Description
 %
-%     computeRoughnessParameters computes roughness parameters according
-%     to ISO 25 178-2 standard and stores results in a table.
+%     fieldParameters computes roughness parameters according to
+%     ISO 25 178-2 standard and stores results in a table.
 %
 % Input arguments
 %
@@ -35,7 +35,12 @@ function results = computeRoughnessParameters(S, parameters)
 % Example 1
 %
 %     % Compute roughness parameters
-%     result = S.computeRoughnessParameters();
+%     result = S.fieldParameters();
+%
+% Example 2
+%
+%     % Compute roughness parameters for a given subset of parameters
+%     result = S.fieldParameters(["Sa", "hybrid", "Sal"]);
 %
 % See also: Surface
 %

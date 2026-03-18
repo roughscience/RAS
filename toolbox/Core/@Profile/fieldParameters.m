@@ -1,14 +1,14 @@
-function results = computeRoughnessParameters(P, parameters)
-% computeRoughnessParameters - Compute roughness parameters of a Profile
-% instance
+function results = fieldParameters(P, parameters)
+% fieldParameters - Compute field parameters of a Profile instance, such as
+% Ra, Rq, Rt
 %
 % Syntax
 %
-%     results = P.computeRoughnessParameters()
+%     results = P.fieldParameters()
 %
 % Description
 %
-%     computeRoughnessParameters computes roughness parameters according to
+%     fieldParameters computes roughness parameters according to
 %     ISO 21 920-2 and stores results in a table.
 %
 % Input arguments
@@ -34,7 +34,13 @@ function results = computeRoughnessParameters(P, parameters)
 % Example 1
 %
 %     % Compute roughness parameters
-%     result = P.computeRoughnessParameters();
+%     result = P.fieldParameters();
+%
+%
+% Example 2
+%
+%     % Compute roughness parameters for a given subset of parameters
+%     result = P.fieldParameters(["Ra", "hybrid", "Rt"]);
 %
 % See also: Profile
 %
