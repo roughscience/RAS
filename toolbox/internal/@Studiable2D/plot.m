@@ -19,7 +19,7 @@ function h = plot(P)
 %  
 % Output
 %
-%     h     Plot handle
+%     h     plot_handle
 %
 % Example 1
 %
@@ -51,7 +51,7 @@ xx = (0:P.Nx - 1) .* P.dx;
 h = line(xx, P.Z);
 
 % Set line width
-h.LineWidth = 1.5;
+h.LineWidth = 1.0;
 
 % Set axes labels
 xlabel(P.Xunit);
