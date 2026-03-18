@@ -1,5 +1,6 @@
-function [SLP, SHP] = gaussianFilter(S, scales, options)
-% gaussianFilter - Apply gaussian filtering to Studiable3D instance
+function [SLP, SHP] = filterGaussian(S, scales, options)
+% filterGaussian - Apply gaussian filtering on a Studiable3D instance
+% according to ISO 16610-61 standard
 %
 % Syntax
 %
@@ -7,7 +8,7 @@ function [SLP, SHP] = gaussianFilter(S, scales, options)
 %
 % Description
 %
-%     filterGaussian applies a gaussian filter to a Studiable3D instance.
+%     filterGaussian applies a gaussian filter on a Studiable3D instance.
 %     Multiple scales, i.e., cut-offs can be used. In that case, a Series
 %     instance is returned.
 %

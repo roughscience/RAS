@@ -63,7 +63,7 @@ classdef (Abstract) Studiable3D < Studiable
         S = fill(S)
         S = resample(S, targetSize)
         [S, Sform, formCoeff] = removeForm(S, order)
-        [SLP, SHP] = gaussianFilter(S, scales, options)
+        [SLP, SHP] = filterGaussian(S, scales, options)
         Soutput = computePatchwork(S, scales, options)
         S = autocorrelate(S)
 
