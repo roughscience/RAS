@@ -1,13 +1,13 @@
-function Soutput = computePatchwork(S, scales, options)
-% computePatchwork - Apply gaussian filtering to Studiable3D instance
+function Soutput = patchwork(S, scales, options)
+% patchwork - Apply the Patchwork method on a Studiable3D instance
 %
 % Syntax
 %
-%     Soutput = S.computePatchwork(scales, options)
+%     Soutput = S.patchwork(scales, options)
 %
 % Description
 %
-%     computePatchwork creates a patchwork Studiable3D instance.
+%     patchwork creates a patchwork Studiable3D instance.
 %     Multiple scales, i.e., cut-offs can be used. In that case, a Series
 %     instance is returned.
 %
@@ -25,11 +25,13 @@ function Soutput = computePatchwork(S, scales, options)
 %     keepDimension       logical If true, the return Studiable3D instance
 %                                 will be the same size as the input
 %                                 Studiable3D instance
+%                                 {true}
 %     stringScalingFactor double  Scaling factor for the scale string added
 %                                 to the File properties of the Studiable3D
 %                                 instance. Useful when working with scales
 %                                 smaller that Studiable3D instance lateral
 %                                 resolutions (dx, dy)
+%                                 {1}
 %  
 % Output
 %
@@ -39,12 +41,12 @@ function Soutput = computePatchwork(S, scales, options)
 % Example 1
 %
 %     % Compute patchwork at scale 100 µm
-%     S = S.computePatchwork(100);
+%     S = S.patchwork(100);
 %
 % Example 2
 %
 %     % Compute patchwork at scale 100 µm, 200 µm and 500 µm
-%     Soutput = S.computePatchwork([100 200 500]);
+%     Soutput = S.patchwork([100 200 500]);
 %
 % See also: Studiable3D, Surface, Series
 %
@@ -61,7 +63,7 @@ arguments
     options.method string ...
         {mustBeMember(options.method, ["linear", "cubic", "spline"])} ...
         = "linear"
-    options.keepDimension logical = false
+    options.keepDimension logical = true
     options.stringScalingFactor double ...
         {mustBeNonnegative, ...
         mustBeGreaterThan(options.stringScalingFactor, 0)} = 1
@@ -110,9 +112,11 @@ for ii = 1:nScales
     interpolatedZ = interp2(Xgrid, Ygrid, S.Z, ...
         Xscaled, Yscaled, options.method);
 
-    % If output Studiable3D should be of the same dimension as original
+    % If true, output Studiable3D instance should be of the same dimension
+    % as the original Studiable instance
     if options.keepDimension
-        % Interpolate data to create a patchwork at original dimensions
+        % Interpolate data to create a patchwork at original Studiable3D
+        % dimensions
         interpolatedZ = interp2(Xscaled, Yscaled, interpolatedZ, ...
                                 Xgrid, Ygrid, "linear");
 
@@ -132,7 +136,7 @@ for ii = 1:nScales
     % A scaling factor is applied to the scale to allowed scales smaller
     % than unit, e.g., nm scale with µm units
     scaleString = round(scales(ii) .* options.stringScalingFactor);
-    scaleString = string(pad(num2str(scaleString), 9, 'left', '0'));
+    scaleString = string(pad(num2str(scaleString), 9, "left", "0"));
     Stemp.File = "patchwork_" + S.File + "_" + scaleString;
 
     if nScales > 1

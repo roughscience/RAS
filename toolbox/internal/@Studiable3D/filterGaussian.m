@@ -46,14 +46,14 @@ function [SLP, SHP] = filterGaussian(S, scales, options)
 % Example 1
 %
 %     % Apply gaussian filter at scale 100 µm
-%     SLP = S.gaussianFilter(100);
+%     SLP = S.filterGaussian(100);
 %
 % Example 2
 %
 %     % Apply gaussian filter at scales 100, 200 and 500 µm
 %     % SLP are the low-pass filtered data while SHP are high-pass filtered
 %     data
-%     [SLP, SHP] = S.gaussianFilter([100 200 500]);
+%     [SLP, SHP] = S.filterGaussian([100 200 500]);
 %
 % See also: Studiable3D, Surface, Series
 %
@@ -120,7 +120,7 @@ for ii = 1:nScales
     % A scaling factor is applied to the scale to allowed scales smaller
     % than unit, e.g., nm scale with µm units
     scaleString = round(scales(ii) .* options.stringScalingFactor);
-    scaleString = string(pad(num2str(scaleString), 9, 'left', '0'));
+    scaleString = string(pad(num2str(scaleString), 9, "left", "0"));
     SLPtemp.File = "gaussian_" + SLPtemp.File + "_LP_" + scaleString;
     
     if nScales > 1
