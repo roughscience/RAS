@@ -1,15 +1,15 @@
-function parameters = computeSpatialParameters(S, s)
-% computeSpatialParameters - Compute spatial parameters of a Studiable3D
+function parameters = spatialParameters(S, s)
+% spatialParameters - Compute spatial parameters of a Studiable3D
 % instance
 %
 % Syntax
 %
-%     parameters = ISO25178.spatialparameters(S, s)
+%     parameters = ISO25178.spatialParameters(S, s)
 %
 % Description
 %
-%     computeSpatialParameters computes roughness spatial parameters
-%     according to ISO 25 178-2 and stores results in a structure.
+%     spatialParameters computes roughness spatial parameters according to
+%     ISO 25 178-2 and stores results in a structure.
 %
 % Input arguments
 %
@@ -29,9 +29,9 @@ function parameters = computeSpatialParameters(S, s)
 % Example 1
 %
 %     % Compute roughness spatial parameters
-%     result = ISO25178.computeSpatialParameters(S);
+%     result = ISO25178.spatialParameters(S);
 %
-% See also: ISO25178, Surface, computeRoughnessParameters
+% See also: ISO25178, Surface, fieldParameters
 %
 % References: 
 %

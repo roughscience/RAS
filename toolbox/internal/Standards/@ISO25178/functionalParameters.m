@@ -1,21 +1,21 @@
-function parameters = computeFunctionalParameters(AFC, p, q)
-% computeFunctionalParameters - Compute functional parameters of a
+function parameters = functionalParameters(AFC, p, q)
+% functionalParameters - Compute functional parameters of a
 % Studiable3D instance
 %
 % Syntax
 %
-%     parameters = ISO25178.computeFunctionalParameters(AFC, p, q)
+%     parameters = ISO25178.functionalParameters(AFC, p, q)
 %
 % Description
 %
-%     computeFunctionalParameters computes roughness functional parameters
+%     functionalParameters computes roughness functional parameters
 %     according to ISO 25 178-2 and stores results in a structure.
 %
-% Input arguments
+% Input arguments {default}
 %
 %     S             Studiable3D or AbbotFirestoneCurve
-%     p             double (default = 10)
-%     q             double (default = 80)
+%     p             double {10}
+%     q             double {80}
 %
 % Parameter name/value pairs   {default}
 % 
@@ -28,9 +28,9 @@ function parameters = computeFunctionalParameters(AFC, p, q)
 % Example 1
 %
 %     % Compute roughness functional parameters
-%     result = ISO25178.computeFunctionalParameters(S);
+%     result = ISO25178.functionalParameters(S);
 %
-% See also: ISO25178, Surface, computeRoughnessParameters
+% See also: ISO25178, Surface, fieldParameters
 %
 % References: 
 %

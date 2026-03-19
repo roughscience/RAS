@@ -1,15 +1,15 @@
-function parameters = computeHybridParameters(S)
-% computeHybridParameters - Compute hybrid parameters of a Studiable3D
+function parameters = hybridParameters(S)
+% hybridParameters - Compute hybrid parameters of a Studiable3D
 % instance
 %
 % Syntax
 %
-%     parameters = ISO25178.computeHybridParameters(S)
+%     parameters = ISO25178.hybridParameters(S)
 %
 % Description
 %
-%     computeHybridParameters computes roughness hybrid parameters
-%     according to ISO 25 178-2 and stores results in a structure.
+%     hybridParameters computes roughness hybrid parameters according to
+%     ISO 25 178-2 and stores results in a structure.
 %
 % Input arguments
 %
@@ -26,9 +26,9 @@ function parameters = computeHybridParameters(S)
 % Example 1
 %
 %     % Compute roughness hybrid parameters
-%     result = ISO25178.computeHybridParameters(S);
+%     result = ISO25178.hybridParameters(S);
 %
-% See also: ISO25178, Surface, computeRoughnessParameters
+% See also: ISO25178, Surface, fieldParameters
 %
 % References: 
 %
