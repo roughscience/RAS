@@ -14,7 +14,7 @@ function sections = getSections(P, options)
 % Input arguments
 %
 %     P                         Studiable2D
-%     evaluationSectionNumber   double (integer, default = 5)
+%     evaluationSectionNumber   double (integer), default = 5)
 %
 % Parameter name/value pairs   {default}
 % 
@@ -27,9 +27,9 @@ function sections = getSections(P, options)
 % Example 1
 %
 %     % Compute roughness height parameters
-%     result = ISO21920.getSections(P, 5);
+%     result = ISO21920.getSections(P, evaluationSectionNumber = 5);
 %
-% See also: ISO21920, Profile, computeRoughnessParameters
+% See also: ISO21920, Profile, fieldParameters
 %
 % References: 
 %

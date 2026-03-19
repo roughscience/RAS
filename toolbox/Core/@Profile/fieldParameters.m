@@ -67,60 +67,60 @@ results = table;
 if any(ismember(parameters, ["all"; "height"; "ra"; "rp"; "rpt"; "rv"; ...
                              "rvt"; "rzx"; "rz"; "rt"; "rq"; "rsk"; ...
                              "rku"]))
-    heightParameters = ISO21920.computeHeightParameters(P);
+    heightParametersValues = ISO21920.heightParameters(P);
 
     if any(ismember(parameters, ["all"; "height"; "ra"]))
-        results.Ra = heightParameters.Ra;
+        results.Ra = heightParametersValues.Ra;
 
     end
 
     if any(ismember(parameters, ["all"; "height"; "rp"]))
-        results.Rp = heightParameters.Rp;
+        results.Rp = heightParametersValues.Rp;
 
     end
     
     if any(ismember(parameters, ["all"; "height"; "rpt"]))
-        results.Rpt = heightParameters.Rpt;
+        results.Rpt = heightParametersValues.Rpt;
 
     end
     
     if any(ismember(parameters, ["all"; "height"; "rv"]))
-        results.Rv = heightParameters.Rv;
+        results.Rv = heightParametersValues.Rv;
 
     end
     
     if any(ismember(parameters, ["all"; "height"; "rvt"]))
-        results.Rvt = heightParameters.Rvt;
+        results.Rvt = heightParametersValues.Rvt;
 
     end
     
     if any(ismember(parameters, ["all"; "height"; "rzx"]))
-        results.Rzx = heightParameters.Rzx;
+        results.Rzx = heightParametersValues.Rzx;
 
     end
     
     if any(ismember(parameters, ["all"; "height"; "rz"]))
-        results.Rz = heightParameters.Rz;
+        results.Rz = heightParametersValues.Rz;
 
     end
     
     if any(ismember(parameters, ["all"; "height"; "rt"]))
-        results.Rt = heightParameters.Rt;
+        results.Rt = heightParametersValues.Rt;
 
     end
     
     if any(ismember(parameters, ["all"; "height"; "rq"]))
-        results.Rq = heightParameters.Rq;
+        results.Rq = heightParametersValues.Rq;
 
     end
     
     if any(ismember(parameters, ["all"; "height"; "rsk"]))
-        results.Rsk = heightParameters.Rsk;
+        results.Rsk = heightParametersValues.Rsk;
 
     end
     
     if any(ismember(parameters, ["all"; "height"; "rku"]))
-        results.Rku = heightParameters.Rku;
+        results.Rku = heightParametersValues.Rku;
 
     end
     
@@ -129,30 +129,30 @@ end
 % Compute hybrid parameters
 if any(ismember(parameters, ["all"; "hybrid"; "rdq"; "rda"; "rdt"; ...
                              "rdl"; "rdr"]))
-    hybridParameters = ISO21920.computeHybridParameters(P);
+    hybridParametersValues = ISO21920.hybridParameters(P);
 
     if any(ismember(parameters, ["all"; "hybrid"; "rdq"]))
-        results.Rdq = hybridParameters.Rdq;
+        results.Rdq = hybridParametersValues.Rdq;
 
     end
 
     if any(ismember(parameters, ["all"; "hybrid"; "rda"]))
-        results.Rda = hybridParameters.Rda;
+        results.Rda = hybridParametersValues.Rda;
 
     end
 
     if any(ismember(parameters, ["all"; "hybrid"; "rdt"]))
-        results.Rdt = hybridParameters.Rdt;
+        results.Rdt = hybridParametersValues.Rdt;
 
     end
 
     if any(ismember(parameters, ["all"; "hybrid"; "rdl"]))
-        results.Rdl = hybridParameters.Rdl;
+        results.Rdl = hybridParametersValues.Rdl;
 
     end
 
     if any(ismember(parameters, ["all"; "hybrid"; "rdr"]))
-        results.Rdr = hybridParameters.Rdr;
+        results.Rdr = hybridParametersValues.Rdr;
 
     end
 

@@ -1,15 +1,15 @@
-function parameters = computeHybridParameters(P)
-% computeHybridParameters - Compute hybrid parameters of a Studiable2D
+function parameters = hybridParameters(P)
+% hybridParameters - Compute hybrid parameters of a Studiable2D
 % instance
 %
 % Syntax
 %
-%     parameters = ISO21920.computeHybridParameters(P)
+%     parameters = ISO21920.hybridParameters(P)
 %
 % Description
 %
-%     computeHybridParameters computes roughness hybrid parameters
-%     according to ISO 21 920-2 and stores results in a structure.
+%     hybridParameters computes roughness hybrid parameters according to
+%     ISO 21 920-2 and stores results in a structure.
 %
 % Input arguments
 %
@@ -26,9 +26,9 @@ function parameters = computeHybridParameters(P)
 % Example 1
 %
 %     % Compute roughness hybrid parameters
-%     result = ISO21920.computeHybridParameters(P);
+%     result = ISO21920.hybridParameters(P);
 %
-% See also: ISO21920, Profile, computeRoughnessParameters
+% See also: ISO21920, Profile, fieldParameters
 %
 % References: 
 %
