@@ -17,7 +17,23 @@ classdef Mountains
 %
 % Parameter name/value pairs   {default}
 % 
-%     version   string      Version number of the Mountains software
+%     version       string      Version number of the Mountains software
+%                               ["7.4", "8.0", "8.1", "8.2", "9", "10", ...
+%                               "11"]
+%                               {"11"}
+%     target        string      Location method where output files are
+%                               written ["current", "template"]
+%                               If "current", outputs are stored in the
+%                               current directory
+%                               If "template", outputs are stored in the
+%                               directory of the .mnt template file
+%                               {"current"}
+%     prefix        logical     If true, add a prefix to each output based
+%                               on the template .mnt file name
+%                               {true}
+%     nProcesses    double      Number of MountainsMap instance to run in
+%                               parallel (integer)
+%                               {1}
 %  
 % Output
 %
@@ -68,11 +84,18 @@ classdef Mountains
         function MNT = Mountains(options)
             % Create a Mountains instance
             arguments
-                options.Version = "11"
+                options.version = "11"
+                options.target = "current"
+                options.prefix = true
+                options.nProcesses = 1
 
             end
 
-            MNT.version = options.Version;
+            % Set properties of the Mountains instance
+            MNT.version = options.version;
+            MNT.target = options.target;
+            MNT.prefix = options.prefix;
+            MNT.nProcesses = options.nProcesses;
 
         end
 
