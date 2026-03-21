@@ -45,7 +45,7 @@ arguments
 end
 
 % Determine section length
-sectionLength = round(P.Nx / 5);
+sectionLength = floor(P.Nx / 5);
 
 % Preallocate cell
 sections = cell(options.evaluationSectionNumber, 1);
