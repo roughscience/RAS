@@ -69,46 +69,6 @@ if any(ismember(parameters, ["all"; "height"; "ra"; "rp"; "rpt"; "rv"; ...
                              "rku"]))
     heightParametersValues = ISO21920.heightParameters(P);
 
-    if any(ismember(parameters, ["all"; "height"; "ra"]))
-        results.Ra = heightParametersValues.Ra;
-
-    end
-
-    if any(ismember(parameters, ["all"; "height"; "rp"]))
-        results.Rp = heightParametersValues.Rp;
-
-    end
-    
-    if any(ismember(parameters, ["all"; "height"; "rpt"]))
-        results.Rpt = heightParametersValues.Rpt;
-
-    end
-    
-    if any(ismember(parameters, ["all"; "height"; "rv"]))
-        results.Rv = heightParametersValues.Rv;
-
-    end
-    
-    if any(ismember(parameters, ["all"; "height"; "rvt"]))
-        results.Rvt = heightParametersValues.Rvt;
-
-    end
-    
-    if any(ismember(parameters, ["all"; "height"; "rzx"]))
-        results.Rzx = heightParametersValues.Rzx;
-
-    end
-    
-    if any(ismember(parameters, ["all"; "height"; "rz"]))
-        results.Rz = heightParametersValues.Rz;
-
-    end
-    
-    if any(ismember(parameters, ["all"; "height"; "rt"]))
-        results.Rt = heightParametersValues.Rt;
-
-    end
-    
     if any(ismember(parameters, ["all"; "height"; "rq"]))
         results.Rq = heightParametersValues.Rq;
 
@@ -121,6 +81,47 @@ if any(ismember(parameters, ["all"; "height"; "ra"; "rp"; "rpt"; "rv"; ...
     
     if any(ismember(parameters, ["all"; "height"; "rku"]))
         results.Rku = heightParametersValues.Rku;
+
+    end
+
+    if any(ismember(parameters, ["all"; "height"; "rt"]))
+        results.Rt = heightParametersValues.Rt;
+
+    end
+
+    if any(ismember(parameters, ["all"; "height"; "rpt"]))
+        results.Rpt = heightParametersValues.Rpt;
+
+    end
+
+    if any(ismember(parameters, ["all"; "height"; "rp"]))
+        results.Rp = heightParametersValues.Rp;
+
+    end
+
+
+    if any(ismember(parameters, ["all"; "height"; "rvt"]))
+        results.Rvt = heightParametersValues.Rvt;
+
+    end
+
+    if any(ismember(parameters, ["all"; "height"; "rv"]))
+        results.Rv = heightParametersValues.Rv;
+
+    end
+
+    if any(ismember(parameters, ["all"; "height"; "rzx"]))
+        results.Rzx = heightParametersValues.Rzx;
+
+    end
+    
+    if any(ismember(parameters, ["all"; "height"; "rz"]))
+        results.Rz = heightParametersValues.Rz;
+
+    end
+
+    if any(ismember(parameters, ["all"; "height"; "ra"]))
+        results.Ra = heightParametersValues.Ra;
 
     end
     
