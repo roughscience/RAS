@@ -46,9 +46,6 @@ end
 % Set reference line to zero
 P = P - mean(P.Z, "omitnan");
 
-% Compute Ra
-parameters.Ra = mean(abs(P.Z - mean(P.Z)), "omitnan");
-
 % Compute Rq
 parameters.Rq = rms(P.Z, "omitnan");
 
@@ -71,6 +68,9 @@ parameters.Rvt = sectionParameters.Rvt;
 parameters.Rv = sectionParameters.Rv;
 parameters.Rzx = sectionParameters.Rzx;
 parameters.Rz = sectionParameters.Rz;
+
+% Compute Ra
+parameters.Ra = mean(abs(P.Z - mean(P.Z)), "omitnan");
 
 end
 
