@@ -42,19 +42,6 @@ arguments
 
 end
 
-% Compute Sa
-parameters.Sa = mean(abs(S.Z - mean(S.Z, "all", "omitnan")), ...
-    "all", "omitnan");
-
-% Compute Sp
-parameters.Sp = abs(max(S.Z, [], "all", "omitnan"));
-
-% Compute Sv
-parameters.Sv = abs(min(S.Z, [], "all", "omitnan"));
-
-% Compute Sz
-parameters.Sz = parameters.Sp + parameters.Sv;
-
 % Determine number of measured points
 nMeasuredPoints = numel(find(~isnan(S.Z)));
 
@@ -69,3 +56,16 @@ parameters.Ssk = sum(S.Z .* S.Z .* S.Z, "all", "omitnan") ...
 % Compute Sku
 parameters.Sku = sum(S.Z .* S.Z .* S.Z .* S.Z, "all", "omitnan") ...
                  ./ (nMeasuredPoints .* parameters.Sq .^ 4);
+
+% Compute Sp
+parameters.Sp = abs(max(S.Z, [], "all", "omitnan"));
+
+% Compute Sv
+parameters.Sv = abs(min(S.Z, [], "all", "omitnan"));
+
+% Compute Sz
+parameters.Sz = parameters.Sp + parameters.Sv;
+
+% Compute Sa
+parameters.Sa = mean(abs(S.Z - mean(S.Z, "all", "omitnan")), ...
+    "all", "omitnan");

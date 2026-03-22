@@ -68,8 +68,18 @@ if any(ismember(parameters, ["all"; "height"; "sa"; "sp"; "sv"; ...
                              "sz"; "sq"; "ssk"; "sku"]))
     heightParametersValues = ISO25178.heightParameters(S);
 
-    if any(ismember(parameters, ["all"; "height"; "sa"]))
-        results.Sa = heightParametersValues.Sa;
+    if any(ismember(parameters, ["all"; "height"; "sq"]))
+        results.Sq = heightParametersValues.Sq;
+
+    end
+
+    if any(ismember(parameters, ["all"; "height"; "ssk"]))
+        results.Ssk = heightParametersValues.Ssk;
+
+    end
+
+    if any(ismember(parameters, ["all"; "height"; "sku"]))
+        results.Sku = heightParametersValues.Sku;
 
     end
 
@@ -88,34 +98,8 @@ if any(ismember(parameters, ["all"; "height"; "sa"; "sp"; "sv"; ...
 
     end
 
-    if any(ismember(parameters, ["all"; "height"; "sq"]))
-        results.Sq = heightParametersValues.Sq;
-
-    end
-
-    if any(ismember(parameters, ["all"; "height"; "ssk"]))
-        results.Ssk = heightParametersValues.Ssk;
-
-    end
-
-    if any(ismember(parameters, ["all"; "height"; "sku"]))
-        results.Sku = heightParametersValues.Sku;
-
-    end
-
-end
-
-% Compute hybrid parameters
-if any(ismember(parameters, ["all"; "hybrid"; "sdq"; "sdr"]))
-    hybridParametersValues = ISO25178.hybridParameters(S);
-
-    if any(ismember(parameters, ["all"; "hybrid"; "sdq"]))
-        results.Sdq = hybridParametersValues.Sdq;
-
-    end
-
-    if any(ismember(parameters, ["all"; "hybrid"; "sdr"]))
-        results.Sdr = hybridParametersValues.Sdr;
+    if any(ismember(parameters, ["all"; "height"; "sa"]))
+        results.Sa = heightParametersValues.Sa;
 
     end
 
@@ -137,17 +121,28 @@ if any(ismember(parameters, ["all"; "spatial"; "sal"; "str"]))
 
 end
 
+% Compute hybrid parameters
+if any(ismember(parameters, ["all"; "hybrid"; "sdq"; "sdr"]))
+    hybridParametersValues = ISO25178.hybridParameters(S);
+
+    if any(ismember(parameters, ["all"; "hybrid"; "sdq"]))
+        results.Sdq = hybridParametersValues.Sdq;
+
+    end
+
+    if any(ismember(parameters, ["all"; "hybrid"; "sdr"]))
+        results.Sdr = hybridParametersValues.Sdr;
+
+    end
+
+end
+
 % Compute functional parameters
 if any(ismember(parameters, ["all"; "functional"; "sk"; "smr"; ...
                              "smr"; "smc"; "sdc"; "smrk1"; ...
                              "smrk2"; "spk"; "svk"; "vmp"; ...
                              "vmc"; "vvv"; "vvc"]))
     functionalParametersValues = ISO25178.functionalParameters(S);
-
-    if any(ismember(parameters, ["all"; "functional"; "sk"]))
-        results.Sk = functionalParametersValues.Sk;
-
-    end
 
     if any(ismember(parameters, ["all"; "functional"; "smr"]))
         results.Smr = functionalParametersValues.Smr;
@@ -164,13 +159,28 @@ if any(ismember(parameters, ["all"; "functional"; "sk"; "smr"; ...
 
     end
 
-    if any(ismember(parameters, ["all"; "functional"; "smrk1"]))
-        results.Smrk1 = functionalParametersValues.Smrk1;
+     if any(ismember(parameters, ["all"; "functional"; "vmp"]))
+        results.Vmp = functionalParametersValues.Vmp;
 
     end
 
-    if any(ismember(parameters, ["all"; "functional"; "smrk2"]))
-        results.Smrk2 = functionalParametersValues.Smrk2;
+    if any(ismember(parameters, ["all"; "functional"; "vmc"]))
+        results.Vmc = functionalParametersValues.Vmc;
+
+    end
+
+    if any(ismember(parameters, ["all"; "functional"; "vvc"]))
+        results.Vvc = functionalParametersValues.Vvc;
+
+    end
+
+    if any(ismember(parameters, ["all"; "functional"; "vvv"]))
+        results.Vvv = functionalParametersValues.Vvv;
+
+    end
+
+    if any(ismember(parameters, ["all"; "functional"; "sk"]))
+        results.Sk = functionalParametersValues.Sk;
 
     end
 
@@ -184,23 +194,13 @@ if any(ismember(parameters, ["all"; "functional"; "sk"; "smr"; ...
 
     end
 
-    if any(ismember(parameters, ["all"; "functional"; "vmp"]))
-        results.Vmp = functionalParametersValues.Vmp;
+    if any(ismember(parameters, ["all"; "functional"; "smrk1"]))
+        results.Smrk1 = functionalParametersValues.Smrk1;
 
     end
 
-    if any(ismember(parameters, ["all"; "functional"; "vmc"]))
-        results.Vmc = functionalParametersValues.Vmc;
-
-    end
-
-    if any(ismember(parameters, ["all"; "functional"; "vvv"]))
-        results.Vvv = functionalParametersValues.Vvv;
-
-    end
-
-    if any(ismember(parameters, ["all"; "functional"; "vvc"]))
-        results.Vvc = functionalParametersValues.Vvc;
+    if any(ismember(parameters, ["all"; "functional"; "smrk2"]))
+        results.Smrk2 = functionalParametersValues.Smrk2;
 
     end
 

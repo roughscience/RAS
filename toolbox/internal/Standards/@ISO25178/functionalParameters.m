@@ -41,8 +41,8 @@ function parameters = functionalParameters(AFC, p, q)
 
 arguments
     AFC
-    p double = 10 % Value from the ISO 25 178-2 standard
-    q double = 80 % Value from the ISO 25 178-2 standard
+    p (1,1) double = 10 % Value from the ISO 25 178-2 standard
+    q (1,1) double = 80 % Value from the ISO 25 178-2 standard
 
 end
 
@@ -52,7 +52,7 @@ if isa(AFC, "Studiable3D")
     AFC = AbbottFirestoneCurve(AFC);
 
 elseif isa(AFC, "AbbottFirestoneCurve")
-    % Accept input as-is
+    % If input is a AbbottFirestoneCurve instance, accept input as-is
 
 else
     % Throw error if input type is not compatible
@@ -64,9 +64,6 @@ end
 % Determine cut level c according to the ISO 25 178-2 standard
 c = max(AFC.heights) - 1;
 
-% Compute Sk
-parameters.Sk = AFC.yupper - AFC.ylower;
-
 % Compute Smr at cut level c
 parameters.Smr = AFC.fitSmr(c);
 
@@ -75,6 +72,29 @@ parameters.Smc = AFC.fitSmc(p);
 
 % Compute Sdc between material ratio p = 10 and material ratio q = 90
 parameters.Sdc = AFC.fitSmc(10) - AFC.fitSmc(90);
+
+% Compute Vmp
+idx = Math.argClosest(AFC.heights, AFC.fitSmc(p));
+parameters.Vmp = abs(trapz(AFC.heights(1:idx), ....
+    AFC.materialRatio(1:idx)) / 100);
+
+% Compute Vmc
+idx = Math.argClosest(AFC.heights, AFC.fitSmc(q));
+parameters.Vmc = abs(trapz(AFC.heights(1:idx), ...
+    AFC.materialRatio(1:idx)) / 100) - parameters.Vmp;
+
+% Compute Vvv
+idx = Math.argClosest(AFC.heights, AFC.fitSmc(q));
+parameters.Vvv = abs(trapz(AFC.heights(idx:end), ...
+    100 - AFC.materialRatio(idx:end)) / 100);
+
+% Compute Vvc
+idx = Math.argClosest(AFC.heights, AFC.fitSmc(p));
+parameters.Vvc = abs(trapz(AFC.heights(idx:end), ...
+    100 - AFC.materialRatio(idx:end)) / 100) - parameters.Vvv;
+
+% Compute Sk
+parameters.Sk = AFC.yupper - AFC.ylower;
 
 % Compute Smr1
 parameters.Smrk1 = AFC.fitSmr(AFC.yupper);
@@ -96,23 +116,3 @@ idx = Math.argClosest(AFC.heights, AFC.ylower);
 A2 = abs(trapz(AFC.heights(idx-1:end), ...
     100 - AFC.materialRatio(idx-1:end)));
 parameters.Svk = 2 * A2 / (100 - parameters.Smrk2);
-
-% Compute Vmp
-idx = Math.argClosest(AFC.heights, AFC.fitSmc(p));
-parameters.Vmp = abs(trapz(AFC.heights(1:idx), ....
-    AFC.materialRatio(1:idx)) / 100);
-
-% Compute Vmc
-idx = Math.argClosest(AFC.heights, AFC.fitSmc(q));
-parameters.Vmc = abs(trapz(AFC.heights(1:idx), ...
-    AFC.materialRatio(1:idx)) / 100) - parameters.Vmp;
-
-% Compute Vvv
-idx = Math.argClosest(AFC.heights, AFC.fitSmc(q));
-parameters.Vvv = abs(trapz(AFC.heights(idx:end), ...
-    100 - AFC.materialRatio(idx:end)) / 100);
-
-% Compute Vvc
-idx = Math.argClosest(AFC.heights, AFC.fitSmc(p));
-parameters.Vvc = abs(trapz(AFC.heights(idx:end), ...
-    100 - AFC.materialRatio(idx:end)) / 100) - parameters.Vvv;
