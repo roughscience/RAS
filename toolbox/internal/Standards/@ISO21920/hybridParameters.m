@@ -53,40 +53,26 @@ if isnan(P.Z)
 
 else
     % Compute local slopes along X-axis in °
-    localSlopes = rad2deg(atan(diff(P.Z) ./ P.dx));
+    localSlopes = diff(P.Z) ./ P.dx;
 
     % Compute the evaluation length of the Profile instance
     evaluationLength = (P.Nx - 1) .* P.dx;
 
-    % Compute the 7-point formula to estimate slopes as per
-    % the ISO 21920-2 standard
-    deltaISize = P.Nx - 6;
-    deltaI = zeros(deltaISize - 6, 1);
-    kernel = [-1 9 -45 0 45 -9 1].';
-    for ii = 4:P.Nx - 4
-        subset = P.Z(ii-3:ii+3);
-        deltaI(ii-3) = sum(subset .* kernel) ./ (60 .* P.dx);
-        
-    end
-
-    % Compute Rdq
-    parameters.Rdq = sqrt((1 ./ (deltaISize)) .* sum(deltaI .* deltaI));
-
-    % Convert Rdq from radians to °
-    parameters.Rdq = rad2deg(parameters.Rdq);
-
-    % Compute Rda
-    parameters.Rda = mean(abs(deltaI));
+    % Compute Rdq in degrees
+    parameters.Rdq = sqrt(mean(localSlopes .^ 2, "omitnan"));
+    parameters.Rdq = atand(parameters.Rdq);
     
-    % Convert Rda from radians to °
-    parameters.Rda = rad2deg(parameters.Rda);
-    
-    % Compute Rdt
+    % Compute Rda in degrees
+    parameters.Rda = mean(abs(localSlopes), "omitnan");
+    parameters.Rda = atand(parameters.Rda);
+
+    % Compute Rdt in degrees
     parameters.Rdt = max(abs(localSlopes));
+    parameters.Rdt = atand(parameters.Rdt);
 
     % Compute Rdl
     parameters.Rdl = sum( ...
-        sqrt(P.dx .^2 + (P.Z(2:end) - P.Z(1:end-1)).^2));
+        sqrt(P.dx .^2 + (P.Z(2:end) - P.Z(1:end-1)) .^ 2));
 
     % Compute Rdr
     parameters.Rdr = 100 .* (parameters.Rdl ./ evaluationLength - 1);
