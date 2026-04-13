@@ -1,10 +1,10 @@
-function parameters = functionalParameters(AFC, p, q)
+function parameters = functionalParameters(S, options)
 % functionalParameters - Compute functional parameters of a
 % Studiable3D instance
 %
 % Syntax
 %
-%     parameters = ISO25178.functionalParameters(AFC, p, q)
+%     parameters = ISO25178.functionalParameters(S, options)
 %
 % Description
 %
@@ -13,14 +13,23 @@ function parameters = functionalParameters(AFC, p, q)
 %
 % Input arguments {default}
 %
-%     S             Studiable3D or AbbotFirestoneCurve
-%     p             double {10}
-%     q             double {80}
+%     S             Studiable3D
 %
 % Parameter name/value pairs   {default}
+%
+%     binsNumber           double Number of bins of the height values
+%                                 histogram (Integer)
+%                                 {10000}
+%     equivalenceLineWidth double Width of the equivalence line defined
+%                                 in the ISO 25 178-2 standard
+%                                 {40}
+%     p                    double Percentage indicating peak limit defined
+%                                 in the ISO 25 178-2 standar
+%                                 {10}
+%     q                    double Percentage indicating valley limit
+%                                 defined in the ISO 25 178-2 standar
+%                                 {80}
 % 
-%     None
-%  
 % Output
 %
 %     parameters    structure
@@ -40,79 +49,121 @@ function parameters = functionalParameters(AFC, p, q)
 % Date: 10/05/2025
 
 arguments
-    AFC
-    p (1,1) double = 10 % Value from the ISO 25 178-2 standard
-    q (1,1) double = 80 % Value from the ISO 25 178-2 standard
+    S Studiable3D
+    options.binsNumber (1,1) double {mustBeInteger} = 10000
+    options.equivalenceLineWidth double = 40 % Default value according to
+                                             % ISO 25 178-2
+    options.p (1,1) double = 10 % Default value according to ISO 25 178-2
+    options.q (1,1) double = 80 % Default value according to ISO 25 178-2
 
 end
 
-% Check input type for shortcut if a Studiable3D is used
-if isa(AFC, "Studiable3D")
-    % Compute Abbott-Firestone curve
-    AFC = AbbottFirestoneCurve(AFC);
+%% First step: compute material curve
+% Compute histogram values of the Z field of a Studiable3D instance
+[histogramValues, heights] = histcounts(S.Z, options.binsNumber);
 
-elseif isa(AFC, "AbbottFirestoneCurve")
-    % If input is a AbbottFirestoneCurve instance, accept input as-is
+% Sort histogram values in decreasing heights order
+histogramValues = histogramValues(end:-1:1);
+heights = heights(end:-1:1);
 
-else
-    % Throw error if input type is not compatible
-    error("First input argument should be Studiable3D " ...
-        + "or AbbottFirestoneCurve.");
+% Add one element to get the same size as heights
+materialRatio = [1, cumsum(histogramValues)];
 
-end
+% Rescale material ratio data from 0 to 100
+materialRatio = materialRatio ./ max(materialRatio) .* 100;
 
-% Determine cut level c according to the ISO 25 178-2 standard
-c = max(AFC.heights) - 1;
+%% Second step: compute functional parameters
+% Consolidata material ratio data to avoid duplicates
+materialRatioDeleteMask = histogramValues == 0;
+heightsConsolidated = heights;
+heightsConsolidated(materialRatioDeleteMask) = [];
+heightsConsolidated(1) = [];
+materialRatioConsolidated = materialRatio;
+materialRatioConsolidated(materialRatioDeleteMask) = [];
+materialRatioConsolidated(1) = [];
 
-% Compute Smr at cut level c
-parameters.Smr = AFC.fitSmr(c);
+% Define mask to keep core height values
+mask = materialRatioConsolidated ...
+            >= (100 - options.equivalenceLineWidth) ./ 2 ...
+       & materialRatioConsolidated ...
+            <= 100 - ((100 - options.equivalenceLineWidth) ./ 2);
 
-% Compute Smc at material ratio p
-parameters.Smc = AFC.fitSmc(p);
+% Perform a linear fit on core height values
+fitSmc2 = polyfit(materialRatioConsolidated(mask).', ...
+    heightsConsolidated(mask).', 1);
 
-% Compute Sdc between material ratio p = 10 and material ratio q = 90
-parameters.Sdc = AFC.fitSmc(10) - AFC.fitSmc(90);
+% Define query points at the edges of the linear fit
+xUpper = 0;
+xLower = 100;
 
-% Compute Vmp
-idx = Math.argClosest(AFC.heights, AFC.fitSmc(p));
-parameters.Vmp = abs(trapz(AFC.heights(1:idx), ....
-    AFC.materialRatio(1:idx)) / 100);
-
-% Compute Vmc
-idx = Math.argClosest(AFC.heights, AFC.fitSmc(q));
-parameters.Vmc = abs(trapz(AFC.heights(1:idx), ...
-    AFC.materialRatio(1:idx)) / 100) - parameters.Vmp;
-
-% Compute Vvv
-idx = Math.argClosest(AFC.heights, AFC.fitSmc(q));
-parameters.Vvv = abs(trapz(AFC.heights(idx:end), ...
-    100 - AFC.materialRatio(idx:end)) / 100);
-
-% Compute Vvc
-idx = Math.argClosest(AFC.heights, AFC.fitSmc(p));
-parameters.Vvc = abs(trapz(AFC.heights(idx:end), ...
-    100 - AFC.materialRatio(idx:end)) / 100) - parameters.Vvv;
+% Compute height values at query points
+fitVal = polyval(fitSmc2, [xUpper xLower]);
+yUpper = fitVal(1);
+yLower = fitVal(2);
 
 % Compute Sk
-parameters.Sk = AFC.yupper - AFC.ylower;
+parameters.Sk = yUpper - yLower;
 
-% Compute Smr1
-parameters.Smrk1 = AFC.fitSmr(AFC.yupper);
+% Define query points for interpolation
+c = max(heights) - 1;
+queryPoints = [c yUpper yLower];
 
-% Compute Smr2
-parameters.Smrk2 = AFC.fitSmr(AFC.ylower);
+% Perform interpolation at query points using spline
+fitSmr = interp1(heights.', materialRatio.', queryPoints, "spline");
+
+% Compute Smr
+parameters.Smr = fitSmr(1);
+
+% Compute Smrk1
+parameters.Smrk1 = fitSmr(2);
+
+% Compute Smrk2
+parameters.Smrk2 = fitSmr(3);
+
+% Define query points for interpolation
+queryPoints = [options.p options.q 10 90];
+
+% Perform interpolation at query points using spline
+fitSmc = interp1(materialRatioConsolidated.', heightsConsolidated.' , ...
+    queryPoints, "spline");
+
+% Compute Smc at material ratio p
+parameters.Smc = fitSmc(1);
+
+% Compute Sdc between material ratio p = 10 and material ratio q = 90
+parameters.Sdc = fitSmc(3) - fitSmc(4);
+
+% Compute Vmp
+idx = Math.argClosest(heights, parameters.Smc);
+parameters.Vmp = abs(trapz(heights(1:idx), ....
+    materialRatio(1:idx)) / 100);
+
+% Compute Vmc
+idx = Math.argClosest(heights, fitSmc(2));
+parameters.Vmc = abs(trapz(heights(1:idx), ...
+    materialRatio(1:idx)) / 100) - parameters.Vmp;
+
+% Compute Vvv
+idx = Math.argClosest(heights, fitSmc(2));
+parameters.Vvv = abs(trapz(heights(idx:end), ...
+    100 - materialRatio(idx:end)) / 100);
+
+% Compute Vvc
+idx = Math.argClosest(heights, parameters.Smc);
+parameters.Vvc = abs(trapz(heights(idx:end), ...
+    100 - materialRatio(idx:end)) / 100) - parameters.Vvv;
 
 % Compute Spk
-% Get the closest height value from yupper
-idx = Math.argClosest(AFC.heights, AFC.yupper);
+% Get the closest height value from yUpper
+idx = Math.argClosest(heights, yUpper);
 % Compute area
-A1 = abs(trapz(AFC.heights(1:idx), AFC.materialRatio(1:idx)));
+A1 = abs(trapz(heights(1:idx), materialRatio(1:idx)));
 parameters.Spk = 2 * A1 / parameters.Smrk1;
 
 % Compute Svk
-% Get the closest height value from ylower
-idx = Math.argClosest(AFC.heights, AFC.ylower);
+% Get the closest height value from yLower
+idx = Math.argClosest(heights, yLower);
 % Compute area
-A2 = abs(trapz(AFC.heights(idx-1:end), ...
-    100 - AFC.materialRatio(idx-1:end)));
+A2 = abs(trapz(heights(idx-1:end), ...
+    100 - materialRatio(idx-1:end)));
 parameters.Svk = 2 * A2 / (100 - parameters.Smrk2);
