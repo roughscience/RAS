@@ -120,7 +120,7 @@ classdef Surface < Studiable3D
         S = write(S, filename, options)
 
         %% Other class converters
-        R = toRefletance(S, angles, D)
+        R = toReflectance(S, angles, D)
         P = toProfile(S, options)
 
     end
