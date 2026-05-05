@@ -68,7 +68,7 @@ classdef Series
 
                 % Create a Series instance from filenames
                 elseif isa(input, "string") || isa(input, "char")
-                    files = FileSystem(input).files;
+                    files = FileSystem(input, fullPath = true).files;
                     SE.data = arrayfun(@(x) AutoStudiableIO.read(x), ...
                         files, 'UniformOutput', false);
                 
