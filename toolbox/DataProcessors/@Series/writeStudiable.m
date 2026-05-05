@@ -61,7 +61,7 @@ for ii = 1:numel(SE.data)
             elseif isa(currentObj.data{jj}, "Series")
                 % Propagate function to the Series instance
                 currentObj.data{jj} = ...
-                    currentObj.data{jj}.write();
+                    currentObj.data{jj}.writeStudiable();
 
             end
         end
