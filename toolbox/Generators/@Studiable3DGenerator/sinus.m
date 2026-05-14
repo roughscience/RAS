@@ -1,9 +1,9 @@
-function S = sinus(SG, amplitude, npeak)
+function S = sinus(SG, amplitude, nPeak)
 % sinus - Generate a sinusoid Studiable3D instance
 %
 % Syntax
 %
-%     S = SG.sinus(amplitude, npeak)
+%     S = SG.sinus(amplitude, nPeak)
 %
 % Description
 %
@@ -14,7 +14,7 @@ function S = sinus(SG, amplitude, npeak)
 %
 %     SG        SurfaceGenerator
 %     amplitude double
-%     npeak     double
+%     nPeak     double
 %
 % Parameter name/value pairs   {default}
 % 
@@ -42,18 +42,18 @@ function S = sinus(SG, amplitude, npeak)
 arguments
     SG Studiable3DGenerator
     amplitude (1,1) double
-    npeak (:,1) double
+    nPeak (:,1) double
 
 end
 
 % Parse number of peaks
-nPeakDimension = numel(npeak);
+nPeakDimension = numel(nPeak);
 switch nPeakDimension
     case 1
-        k = [npeak npeak];
+        k = [nPeak nPeak];
 
     case 2
-        k = [npeak(1) npeak(2)];
+        k = [nPeak(1) nPeak(2)];
 
     otherwise
         error("Number of elements in npeak input " ...
@@ -75,5 +75,3 @@ S = SG.custom(f, domain);
 
 % Add File properties to Studiable3Dinstance
 S.File = "SINUS_" + amplitude + "_" + (k(1) ./ 2) + "_" + (k(2) ./ 2);
-
-end

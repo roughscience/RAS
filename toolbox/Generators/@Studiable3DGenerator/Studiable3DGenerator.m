@@ -39,11 +39,11 @@ classdef (Abstract) Studiable3DGenerator
 % Date: 05/05/2025
     
     properties
-        Nx double
-        Ny double
-        dx double
-        dy double
-        dz double
+        Nx (1,1) double
+        Ny (1,1) double
+        dx (1,1) double
+        dy (1,1) double
+        dz (1,1) double
         
     end
     
@@ -52,10 +52,9 @@ classdef (Abstract) Studiable3DGenerator
         S = custom(SG, f, domain)
         
         %% Mathematical simulations
-        S = sinus(SG, amplitude, npeak)
+        S = sinus(SG, amplitude, nPeak)
         S = ackley(SG)
         S = halfsphere(SG, radius)
-        
         
     end
     
