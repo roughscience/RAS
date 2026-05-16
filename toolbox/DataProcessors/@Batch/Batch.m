@@ -12,7 +12,7 @@ classdef Batch
 %
 % Input arguments
 %
-%     varargin{1}   FileSystem or string
+%     varargin{1}   FileSystem or string or empty
 %
 % Parameter name/value pairs   {default}
 % 
@@ -43,32 +43,28 @@ classdef Batch
 
     methods
         function B = Batch(varargin)
-            if nargin == 1
+            if nargin > 0
                 % Check if input is a FileSystem instance
-                if isa(varargin{1}, "FileSystem")
-
+                input = varargin{1};
+                if isa(input, "FileSystem")
                     % Get file names from the FileSystem instance
                     FS = varargin{1};
                     B.files = FS.files;
                 
                 % Check if input is a string or a char
-                elseif isstring(varargin{1}) ...
-                        || ischar(varargin{1})
-
+                elseif isstring(input) || ischar(input)
                     % Check number of elements is 1
-                    if numel(varargin{1}) == 1
-                        request = varargin{1};
-
+                    if numel(input) == 1
                         % Search for files
-                        FS = FileSystem(request);
+                        FS = FileSystem(input, fullPath = true);
 
                         % Get file names from the FileSystem instance
                         B.files = FS.files;
 
                     % Check number of elements is higher than 1
-                    elseif numel(varargin{1}) > 1
+                    elseif numel(input) > 1
                         % Copy file names from input
-                        B.files = varargin{1};
+                        B.files = input;
 
                     end
 
