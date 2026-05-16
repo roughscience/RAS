@@ -35,6 +35,7 @@ classdef (Abstract) ResultIO
     methods (Static)
         %% Import function
         result = import(filename, newVariableNames, options)
+        result = merge(fileList, options)
 
     end
     

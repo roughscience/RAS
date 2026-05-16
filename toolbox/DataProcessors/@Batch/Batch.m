@@ -77,7 +77,7 @@ classdef Batch
                     end
 
                 else
-                    % Raise error in input is not from suitable type
+                    % Raise error if input is not from suitable type
                     error("Wrong input type.");
 
                 end

@@ -13,7 +13,7 @@ function result = import(filename, newVariableNames, options)
 %
 % Input arguments
 %
-%     filename string
+%     filename         string
 %     newVariableNames string   Names of the new variables in the result
 %                               table
 %
