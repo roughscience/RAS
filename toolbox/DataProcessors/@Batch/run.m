@@ -27,10 +27,11 @@ function B = run(B, func, varargin)
 %
 % Example 1
 %
-%     % Apply removeform to a Batch instance
-%     B = Batch("*.sur");
-%     f = @(x) x.removeform(3);
-%     B = B.run(f);
+%     % Apply operations on files listed in a Batch instance
+%     fileRequest = "abrasion*.sur";
+%     B = Batch(fileRequest);
+%     batchFunction = @(x) x.removeForm(3).fill().removeForm(3).write();
+%     B.run(batchFunction);
 %
 % See also: Series, Surface, Profile
 %

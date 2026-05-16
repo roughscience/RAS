@@ -24,8 +24,16 @@ classdef Batch
 %
 % Example 1
 %
-%     % Create an empty Batch
+%     % Create an empty Batch instance
 %     B = Batch();
+%
+% Example 2
+%
+%     % Create a Batch filled with files and run batch
+%     fileRequest = "abrasion*.sur";
+%     B = Batch(fileRequest);
+%     batchFunction = @(x) x.removeForm(3).fill().removeForm(3).write();
+%     B.run(batchFunction);
 %
 % See also: Series
 %
