@@ -92,7 +92,8 @@ for ii = 1:nFiles
 
     % If true, add filename to data
     if options.addFilename
-        [~, data.File(:)] = fileparts(filename);
+        [~, coreFilename] = fileparts(filename);
+        data.File(:) = coreFilename;
 
     end
 

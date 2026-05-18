@@ -214,7 +214,7 @@ for ii = 1:uniqueGroupsSize(1)
                 end
 
                 % Get values of all variables in the unique group
-                for groupingVariable = RA.groupingVariables
+                for groupingVariable = RA.groupingVariables.'
                     mainTable.(groupingVariable)(kk) = ...
                         uniqueGroups.(groupingVariable)(ii);
 
