@@ -54,7 +54,17 @@ function S = write_stl(S, filename, options)
 %
 % References: 
 %
-%     None
+%     This file is a modified version of code written by Sven Holcombe
+%     (2014)
+%     Copyright (c) 2014, Sven
+%
+%     See also the following link:
+%     Sven (2026). surf2solid - make a solid volume from a surface for
+%     3D printing
+%     (https://fr.mathworks.com/matlabcentral/fileexchange/42876-surf2solid-make-a-solid-volume-from-a-surface-for-3d-printing),
+%     MATLAB Central File Exchange
+%
+%     See the "write_stl_license.md" file for license notice
 %
 % Author: R. Guibert
 % Date: 06/11/2025

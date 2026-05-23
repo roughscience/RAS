@@ -34,7 +34,8 @@ function S = write_sur(S, filename)
 %
 % References: 
 %
-%     None
+%     This file is a modified version of code written by Thierry Tison
+%     (2018)
 %
 % Author: R. Guibert
 % Date: 29/03/2025

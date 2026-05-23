@@ -33,7 +33,16 @@ function [S, h] = read_al3d(filename)
 %
 % References: 
 %
-%     Martin Baiker's work
+%     This file is a modified version of code written by Martin Baiker
+%     (2012)
+%     Copyright (c) 2012, Martin
+%
+%     See also the following link:
+%     Martin (2026). Alicona file format reader (al3D)
+%     (https://fr.mathworks.com/matlabcentral/fileexchange/37018-alicona-file-format-reader-al3d),
+%     MATLAB Central File Exchange
+%
+%     See the "read_al3d_license.md" file for license notice
 %
 % Author: R. Guibert
 % Date: 19/04/2025

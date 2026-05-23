@@ -33,7 +33,20 @@ function [S, h] = read_zygodat(filename)
 %
 % References: 
 %
-%     None
+%     This file is a modified version of code written by Massimo
+%     Galimberti (2010) and Jerome Degallaix (2016)
+%     Copyright (c) 2016, Jerome Degallaix
+%
+%     See also the official articles:
+%     Degallaix, Jérôme. “OSCAR: A MATLAB Based Package to Simulate
+%     Realistic Optical Cavities." SoftwareX, vol. 12, Elsevier BV,
+%     July 2020, p. 100587, doi:10.1016/j.softx.2020.100587
+%
+%     Degallaix, Jérôme. “OSCAR a Matlab Based Optical FFT Code.”
+%     Journal of Physics: Conference Series, vol. 228, IOP Publishing,
+%     May 2010, p. 012021, doi:10.1088/1742-6596/228/1/012021.
+%
+%     See the "read_zygodat_license.md" file for license notice
 %
 % Author: R. Guibert
 % Date: 31/03/2025

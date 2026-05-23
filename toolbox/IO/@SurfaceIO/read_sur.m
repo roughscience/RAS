@@ -33,7 +33,16 @@ function [S, h] = read_sur(filename)
 %
 % References: 
 %
-%     None
+%     This file is a modified version of code written by Eike Foremny
+%     (2017) and extended by Thierry Tison (2018)
+%     Copyright (c) 2017, Eike Foremny
+%
+%     See also the following link:
+%     Eike Foremny (2026). read surf file
+%     (https://fr.mathworks.com/matlabcentral/fileexchange/61731-read-surf-file),
+%     MATLAB Central File Exchange
+%
+%     See the "read_sur_license.md" file for license notice
 %
 % Author: R. Guibert
 % Date: 29/03/2025
