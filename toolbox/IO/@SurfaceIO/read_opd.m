@@ -16,8 +16,8 @@ function [S, h] = read_opd(filename, options)
 %
 % Parameter name/value pairs   {default}
 % 
-%     badPixelValue     double {NaN}
-%     scaleByWavelength logical {true};
+%     badPixelValue     double   {NaN}
+%     scaleByWavelength logical  {true}
 %  
 % Output
 %
@@ -37,233 +37,142 @@ function [S, h] = read_opd(filename, options)
 %     None
 %
 % Author: R. Guibert
-% Date: 17/05/2025
+% Date: 26/05/2026
 
 arguments
-    filename string {mustBeFile}
-    options.badPixelValue = NaN;
-    options.scaleByWavelength = true;
+    filename (1,1) string {mustBeFile}
+    options.nonMeasuredPointValue (1,1) double = NaN;
+    options.wavelengthScaling (1,1) logical = true;
 
 end
 
-%% Core .opd file reading
-% Open file
+% Define usefule values
+DATA_BLOCK_SIZE = 24;
+MULT = 1;
+defaultBadValue = 1E38;
+
+% Open file in binary reading mode
 fid = fopen(filename, "rb", "ieee-le");
 
-% Read signature
+% Read file signature
 h.signature = fread(fid, 2, "char");
 
-% Read directory
-blockSize = 24;
-BPF = 1e+38;
-directory = readblock(fid);
+% Create an OPDBlock instance
+block = OPDBlock(fid);
 
-if ~strcmp(directory.name, 'Directory')
-    error("Unable to read Directory entry");
-    
+% Read the first block, i.e., the Directory block
+directoryBlock = block.readHeader();
+
+% If the Directory block is not found, file does not correspond to
+% the .opd file structure and cannot be read
+if ~strcmp(directoryBlock.name, "Directory")
+    % Raise error
+    error("Cannot read the Directory block in the .opd file.");
+
 end
 
-% Compute number of directory entries
-nBlocks = directory.length/blockSize;
+% Define number of blocks inside the Directory block
+nBlocks = directoryBlock.length ./ DATA_BLOCK_SIZE;
 
-% Initialize useful values
-counter = 1;
-mult_offset = 0;
-offet = 0;
+% Initialize a cell array to store OPDBlocks instance
+blockCollection = cell(nBlocks, 1);
 
-% Read all directory entries
+% Read header for each OPDBlock instance
 for ii = 1:nBlocks - 1
-    blocks(ii) = readblock(fid);
-    if blocks(ii).length > 0
-        counter = counter + 1;
-        
-    end
-    
+    blockCollection{ii} = block.readHeader();
+
 end
 
-% Initialize useful values
-phaseSize = 4;
-h.mult = 1;
-
-% Read data from blocks
+% Loop through OPDBlock instances
 for ii = 1:nBlocks - 1
-    if ~(blocks(ii).length > 0)
+
+    % Get the current OPDBlock instance
+    block = blockCollection{ii};
+
+    % If OPDBlock length is not positive, the OPDBlock is empty, so skip
+    % the current OPDBlock
+    if ~(block.length > 0)
         continue;
 
     end
-    
-    switch blocks(ii).name
-        % If data are arrays, get arrays
-        case {'RAW DATA'; 'RAW_DATA'; 'Raw'; 'SAMPLE_DATA'; 'OPD'}
-            % Get number of rows and columns
-            rows = fread(fid, 1, "short");
-            columns = fread(fid, 1, "short");
-            
-            % Get precision
-            [precision, phaseSize] = getprecision(fid);
 
-            % To be reworked
-            % % If array is large, wait for optimized method
-            % if rows * columns > 1E6
-            %     fIdx = ftell(fid);
-            %     rows1 = rows;
-            %     cols1 = columns;
-            %     prec1 = precision;
-            % 
-            % % Else, read all data in the current array directly
-            % else
-            tempArray = fread(fid, [columns rows], precision);
-            fIdx = 0;
-            % end
+    % Read data for the current OPDBlock instance
+    block = block.readData();
+
+    % If the OPDBlock is for an array
+    if block.mapFlag
+        Z = block.data;
+
+        % Define default bad value for this array depending on data type
+        % 
+        if block.memorySize == 2
+            defaultBadValue = 32766;
+
+        end
+
+        % Compute array scaling factor
+        if options.wavelengthScaling
+            scalingFactor = h.Wavelength ./ MULT;
+
+        else
+            scalingFactor = 1 ./ MULT;
+
+        end
+
+        % Create a mask identifying measured points in the data array
+        idxGoodValues = Z < defaultBadValue;
+
+        % Apply scaling factor on measured points
+        Z(idxGoodValues) = Z(idxGoodValues) .* scalingFactor;
+
+        % Replace non-measured points by NaN
+        Z(~idxGoodValues) = options.nonMeasuredPointValue;
+
+        % Flip array upside down
+        Z = flipud(Z);
+
+    % If the OPDBlock is for a scalar value
+    else
+        % Store values in the header output argument h
+        if ~isempty(block.data)
+            % Format variable name for compatibility
+            variableName = matlab.lang.makeValidName(block.name);
+
+            % Store variable into the header output argument h
+            h.(variableName) = block.data;
+
+        end
         
-        % If data are metadata "Wavelength", get value
-        case 'Wavelength'
-            h.wavelength = fread(fid, 1, "float");
-        
-        % If data are metadata "Mult", get value
-        case 'Mult'
-            h.mult = fread(fid, 1, "short");
-            
-        % If data are metadata "Aspect", get value
-        case 'Aspect'
-            h.aspect = fread(fid, 1, "float");
-            
-        % If data are metadata "Pixel_size", get value
-        case 'Pixel_size'
-            h.pixelSize = fread(fid, 1, "float");
-           
-        % Else, skip block reading
-        otherwise
-            switch blocks(ii).type
-                case 12 % long
-                    fseek(fid, blocks(ii).length, "cof");
-                    
-                case 8 % double
-                    fseek(fid, blocks(ii).length, "cof");
-                    
-                case 7 % float
-                    fseek(fid, blocks(ii).length, "cof");
-                    
-                case 6 % short
-                    fseek(fid, blocks(ii).length, "cof");
-                    
-                case 5 % string
-                    fseek(fid, blocks(ii).length, "cof");
-                    
-                case 3
-                    rows = fread(fid, 1, "short");
-                    columns = fread(fid, 1, "short");
-                    elementSize = fread(fid, 1, "short");
-                    
-                    fseek(fid, rows .* columns .* elementSize, "cof");
-                    
-                otherwise
-                    fseek(fid, blocks(ii).length, "cof");
-                    
-            end
-            
     end
-    
-end
-    
-% Get scale
-if options.scaleByWavelength
-    scale = h.wavelength / h.mult;
-    
-else
-    scale = 1 ./ h.mult;
-    
+
 end
 
-% Adjust bad value used for data array
-if phaseSize == 2
-    badValue = 32766;
-    
-else
-    badValue = BPF;
-    
-end
-
-% To be reworked
-% % If optimize method is asked
-% if fIdx > 0
-%     if fseek(fid, fIdx, "bof") == 0
-%         % Preallocate array
-%         array = ones(cols1, rows1) .* options.badPixelValue;
-%         for ii = 1:rows1
-%             % Get arrayvalue line by line
-%             col = flipud(fread(fid, [cols1 1], prec1));
-% 
-%             % Scale accepted value in array
-%             idxGoodValues = col < badValue;
-%             array(idxGoodValues, ii) = col(idxGoodValues) * scale;
-% 
-%         end
-% 
-%     end
-% 
-% else
-% Scale accepted value in array
-idxGoodValues = tempArray < badValue;
-tempArray(idxGoodValues) = tempArray(idxGoodValues) * scale;
-tempArray(~idxGoodValues) = options.badPixelValue;
-array = flipud(tempArray);
-    
-% end
-
-% Close file
+% Close file to read
 fclose(fid);
+
+% Get data array size
+arraySize = size(Z);
+
+% Convert pixel size (i.e., lateral resolution) to µm
+h.Pixel_size = h.Pixel_size .* 1E3;
 
 % Create Surface instance
 S = Surface();
 
 % Fill Surface instance with header and data
 [~, filename] = fileparts(filename);
-arraySize = size(array);
-h.pixelSize = h.pixelSize * 1E3;
 S.File = filename;
 S.Nx = arraySize(2);
 S.x0 = 0;
-S.dx = h.pixelSize;
+S.dx = h.Pixel_size;
 S.Xunit = "µm";
 S.Ny = arraySize(1);
 S.y0 = 0;
-S.dy = h.aspect * h.pixelSize;
+S.dy = h.Aspect * h.Pixel_size;
 S.Yunit = "µm";
-S.Z = array;
-S.Z = 1E-3 * array;
-S.dz = (max(S.Z, [], 'all', 'omitnan') ...
-        - min(S.Z, [], 'all', 'omitnan')) ...
+S.Z = 1E-3 .* Z;
+S.dz = (max(S.Z, [], "all", "omitnan") ...
+        - min(S.Z, [], "all", "omitnan")) ...
         ./ 16000;
 S.Zunit = "µm";
-S.NMPpercent = 100 .* sum(isnan(S.Z), 'all') ./ (S.Ny .* S.Nx);
-
-end
-
-%% Helper functions
-function block = readblock(fid)
-% Read a block from a Bruker .opd file
-block.name = fread(fid, 16, "char");
-block.name = deblank(char(block.name'));
-block.type = fread(fid, 1, "short");
-block.length = fread(fid, 1, "long");
-block.attr = fread(fid, 1, "ushort");
-
-end
-
-function [precision, elementSize] = getprecision(fid)
-% Get precision and element size of the next bytes of the binary file
-elementSize = fread(fid, 1, "short");
-
-if elementSize == 4
-    precision = "float";
-
-elseif elementSize == 2
-    precision = "short";
-
-else
-    precision = "char";
-
-end
-
-end
+S.NMPpercent = 100 .* sum(isnan(S.Z), "all") ./ (S.Ny .* S.Nx);
