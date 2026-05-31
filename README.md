@@ -87,8 +87,8 @@ S.plot();
 ```
 
 To learn how to use the RAS framework, see also: 
-- the Getting Started Live Script: [GettingStarted.mlx](https://github.com/roughscience/RAS/toolbox/doc/GettingStarted.mlx)
-- The example Live Scripts: [RAS examples](https://github.com/roughscience/RAS/toolbox/examples)
+- the Getting Started Live Script: [GettingStarted.mlx](https://github.com/roughscience/RAS/blob/doc/toolbox/doc/GettingStarted.mlx)
+- The example Live Scripts: [RAS examples](https://github.com/roughscience/RAS/tree/doc/toolbox/examples)
 
 ## Installation
 
