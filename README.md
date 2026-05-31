@@ -28,6 +28,36 @@ Surface topography is an ever growing research and engineering field, but lacks 
 - **First-class extensibility**: Build your own algorithms with **RAS** or create your custom studiable by inheriting the `Studiable3D` class or the `Studiable2D` class, such as thermal maps or force curves, and be instantly compatible with all **RAS** workflow tools.
 - **Modern MATLAB features**: **RAS** uses `OOP` classes, method chaining, argument validation with the `arguments` block (game changer) and the `class-based unit test framework`.
 
+## Data compatibility
+
+### `Surface` class
+
+| Manufacturer           | File Format            | Reading         | Writing |
+|------------------------|------------------------|-----------------|---------|
+| Digital Surf           | *.sur*                 | Yes             | Yes     |
+| Bruker                 | *.opd*                 | Yes             | No      |
+| Bruker Alcona          | *.al3d*                | Yes             | No      |
+| Zygo                   | *.dat*                 | Yes             | No      |
+| 3D Systems             | *.stl*                 | No              | Yes     |
+
+### `Profile` class
+
+| Manufacturer           | File Format            | Reading         | Writing |
+|------------------------|------------------------|-----------------|---------|
+| Digital Surf           | *.pro*                 | Yes             | Yes     |
+
+### `Reflectance` class
+
+| Manufacturer           | File Format            | Reading         | Writing |
+|------------------------|------------------------|-----------------|---------|
+| RAS project            | *.rmf*                 | Yes             | Yes     |
+
+### `Series` class
+
+| Manufacturer           | File Format            | Reading         | Writing |
+|------------------------|------------------------|-----------------|---------|
+| Digital Surf           | *.ssur*                | No              | Yes     |
+
 ## Quick start
 
 **RAS** adopts a simple workflow for the analysis of surface topography:
