@@ -3,6 +3,7 @@
 ![Surface Topography Workflow with RAS](images/abrasion_RAS_workflow.png)
 
 [![MATLAB](https://img.shields.io/badge/MATLAB-R2023a%2B-blue.svg)](https://www.mathworks.com/)
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://www.apache.org/licenses/LICENSE-2.0)
 [![Windows](https://img.shields.io/badge/Windows-0078D6?style=flat&logo=windows&logoColor=white)](https://github.com/roughscience/RAS)
 [![macOS](https://img.shields.io/badge/macOS-000000?style=flat&logo=apple&logoColor=white)](https://github.com/roughscience/RAS)
 [![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat&logo=linux&logoColor=black)](https://github.com/roughscience/RAS)
@@ -11,7 +12,7 @@
 
 Surface topography is an ever growing research and engineering field, but lacks a dedicated framework. Often, in-house codes are rebuilt entirely, rewriting complex math operations and software architecture. **RAS** solves these problems by providing a vectorized MATLAB framework so that researchers and engineers focus on science, instead of software implementation.
 
-**RAS** can help you with hot topics, such as **tribological wear**, **materials science**, **measurement uncertainties** and **additive manufacturing**. But also, with emerging topics such as the study of **art pieces**. **RAS** gives you the surface topography **framework that turns data into insights**.
+**RAS** can help you with hot topics, such as **tribological wear**, **materials science**, **measurement uncertainties** and **additive manufacturing**. But also, with emerging topics such as the study of **art pieces**. **RAS** gives you the surface topography **framework that turns surface data into insights**.
 
 ## Key features
 
@@ -47,7 +48,7 @@ S = Surface(filename);
 S = S.removeForm(3).fill().removeForm(3);
 
 % Analyze data
-parameters = S.computeRoughnessParameters();
+parameters = S.fieldParameters();
 
 % Visualize data
 figure;
@@ -61,11 +62,23 @@ RAS requires MATLAB R2023a or newer.
 
 `Option 1`: Installation from MATLAB Central File Exchange (Recommended)
 1. Download the latest `RAS.mltbx` file from the File Exchange page.
-2. Double-click the file in MATLAB to install **RAS** on your computer.
+2. Double-click the file in MATLAB to install **RAS** on your computer or enter in MATLAB command line:
+```matlab
+
+agreeToLicense = true;
+matlab.addons.toolbox.installToolbox("RAS.mltbx", agreeToLicense);
+
+```
 
 `Option 2`: Installation from GitHub
 1. Download the latest `RAS.mltbx` file from the Releases page on GitHub.
-2. Double-click the file in MATLAB to install **RAS** on your computer.
+2. Double-click the file in MATLAB to install **RAS** on your computer or enter in MATLAB command line:
+```matlab
+
+agreeToLicense = true;
+matlab.addons.toolbox.installToolbox("RAS.mltbx", agreeToLicense);
+
+```
 
 `Option 3`: Clone the GitHub repository
 1. Clone the repository by entering the following command in a terminal (MacOs, Linux) or CMD Prompt (Windows):
@@ -80,4 +93,8 @@ RAS is an open-source project and contributions are welcome.
 
 - `Found a bug?` Please open an Issue on GitHub.
 - `Want more compatible formats or new parameters?` Open an Issue or a Pull request on GitHub.
-Please add appropriate unit tests to your contribution to ensure validation. 
+Please add appropriate unit tests to your contribution to ensure validation.
+
+## License
+
+This project is licensed under the Apache License 2.0 - see the [LICENSE](LICENSE) file for details.
