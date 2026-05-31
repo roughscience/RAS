@@ -6,7 +6,7 @@
     <param.company />
     <param.summary>RAS: Roughness Analysis System</param.summary>
     <param.description>RAS: Roughness Analysis System is a MATLAB toolbox for the multiscale roughness analysis and advanced statistical analysis.</param.description>
-    <param.screenshot />
+    <param.screenshot>${PROJECT_ROOT}\images\abrasion_RAS_workflow.png</param.screenshot>
     <param.version>0.0.1</param.version>
     <param.output>${PROJECT_ROOT}\RAS.mltbx</param.output>
     <param.products.name />
@@ -41,6 +41,7 @@ resources/_Project/*
 **/*.prj
 **/.git
 .gitignore
+**/*.asv
 buildfile.m
 images
 release
@@ -64,7 +65,7 @@ derived</param.exclude.filters>
     <param.required.addons />
     <param.matlab.project.id>e32e6e61-9d7f-44c4-963d-a11eca92820b</param.matlab.project.id>
     <param.matlab.project.name>RAS</param.matlab.project.name>
-    <param.release.start>R2019b</param.release.start>
+    <param.release.start>R2023a</param.release.start>
     <param.release.end>latest</param.release.end>
     <param.release.current.only>false</param.release.current.only>
     <param.compatiblity.windows>true</param.compatiblity.windows>
@@ -80,7 +81,6 @@ derived</param.exclude.filters>
     <unset>
       <param.email />
       <param.company />
-      <param.screenshot />
       <param.output />
       <param.products.name />
       <param.products.id />
@@ -112,6 +112,7 @@ derived</param.exclude.filters>
       <file>${PROJECT_ROOT}</file>
     </fileset.rootdir>
     <fileset.rootfiles>
+      <file>${PROJECT_ROOT}\LICENSE</file>
       <file>${PROJECT_ROOT}\README.md</file>
       <file>${PROJECT_ROOT}\toolbox</file>
     </fileset.rootfiles>
