@@ -12,7 +12,7 @@
 
 Surface topography is an ever growing research and engineering field, but lacks a dedicated framework. Often, in-house codes are rebuilt entirely, rewriting complex math operations and software architecture. **RAS** solves these problems by providing a vectorized MATLAB framework so that researchers and engineers focus on science, instead of software implementation.
 
-**RAS** can help you with hot topics, such as **tribological wear**, **materials science**, **measurement uncertainties** and **additive manufacturing**. But also, with emerging topics such as the study of **art pieces**. **RAS** gives you the surface topography **framework that turns surface data into insights**.
+**RAS** can help you with hot topics, such as **tribological wear**, **materials science**, **measurement uncertainties** and **additive manufacturing**. But also, with emerging topics such as the study of **art pieces**. **RAS** gives you the roughness analysis **framework that turns surface data into meaningful physical insights**.
 
 ## Key features
 
@@ -26,7 +26,7 @@ Surface topography is an ever growing research and engineering field, but lacks 
 - **Turn your simulation into real life**: Simulate and optimize parametrable surfaces with the `SurfaceGenerator` class, export them in a .stl file and make them real with additive manufacturing or femtosecond laser.
 - **Publication-grade plots**: **RAS** produces high-quality interactive figures suitable for reports and research publications.
 - **First-class extensibility**: Build your own algorithms with **RAS** or create your custom studiable by inheriting the `Studiable3D` class or the `Studiable2D` class, such as thermal maps or force curves, and be instantly compatible with all **RAS** workflow tools.
-- **Modern MATLAB features**: **RAS** uses `OOP` classes, method chaining, argument validation with the `arguments` block (game changer) and the `class-based unit test framework`.
+- **Modern MATLAB features**: **RAS** uses `OOP` classes, method chaining, argument validation with the `arguments` block and the `class-based unit test framework`.
 
 ## Data compatibility
 
@@ -34,31 +34,31 @@ Surface topography is an ever growing research and engineering field, but lacks 
 
 | Manufacturer           | File Format            | Reading         | Writing |
 |------------------------|------------------------|-----------------|---------|
-| Digital Surf           | *.sur*                 | Yes             | Yes     |
-| Bruker                 | *.opd*                 | Yes             | No      |
-| Bruker Alcona          | *.al3d*                | Yes             | No      |
-| Zygo                   | *.dat*                 | Yes             | No      |
-| 3D Systems             | *.stl*                 | No              | Yes     |
+| Digital Surf           | `.sur`                 | Yes             | Yes     |
+| Bruker                 | `.opd`                 | Yes             | No      |
+| Bruker Alicona         | `.al3d`                | Yes             | No      |
+| Zygo                   | `.dat`                 | Yes             | No      |
+| 3D Systems             | `.stl`                 | No              | Yes     |
 
 ### `Profile` class
 
 | Manufacturer           | File Format            | Reading         | Writing |
 |------------------------|------------------------|-----------------|---------|
-| Digital Surf           | *.pro*                 | Yes             | Yes     |
+| Digital Surf           | `.pro`                 | Yes             | Yes     |
 
 ### `Reflectance` class
 
 | Manufacturer           | File Format            | Reading         | Writing |
 |------------------------|------------------------|-----------------|---------|
-| RAS project            | *.rmf*                 | Yes             | Yes     |
+| RAS project            | `.rmf`                 | Yes             | Yes     |
 
 ### `Series` class
 
 | Manufacturer           | File Format            | Reading         | Writing |
 |------------------------|------------------------|-----------------|---------|
-| Digital Surf           | *.ssur*                | No              | Yes     |
+| Digital Surf           | `.ssur`                | No              | Yes     |
 
-## Quick start
+## Getting Started
 
 **RAS** adopts a simple workflow for the analysis of surface topography:
 1. Import
@@ -85,6 +85,10 @@ figure;
 S.plot();
 
 ```
+
+To learn how to use the RAS framework, see also: 
+- the Getting Started Live Script: [GettingStarted.mlx](https://github.com/roughscience/RAS/toolbox/doc/GettingStarted.mlx)
+- The example Live Scripts: [GettingStarted.mlx](https://github.com/roughscience/RAS/toolbox/examples)
 
 ## Installation
 
