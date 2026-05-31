@@ -72,7 +72,7 @@ classdef ProfileTest < matlab.unittest.TestCase
             expSolution.x0 = 0;
             expSolution.dx = 1;
             expSolution.Xunit = "µm";
-            expSolution.dz = 1;
+            expSolution.dz = 1E-8;
             expSolution.Z = nan;
             expSolution.Zunit = "µm";
             expSolution.NMPpercent = 100;
@@ -89,7 +89,7 @@ classdef ProfileTest < matlab.unittest.TestCase
             expSolution.x0 = 0;
             expSolution.dx = 1;
             expSolution.Xunit = "µm";
-            expSolution.dz = 1;
+            expSolution.dz = 1E-8;
             expSolution.Z = nan(512, 1);
             expSolution.Zunit = "µm";
             expSolution.NMPpercent = 100;

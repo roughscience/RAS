@@ -87,7 +87,7 @@ classdef SurfaceTest < matlab.unittest.TestCase
             expSolution.y0 = 0;
             expSolution.dy = 1;
             expSolution.Yunit = "µm";
-            expSolution.dz = 1;
+            expSolution.dz = 1E-8;
             expSolution.Z = nan;
             expSolution.Zunit = "µm";
             expSolution.NMPpercent = 100;
@@ -108,7 +108,7 @@ classdef SurfaceTest < matlab.unittest.TestCase
             expSolution.y0 = 0;
             expSolution.dy = 1;
             expSolution.Yunit = "µm";
-            expSolution.dz = 1;
+            expSolution.dz = 1E-8;
             expSolution.Z = nan(512, 512);
             expSolution.Zunit = "µm";
             expSolution.NMPpercent = 100;
@@ -129,7 +129,7 @@ classdef SurfaceTest < matlab.unittest.TestCase
             expSolution.y0 = 0;
             expSolution.dy = 1;
             expSolution.Yunit = "µm";
-            expSolution.dz = 1;
+            expSolution.dz = 1E-8;
             expSolution.Z = nan(480, 640);
             expSolution.Zunit = "µm";
             expSolution.NMPpercent = 100;
