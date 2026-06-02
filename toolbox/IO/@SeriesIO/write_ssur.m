@@ -37,7 +37,8 @@ function SE = write_ssur(SE, filename)
 %
 % References: 
 %
-%     None
+%     This file is a modified version of code written by Thierry Tison
+%     (2018)
 %
 % Author: R. Guibert
 % Date: 17/10/2025
