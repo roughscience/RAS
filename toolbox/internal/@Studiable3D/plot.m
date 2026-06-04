@@ -78,7 +78,7 @@ PS = DefaultStyle;
 PS.apply();
 
 % Apply colormap
-cmap = optimizecolormap(S, 10);
+cmap = optimizeColorMap(S, 10);
 colormap(cmap);
 
 % Remove line display on surface and add shading
@@ -92,12 +92,12 @@ lighting gouraud;
 rotate3d on;
 
 % Draw plot with all previous settings
-drawnow
+drawnow;
 
 end
 
 %% Helpers function
-function cmap = optimizecolormap(S, percentages)
+function cmap = optimizeColorMap(S, percentages)
 
 arguments
     S Studiable3D
