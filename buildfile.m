@@ -1,6 +1,19 @@
 function plan = buildfile
 % Run build automation tool
+% This file is only for toolbox packaging automation and quality of life
+% It is not required to run classes and methods from the RAS framework
 
+% Check MATLAB version compatibility
+minimumMATLABVersion = "R2024a";
+olderRelease = isMATLABReleaseOlderThan(minimumMATLABVersion, "release");
+if olderRelease
+    error("RAS:minimumMATLABVersion", ...
+          "MATLAB " + minimumMATLABVersion + ...
+          " is required to use build automation.");
+
+else
+
+% Import tasks
 import matlab.buildtool.tasks.CodeIssuesTask
 import matlab.buildtool.tasks.TestTask
 
@@ -22,16 +35,20 @@ plan("package").Dependencies = ["check" "test"];
 
 end
 
+end
+
 function archiveTask(~)
 % Create ZIP file
-filename = fullfile("archive", "source_" + ...
-    string(datetime("now", Format="yyyy_MM_dd_HH_mm_ss")));
+filename = fullfile("archive", "RAS_" + ...
+    string(datetime("now", Format = "yyyy_MM_dd_HH_mm_ss")));
 zip(filename, "*");
+
 end
 
 function packageTask(~)
 % Package toolbox in a toolbox installation file
 projectFile = "toolboxPackaging.prj";
 outputFile = fullfile("release", "RAS");
-matlab.addons.toolbox.packageToolbox(projectFile, outputFile)
+matlab.addons.toolbox.packageToolbox(projectFile, outputFile);
+
 end
