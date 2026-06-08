@@ -6,8 +6,8 @@
     <param.company />
     <param.summary>RAS: Roughness Analysis System</param.summary>
     <param.description>RAS: Roughness Analysis System is a MATLAB toolbox for the multiscale roughness analysis and advanced statistical analysis.</param.description>
-    <param.screenshot>${PROJECT_ROOT}\images\abrasion_RAS_workflow.png</param.screenshot>
-    <param.version>0.0.1</param.version>
+    <param.screenshot>D:\Téléchargements\Logo_RAS_V2_ChatGPT_dark_github.png</param.screenshot>
+    <param.version>1.0.0</param.version>
     <param.output>${PROJECT_ROOT}\RAS.mltbx</param.output>
     <param.products.name />
     <param.products.id />

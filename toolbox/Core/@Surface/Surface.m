@@ -63,7 +63,7 @@ classdef Surface < Studiable3D
                 S.y0 = 0;
                 S.dy = 1;
                 S.Yunit = "µm";
-                S.dz = 1e-8;
+                S.dz = 1e-6;
                 S.Z = nan;
                 S.Zunit = "µm";
                 S.NMPpercent = 100 .* sum(isnan(S.Z), 'all') ...
@@ -102,7 +102,7 @@ classdef Surface < Studiable3D
                     S.y0 = 0;
                     S.dy = 1;
                     S.Yunit = "µm";
-                    S.dz = 1e-8;
+                    S.dz = 1e-6;
                     S.Z = nan(S.Ny, S.Nx);
                     S.Zunit = "µm";
                     S.NMPpercent = 100 .* sum(isnan(S.Z), 'all') ...

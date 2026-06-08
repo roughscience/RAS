@@ -73,7 +73,7 @@ classdef Reflectance < Studiable3D
                 R.y0 = 0;
                 R.dy = 1;
                 R.Yunit = "µm";
-                R.dz = 1e-8;
+                R.dz = 1e-6;
                 R.Z = nan;
                 R.Zunit = "µm";
                 R.NMPpercent = 100 .* sum(isnan(R.Z), 'all') ...
@@ -120,7 +120,7 @@ classdef Reflectance < Studiable3D
                     R.y0 = 0;
                     R.dy = 1;
                     R.Yunit = "µm";
-                    R.dz = 1e-8;
+                    R.dz = 1e-6;
                     R.Z = nan(R.Ny, R.Nx);
                     R.Zunit = "µm";
                     R.NMPpercent = 100 .* sum(isnan(R.Z), 'all') ...
