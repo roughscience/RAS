@@ -2,10 +2,10 @@
   <configuration file="C:\Users\Robin\Documents\Lab\RAS\toolboxPackaging.prj" location="C:\Users\Robin\Documents\Lab\RAS" name="toolboxPackaging" target="target.toolbox" target-name="Package Toolbox">
     <param.appname>RAS</param.appname>
     <param.authnamewatermark>Robin Guibert</param.authnamewatermark>
-    <param.email />
+    <param.email>robinguibert.contact@gmail.com</param.email>
     <param.company />
     <param.summary>RAS: Roughness Analysis System</param.summary>
-    <param.description>RAS: Roughness Analysis System is a MATLAB toolbox for the multiscale roughness analysis and advanced statistical analysis.</param.description>
+    <param.description>RAS is an open-source MATLAB framework for surface topography and roughness multiscale analysis.</param.description>
     <param.screenshot>D:\Téléchargements\Logo_RAS_V2_ChatGPT_dark_github.png</param.screenshot>
     <param.version>1.0.0</param.version>
     <param.output>${PROJECT_ROOT}\RAS.mltbx</param.output>
@@ -79,7 +79,6 @@ derived</param.exclude.filters>
     <param.additional.sw.mac.url />
     <param.additional.sw.linux.url />
     <unset>
-      <param.email />
       <param.company />
       <param.output />
       <param.products.name />
@@ -113,6 +112,7 @@ derived</param.exclude.filters>
     </fileset.rootdir>
     <fileset.rootfiles>
       <file>${PROJECT_ROOT}\LICENSE</file>
+      <file>${PROJECT_ROOT}\NOTICE</file>
       <file>${PROJECT_ROOT}\README.md</file>
       <file>${PROJECT_ROOT}\toolbox</file>
     </fileset.rootfiles>
