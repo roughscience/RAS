@@ -58,6 +58,66 @@ Surface topography is an ever growing research and engineering field, but lacks 
 |------------------------|------------------------|-----------------|---------|
 | Digital Surf           | `.ssur`                | No              | Yes     |
 
+## Available parameters
+
+### Field parameters for the `Surface` class
+
+The following field parameters from the ISO 25 178-2 standard are available for the `Surface` class:
+
+| Category     | Parameter  | Full Parameter Name               | Validated Against |
+|--------------|------------|-----------------------------------|-------------------|
+| Height       | `Sq`       | Root-mean-square height           | MountainsMap      |
+| Height       | `Ssk`      | Skewness                          | MountainsMap      |
+| Height       | `Sku`      | Kurtosis                          | MountainsMap      |
+| Height       | `Sp`       | Maximum peak height               | MountainsMap      |
+| Height       | `Sv`       | Maximum pit depth                 | MountainsMap      |
+| Height       | `Sz`       | Maximum height                    | MountainsMap      |
+| Height       | `Sa`       | Arithmetic mean height            | MountainsMap      |
+|--------------|------------|-----------------------------------|-------------------|
+| Spatial      | `Sal`      | Autocorrelation length            | MountainsMap      |
+| Spatial      | `Str`      | Texture-aspect ratio              | MountainsMap      |
+|--------------|------------|-----------------------------------|-------------------|
+| Hybrid       | `Sdq`      | Root-mean-square gradient         | MountainsMap      |
+| Hybrid       | `Sdr`      | Developed interfacial area ratio  | MountainsMap      |
+|--------------|------------|-----------------------------------|-------------------|
+| Functional   | `Smr`      | Areal material ratio              | MountainsMap      |
+| Functional   | `Smc`      | Inverse areal material ratio      | MountainsMap      |
+| Functional   | `Sdc`      | Material ratio height difference  | MountainsMap      |
+| Functional   | `Vmp`      | Peak material volume              | MountainsMap      |
+| Functional   | `Vmc`      | Core material volume              | MountainsMap      |
+| Functional   | `Vvc`      | Core void volume                  | MountainsMap      |
+| Functional   | `Vvv`      | Pit void volume                   | MountainsMap      |
+| Functional   | `Sk`       | Core Height                       | MountainsMap      |
+| Functional   | `Spk`      | Reduced peak height               | MountainsMap      |
+| Functional   | `Svk`      | Reduced pit depth                 | MountainsMap      |
+| Functional   | `Smrk1`    | Upper bearing area                | MountainsMap      |
+| Functional   | `Smrk2`    | Lower bearing area                | MountainsMap      |
+
+### Field parameters for the `Profile` class
+
+The following field parameters from the ISO 21 920-2 standard are available for the `Profile` class:
+
+| Category     | Parameter  | Full Parameter Name               | Validated Against |
+|--------------|------------|-----------------------------------|-------------------|
+| Height       | `Rq`       | Root-mean-square height           | MountainsMap      |
+| Height       | `Rsk`      | Skewness                          | MountainsMap      |
+| Height       | `Rku`      | Kurtosis                          | MountainsMap      |
+| Height       | `Rt`       | Total height                      | MountainsMap      |
+| Height       | `Rpt`      | Maximum hill height               | MountainsMap      |
+| Height       | `Rp`       | Mean hill height                  | MountainsMap      |
+| Height       | `Rvt`      | Maximum dale depth                | MountainsMap      |
+| Height       | `Rv`       | Mean dale depth                   | MountainsMap      |
+| Height       | `Rzx`      | Maximum height                    | MountainsMap      |
+| Height       | `Rz`       | Mean height                       | MountainsMap      |
+| Height       | `Ra`       | Arithmetic mean absolute height   | MountainsMap      |
+|--------------|------------|-----------------------------------|-------------------|
+| Hybrid       | `Rdq`      | Root-mean-square gradient         | MountainsMap      |
+| Hybrid       | `Rda`      | Arithmetic mean absolute gradient | MountainsMap      |
+| Hybrid       | `Rdt`      | Maximum absolute gradient         | MountainsMap      |
+| Hybrid       | `Rdl`      | Developed length                  | MountainsMap      |
+| Hybrid       | `Rdr`      | Developed length ratio            | MountainsMap      |
+|--------------|------------|-----------------------------------|-------------------|
+
 ## Getting Started
 
 **RAS** adopts a simple workflow for the analysis of surface topography:
@@ -87,7 +147,7 @@ S.plot();
 ```
 
 To learn how to use the RAS framework, see also: 
-- the Getting Started Live Script: [GettingStarted.mlx](https://github.com/roughscience/RAS/blob/doc/toolbox/doc/GettingStarted.mlx)
+- the Getting Started Live Script: [GettingStarted.mlx](https://github.com/roughscience/RAS/blob/doc/toolbox/doc)
 - The example Live Scripts: [RAS examples](https://github.com/roughscience/RAS/tree/doc/toolbox/examples)
 
 ## Installation
