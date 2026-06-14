@@ -30,6 +30,8 @@ Surface topography is an ever growing research and engineering field, but lacks 
 
 ## Data compatibility
 
+The following file formats are compatible with the **RAS framwork**, including data measured with common profilometers, such as interferometers, confocal microscopes, focus variation microscopes, tactile profilometers and atomic force microscopes.
+
 ### `Surface` class
 
 | Manufacturer           | File Format            | Reading         | Writing |
@@ -73,13 +75,10 @@ The following field parameters from the ISO 25 178-2 standard are available for 
 | Height       | `Sv`       | Maximum pit depth                 | MountainsMap      |
 | Height       | `Sz`       | Maximum height                    | MountainsMap      |
 | Height       | `Sa`       | Arithmetic mean height            | MountainsMap      |
-|--------------|------------|-----------------------------------|-------------------|
 | Spatial      | `Sal`      | Autocorrelation length            | MountainsMap      |
 | Spatial      | `Str`      | Texture-aspect ratio              | MountainsMap      |
-|--------------|------------|-----------------------------------|-------------------|
 | Hybrid       | `Sdq`      | Root-mean-square gradient         | MountainsMap      |
 | Hybrid       | `Sdr`      | Developed interfacial area ratio  | MountainsMap      |
-|--------------|------------|-----------------------------------|-------------------|
 | Functional   | `Smr`      | Areal material ratio              | MountainsMap      |
 | Functional   | `Smc`      | Inverse areal material ratio      | MountainsMap      |
 | Functional   | `Sdc`      | Material ratio height difference  | MountainsMap      |
@@ -110,13 +109,11 @@ The following field parameters from the ISO 21 920-2 standard are available for 
 | Height       | `Rzx`      | Maximum height                    | MountainsMap      |
 | Height       | `Rz`       | Mean height                       | MountainsMap      |
 | Height       | `Ra`       | Arithmetic mean absolute height   | MountainsMap      |
-|--------------|------------|-----------------------------------|-------------------|
 | Hybrid       | `Rdq`      | Root-mean-square gradient         | MountainsMap      |
 | Hybrid       | `Rda`      | Arithmetic mean absolute gradient | MountainsMap      |
 | Hybrid       | `Rdt`      | Maximum absolute gradient         | MountainsMap      |
 | Hybrid       | `Rdl`      | Developed length                  | MountainsMap      |
 | Hybrid       | `Rdr`      | Developed length ratio            | MountainsMap      |
-|--------------|------------|-----------------------------------|-------------------|
 
 ## Getting Started
 
