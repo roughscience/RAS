@@ -28,6 +28,69 @@ Surface topography is an ever growing research and engineering field, but lacks 
 - **First-class extensibility**: Build your own algorithms with **RAS** or create your custom studiable by inheriting the `Studiable3D` class or the `Studiable2D` class, such as thermal maps or force curves, and be instantly compatible with all **RAS** workflow tools.
 - **Modern MATLAB features**: **RAS** uses `OOP` classes, method chaining, argument validation with the `arguments` block and the `class-based unit test framework`.
 
+## Getting Started
+
+**RAS** adopts a simple workflow for the analysis of surface topography:
+1. Import
+2. Clean
+3. Analyze
+4. Visualize
+
+Here is a simple example to get started with RAS:
+
+```matlab
+
+% Import data
+filename = fullfile("data", "abrasion.sur");
+S = Surface(filename);
+
+% Clean data
+S = S.removeForm(3).fill().removeForm(3);
+
+% Analyze data
+parameters = S.fieldParameters();
+
+% Visualize data
+figure;
+S.plot();
+
+```
+
+To learn how to use the RAS framework, see also: 
+- the Getting Started Live Script: [GettingStarted.mlx](https://github.com/roughscience/RAS/blob/doc/toolbox/doc)
+- The example Live Scripts: [RAS examples](https://github.com/roughscience/RAS/tree/doc/toolbox/examples)
+
+## Installation
+
+RAS requires MATLAB R2023a or newer.
+
+`Option 1`: Installation from MATLAB Central File Exchange (Recommended)
+1. Download the latest `RAS.mltbx` file from the File Exchange page.
+2. Double-click the file in MATLAB to install **RAS** on your computer or enter in MATLAB command line:
+```matlab
+
+agreeToLicense = true;
+matlab.addons.toolbox.installToolbox("RAS.mltbx", agreeToLicense);
+
+```
+
+`Option 2`: Installation from GitHub
+1. Download the latest `RAS.mltbx` file from the Releases page on GitHub.
+2. Double-click the file in MATLAB to install **RAS** on your computer or enter in MATLAB command line:
+```matlab
+
+agreeToLicense = true;
+matlab.addons.toolbox.installToolbox("RAS.mltbx", agreeToLicense);
+
+```
+
+`Option 3`: Clone the GitHub repository
+1. Clone the repository by entering the following command in a terminal (MacOs, Linux) or CMD Prompt (Windows):
+```
+git clone https://github.com/roughscience/RAS.git
+```
+2. Add the `RAS` folder and its subfolders to your MATLAB path.
+
 ## Data compatibility
 
 The following file formats are compatible with the **RAS framwork**, including data measured with common profilometers, such as interferometers, confocal microscopes, focus variation microscopes, tactile profilometers and atomic force microscopes.
@@ -114,69 +177,6 @@ The following field parameters from the ISO 21 920-2 standard are available for 
 | Hybrid       | `Rdt`      | Maximum absolute gradient         | MountainsMap      |
 | Hybrid       | `Rdl`      | Developed length                  | MountainsMap      |
 | Hybrid       | `Rdr`      | Developed length ratio            | MountainsMap      |
-
-## Getting Started
-
-**RAS** adopts a simple workflow for the analysis of surface topography:
-1. Import
-2. Clean
-3. Analyze
-4. Visualize
-
-Here is a simple example to get started with RAS:
-
-```matlab
-
-% Import data
-filename = fullfile("data", "abrasion.sur");
-S = Surface(filename);
-
-% Clean data
-S = S.removeForm(3).fill().removeForm(3);
-
-% Analyze data
-parameters = S.fieldParameters();
-
-% Visualize data
-figure;
-S.plot();
-
-```
-
-To learn how to use the RAS framework, see also: 
-- the Getting Started Live Script: [GettingStarted.mlx](https://github.com/roughscience/RAS/blob/doc/toolbox/doc)
-- The example Live Scripts: [RAS examples](https://github.com/roughscience/RAS/tree/doc/toolbox/examples)
-
-## Installation
-
-RAS requires MATLAB R2023a or newer.
-
-`Option 1`: Installation from MATLAB Central File Exchange (Recommended)
-1. Download the latest `RAS.mltbx` file from the File Exchange page.
-2. Double-click the file in MATLAB to install **RAS** on your computer or enter in MATLAB command line:
-```matlab
-
-agreeToLicense = true;
-matlab.addons.toolbox.installToolbox("RAS.mltbx", agreeToLicense);
-
-```
-
-`Option 2`: Installation from GitHub
-1. Download the latest `RAS.mltbx` file from the Releases page on GitHub.
-2. Double-click the file in MATLAB to install **RAS** on your computer or enter in MATLAB command line:
-```matlab
-
-agreeToLicense = true;
-matlab.addons.toolbox.installToolbox("RAS.mltbx", agreeToLicense);
-
-```
-
-`Option 3`: Clone the GitHub repository
-1. Clone the repository by entering the following command in a terminal (MacOs, Linux) or CMD Prompt (Windows):
-```
-git clone https://github.com/roughscience/RAS.git
-```
-2. Add the `RAS` folder and its subfolders to your MATLAB path.
 
 ## Contributing
 
