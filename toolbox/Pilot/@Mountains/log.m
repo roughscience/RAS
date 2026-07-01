@@ -18,6 +18,7 @@ function MNT = log(MNT, options)
 % 
 %     Parallel  logical  Option for compatibility for batch with multiple
 %                        processes
+%                        {false}
 %  
 % Output
 %
@@ -59,7 +60,8 @@ arguments
 end
 
 % Open the "mountains.log" file
-fid = fopen("mountains.log", "Wt");
+mountainsCommandFile = "mountains.log";
+fid = fopen(mountainsCommandFile, "Wt");
 
 % Loop through template files
 for template = MNT.templates.files.'
