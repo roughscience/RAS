@@ -1,5 +1,5 @@
 function FSArray = splitFiles(FS, nSplit)
-% addFiles - Add files to a FileSystem files properties
+% splitfiles - Split a FileSystem instance into sub-instances
 %
 % Syntax
 %
@@ -62,9 +62,8 @@ FSArray = cell(nSplit, 1);
 idxStep = ceil(nFiles ./ nSplit);
 
 for ii = 1:nSplit
-
     % Create a sub FileSystem instance
-    subFS = splitFiles2();
+    subFS = FileSystem(fullPath = FS.fullPath);
 
     % Define indexes for files array indexing
     startIdx = 1 + idxStep .* (ii - 1);

@@ -59,6 +59,7 @@ derived</param.exclude.filters>
     <param.getting.started.guide />
     <param.matlabpath.excludes>
       <item>/tests</item>
+      <item>/</item>
     </param.matlabpath.excludes>
     <param.javaclasspath.excludes />
     <param.exported.on.package>false</param.exported.on.package>
