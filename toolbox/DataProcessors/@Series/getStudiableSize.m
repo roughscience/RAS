@@ -54,7 +54,7 @@ for ii = 1:numel(SE.data)
     % Check if data are a Surface instance
     if isa(SE.data{ii}, "Studiable")
         % Apply function to the Surface instance
-        studiableSizes =  [studiableSizes; size(SE.data{ii}.Z)];
+        studiableSizes = [studiableSizes; size(SE.data{ii}.Z)];
 
     % Recursive loop through data stored inside the Series instance
     elseif isa(SE.data{ii}, "Series")
@@ -65,8 +65,8 @@ for ii = 1:numel(SE.data)
             % Check if data are a Surface instance
             if isa(currentObj.data{jj}, "Studiable")
                 % Apply function to the Studiable instance
-                studiableSizes =  [studiableSizes; ...
-                    size(currentObj.data{ii}.Z)];
+                studiableSizes = [studiableSizes; ...
+                    size(currentObj.data{jj}.Z)];
 
             % Check if data are a Series instance
             elseif isa(currentObj.data{jj}, "Series")

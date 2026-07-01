@@ -121,7 +121,7 @@ for ii = 1:numel(SE.data)
             elseif isa(currentObj.data{jj}, "Series")
                 % Propagate function to the Series instance
                 currentObj.data{jj} = ...
-                    recursivewrite(fid, currentObj.data{jj}, nStudiables);
+                    recursiveWrite(fid, currentObj.data{jj}, nStudiables);
 
             end
 
