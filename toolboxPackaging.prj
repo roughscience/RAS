@@ -9,9 +9,27 @@
     <param.screenshot>D:\Téléchargements\Logo_RAS_V2_ChatGPT_dark_github.png</param.screenshot>
     <param.version>1.0.0</param.version>
     <param.output>${PROJECT_ROOT}\RAS.mltbx</param.output>
-    <param.products.name />
-    <param.products.id />
-    <param.products.version />
+    <param.products.name>
+      <item>MATLAB</item>
+      <item>Curve Fitting Toolbox</item>
+      <item>Image Processing Toolbox</item>
+      <item>Parallel Computing Toolbox</item>
+      <item>Statistics and Machine Learning Toolbox</item>
+    </param.products.name>
+    <param.products.id>
+      <item>1</item>
+      <item>60</item>
+      <item>17</item>
+      <item>80</item>
+      <item>19</item>
+    </param.products.id>
+    <param.products.version>
+      <item>9.14</item>
+      <item>3.9</item>
+      <item>11.7</item>
+      <item>7.8</item>
+      <item>12.5</item>
+    </param.products.version>
     <param.platforms />
     <param.guid>a22ec51e-bf4b-4b2c-9ffe-a7e29d2a9e05</param.guid>
     <param.exclude.filters>% List files contained in your toolbox folder that you would like to exclude
@@ -82,9 +100,6 @@ derived</param.exclude.filters>
     <unset>
       <param.company />
       <param.output />
-      <param.products.name />
-      <param.products.id />
-      <param.products.version />
       <param.platforms />
       <param.exclude.pcodedmfiles />
       <param.examples />
