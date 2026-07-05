@@ -57,8 +57,8 @@ S.plot();
 ```
 
 To learn how to use the RAS framework, see also: 
-- the Getting Started Live Script: [GettingStarted.mlx](https://github.com/roughscience/RAS/blob/doc/toolbox/doc)
-- The example Live Scripts: [RAS examples](https://github.com/roughscience/RAS/tree/doc/toolbox/examples)
+- the Getting Started Live Script: [GettingStarted.mlx](https://github.com/roughscience/RAS/blob/master/toolbox/doc)
+- The example Live Scripts: [RAS examples](https://github.com/roughscience/RAS/tree/master/toolbox/examples)
 
 ## Installation
 
@@ -182,8 +182,8 @@ The following field parameters from the ISO 21 920-2 standard are available for 
 
 RAS is an open-source project and contributions are welcome.
 
-- `Found a bug?` Please open an Issue on GitHub.
-- `Want more compatible formats or new parameters?` Open an Issue or a Pull request on GitHub.
+- `Found a bug?` Please open an [Issue](https://github.com/roughscience/RAS/issues) on GitHub.
+- `Want more compatible formats or new parameters?` Open an [Issue](https://github.com/roughscience/RAS/issues) or a [Pull Request](https://github.com/roughscience/RAS/pulls) on GitHub.
 Please add appropriate unit tests to your contribution to ensure validation.
 
 ## License
