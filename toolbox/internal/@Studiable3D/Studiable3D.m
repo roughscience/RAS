@@ -79,6 +79,7 @@ classdef (Abstract) Studiable3D < Studiable
 
         %% Data validation
         scales = validateScale(S, scales)
+        scales = scaleRange(S, options)
 
     end
 
