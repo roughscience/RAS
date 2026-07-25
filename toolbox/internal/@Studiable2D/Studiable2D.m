@@ -67,6 +67,11 @@ classdef (Abstract) Studiable2D < Studiable
 
         %% Conversion
         mat = toTensor(P)
+
+        %% Data validation
+        scales = validateScale(S, scales)
+        scales = scaleRange(S, options)
+
     end
 
 end

@@ -1,6 +1,6 @@
 function scales = validateScale(S, scales)
 % validateScale - Validate scales regarding the scale range of a
-% Studiable3d instance
+% Studiable3D instance
 %
 % Syntax
 %
