@@ -82,7 +82,6 @@ scales = S.validateScale(scales);
 lowestResolution = min([S.dx, S.dy]);
 
 % Convert resolution in kernel sizes 
-% kernelSizes = round(scales ./ lowestResolution ./ 2);
 kernelSizes = round(scales ./ lowestResolution);
 
 for ii = 1:numel(kernelSizes)
