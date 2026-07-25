@@ -45,14 +45,12 @@ arguments
     
 end
 
-% Determine the highest value of lateral resolution
-minStudiableScale = max([S.dy S.dx]);
-
-% Determine the lowest value of lateral length
-maxStudiableScale = max([S.dy .* (S.Ny - 1) S.dx .* (S.Nx - 1)]);
+% Determine the scale range of the Studiable3D instance
+allowedScaleRange = S.scaleRange();
 
 % Keep scales inside the scale range of the Studiable3D instance
-scales = scales(scales >= minStudiableScale & scales <= maxStudiableScale);
+scales = scales(scales >= allowedScaleRange(1) ...
+              & scales <= allowedScaleRange(2));
 
 % Raise error if scales is empty
 if isempty(scales)
