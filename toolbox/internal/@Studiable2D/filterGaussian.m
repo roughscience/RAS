@@ -23,7 +23,7 @@ function [PLP, PHP] = filterGaussian(P, scales, options)
 %                                   added to the File properties of the
 %                                   Studiable3D instance. Useful when
 %                                   working with scales smaller that
-%                                   Studiable3D instance lateral
+%                                   Studiable2D instance lateral
 %                                   resolution (dx)
 %                                   {1}
 %     collectOutput         logical If true, output instances PLP and PHP
@@ -75,7 +75,7 @@ arguments
 end
 
 % Validate scales and remove scales outside of the scale range of the
-% Studiable3D instance
+% Studiable2D instance
 scales = P.validateScale(scales);
 
 % Determine lowest lateral resolutions
@@ -99,7 +99,7 @@ nScales = numel(scales);
 % Initialize first ouput argument
 if nScales > 1
     % If multiple scales, output is a Series instance. Otherwise, output is
-    % a Studiable3D instance
+    % a Studiable2D instance
     PLP = Series();
     if nargout > 1 || options.collectOutput
         % Same if second output argument is asked or collectOuput options
@@ -112,10 +112,10 @@ end
 
 % Loop through scales
 for ii = 1:nScales
-    % Compute the low-pass filtered Studiable3D instance
+    % Compute the low-pass filtered Studiable2D instance
     PLPtemp = filterGaussianISO16610(P, scales(ii));
 
-    % Add prefix and suffix to Studiable3D instance File property
+    % Add prefix and suffix to Studiable2D instance File property
     % A scaling factor is applied to the scale to allowed scales smaller
     % than unit, e.g., nm scale with µm units
     scaleString = round(scales(ii) .* options.stringScalingFactor);
@@ -123,12 +123,12 @@ for ii = 1:nScales
     PLPtemp.File = "gaussian_" + PLPtemp.File + "_LP_" + scaleString;
     
     if nScales > 1
-        % If multiple scales, add current Studiable3D instance to the
+        % If multiple scales, add current Studiable2D instance to the
         % output Series
         PLP = PLP.push(PLPtemp);
 
     else
-        % Otherwise, output is a Studiable3D instance
+        % Otherwise, output is a Studiable2D instance
         PLP = PLPtemp;
 
     end
@@ -147,7 +147,7 @@ for ii = 1:nScales
             PHP = PHP.push(PHPtemp);
             
         else
-            % Otherwise, output is a Studiable3D instance
+            % Otherwise, output is a Studiable2D instance
             PHP = PHPtemp;
 
         end
@@ -174,7 +174,7 @@ end
 
 %% Helper function
 function P = filterGaussianISO16610(P, cutoff)
-% Compute a Studiable3D instance filtered by a gaussian filter according to
+% Compute a Studiable2D instance filtered by a gaussian filter according to
 % ISO 16610-21 standard
     
 % Compute spatial sigma, i.e., sigma in µm
