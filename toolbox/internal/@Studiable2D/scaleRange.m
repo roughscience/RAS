@@ -1,9 +1,9 @@
-function scales = scaleRange(R, options)
+function scales = scaleRange(P, options)
 % scaleRange - Get the scale range of a Studiable2D instance
 %
 % Syntax
 %
-%     scales = R.scaleRange()
+%     scales = P.scaleRange()
 %
 % Description
 %
@@ -12,7 +12,7 @@ function scales = scaleRange(R, options)
 %
 % Input arguments
 %
-%     R        Studiable2D
+%     P        Studiable2D
 %
 % Parameter name/value pairs   {default}
 % 
@@ -27,13 +27,13 @@ function scales = scaleRange(R, options)
 % Example 1
 %
 %     % Get the scale range of a Studiable2D instance
-%     scales = R.scaleRange();
+%     scales = P.scaleRange();
 %
 % Example 2
 %
 %     % Get the scale range of a Studiable2D instance with a selected
 %     method
-%     scales = R.scaleRange(method = "observable");
+%     scales = P.scaleRange(method = "observable");
 %
 % See also: Studiable2D, Profile, validateScale
 %
@@ -45,17 +45,17 @@ function scales = scaleRange(R, options)
 % Date: 26/07/2026
 
 arguments
-    R Studiable2D
+    P Studiable2D
     options.method (1,1) string {mustBeMember(options.method, ...
         ["full", "observable"])} = "full"
 
 end
 
 % Determine the highest value of lateral resolution
-minStudiableScale = R.dx;
+minStudiableScale = P.dx;
 
 % Determine the lowest value of lateral length
-maxStudiableScale = R.dx .* (R.Nx - 1);
+maxStudiableScale = P.dx .* (P.Nx - 1);
 
 % Compute the scale range of the Studiable2D instance
 switch (options.method)

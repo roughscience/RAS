@@ -58,6 +58,7 @@ classdef (Abstract) Studiable2D < Studiable
         %% Profile processing
         P = fill(P)
         [P, Pform, formCoeff] = removeForm(P, order)
+        [PLP, PHP] = filterGaussian(P, scales, options)
 
         %% Data update
         P = update(P, Z)
@@ -69,8 +70,8 @@ classdef (Abstract) Studiable2D < Studiable
         mat = toTensor(P)
 
         %% Data validation
-        scales = validateScale(S, scales)
-        scales = scaleRange(S, options)
+        scales = scaleRange(P, options)
+        scales = validateScale(P, scales)
 
     end
 

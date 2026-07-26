@@ -78,8 +78,8 @@ classdef (Abstract) Studiable3D < Studiable
         mat = toTensor(S)
 
         %% Data validation
-        scales = validateScale(S, scales)
         scales = scaleRange(S, options)
+        scales = validateScale(S, scales)
 
     end
 

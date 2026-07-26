@@ -138,11 +138,11 @@ for ii = 1:nScales
         % collectOuput options is true
         SHPtemp = S - SLPtemp;
 
-        % Add prefix and suffix to Surface instance File property
+        % Add prefix and suffix to Studiable3D instance File property
         SHPtemp.File = "gaussian_" + SHPtemp.File + "_HP_" + scaleString;
 
         if nScales > 1
-            % If multiple scales, add current Surface instance to the
+            % If multiple scales, add current Studiable3D instance to the
             % output Series
             SHP = SHP.push(SHPtemp);
             

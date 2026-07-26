@@ -1,10 +1,10 @@
-function scales = validateScale(R, scales)
+function scales = validateScale(P, scales)
 % validateScale - Validate scales regarding the scale range of a
 % Studiable2D instance
 %
 % Syntax
 %
-%     scales = R.validateScale(scales)
+%     scales = P.validateScale(scales)
 %
 % Description
 %
@@ -14,7 +14,7 @@ function scales = validateScale(R, scales)
 %
 % Input arguments
 %
-%     R      Studiable2D
+%     P      Studiable2D
 %     scales double
 %
 % Parameter name/value pairs   {default}
@@ -28,7 +28,7 @@ function scales = validateScale(R, scales)
 % Example 1
 %
 %     % Validate scales
-%     scales = R.validateScale(100:100:1000);
+%     scales = P.validateScale(100:100:1000);
 %
 % See also: Studiable2D, Profile, Series
 %
@@ -40,13 +40,13 @@ function scales = validateScale(R, scales)
 % Date: 26/07/2026
 
 arguments
-    R Studiable2D
+    P Studiable2D
     scales double {mustBeNonnegative, mustBeGreaterThan(scales, 0)}
     
 end
 
 % Determine the scale range of the Studiable2D instance
-allowedScaleRange = R.scaleRange();
+allowedScaleRange = P.scaleRange();
 
 % Keep scales inside the scale range of the Studiable2D instance
 scales = scales(scales >= allowedScaleRange(1) ...
