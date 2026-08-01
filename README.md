@@ -103,6 +103,7 @@ The following file formats are compatible with the **RAS framwork**, including d
 | Bruker                 | `.opd`                 | Yes             | No      |
 | Bruker Alicona         | `.al3d`                | Yes             | No      |
 | Zygo                   | `.dat`                 | Yes             | No      |
+| Sensofar               | `.plu`                 | Yes             | No      |
 | 3D Systems             | `.stl`                 | No              | Yes     |
 
 ### `Profile` class
