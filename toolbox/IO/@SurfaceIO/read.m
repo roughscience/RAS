@@ -71,9 +71,13 @@ switch extension
         % Read Bruker .opd file
         [S, h] = SurfaceIO.read_opd(filename);
 
+    case "plu"
+        % Read Sensorfar .plu file
+        [S, h] = SurfaceIO.read_plu(filename);
         
     otherwise
         % Raise error if used file format is not supported
-        error("File format not supported for reading");
+        error("RAS:FileReading:UnsupportedFileFormat", ...
+            "File format not supported for reading");
 
 end

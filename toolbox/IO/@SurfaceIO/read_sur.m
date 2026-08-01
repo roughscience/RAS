@@ -59,6 +59,7 @@ fid = fopen(filename, "r");
 % Check if file is opened
 if ~fid
     error("Unable to open file " + filename + ".");
+    
 end
 
 % Create header structure
