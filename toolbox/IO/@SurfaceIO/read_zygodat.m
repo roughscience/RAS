@@ -26,7 +26,7 @@ function [S, h] = read_zygodat(filename)
 % Example 1
 %
 %     % Read a Digital Surf .sur file
-%     filename = "sandblasting.dat"
+%     filename = "sandblasting.dat";
 %     S = SurfaceIO.read_zygodat(filename);
 %
 % See also: Surface, read

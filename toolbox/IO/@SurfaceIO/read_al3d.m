@@ -26,7 +26,7 @@ function [S, h] = read_al3d(filename)
 % Example 1
 %
 %     % Read an Alicona .al3d file
-%     filename = "sandblasting.al3d"
+%     filename = "sandblasting.al3d";
 %     S = SurfaceIO.read_al3d(filename);
 %
 % See also: Surface, read

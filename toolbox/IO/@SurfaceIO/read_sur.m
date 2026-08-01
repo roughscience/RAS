@@ -26,7 +26,7 @@ function [S, h] = read_sur(filename)
 % Example 1
 %
 %     % Read a Digital Surf .sur file
-%     filename = "sandblasting.sur"
+%     filename = "sandblasting.sur";
 %     S = SurfaceIO.read_sur(filename);
 %
 % See also: Surface, read
@@ -59,7 +59,7 @@ fid = fopen(filename, "r");
 % Check if file is opened
 if ~fid
     error("Unable to open file " + filename + ".");
-    
+
 end
 
 % Create header structure

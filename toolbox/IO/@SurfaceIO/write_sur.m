@@ -27,7 +27,7 @@ function S = write_sur(S, filename)
 %     % Write a Surface instance S into a Digital Surf .sur file
 %     S = Surface(512);
 %     S.Z = rand(512);
-%     filename = "sandblasting.sur"
+%     filename = "sandblasting.sur";
 %     SurfaceIO.write_sur(S, filename);
 %
 % See also: Surface, write

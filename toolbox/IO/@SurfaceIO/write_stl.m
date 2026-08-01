@@ -39,7 +39,7 @@ function S = write_stl(S, filename, options)
 %     % Write a Surface instance S into a binary .stl file
 %     S = Surface(512);
 %     S.Z = rand(512);
-%     filename = "sandblasting.stl"
+%     filename = "sandblasting.stl";
 %     SurfaceIO.write_stl(S, filename);
 %
 % Example 2
@@ -47,7 +47,7 @@ function S = write_stl(S, filename, options)
 %     % Write a Surface instance S into a text .stl file
 %     S = Surface(512);
 %     S.Z = rand(512);
-%     filename = "sandblasting.stl"
+%     filename = "sandblasting.stl";
 %     SurfaceIO.write_stl(S, filename, fileFormat = "text");
 %
 % See also: Surface, write

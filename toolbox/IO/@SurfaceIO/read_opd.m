@@ -27,7 +27,7 @@ function [S, h] = read_opd(filename, options)
 % Example 1
 %
 %     % Read a Bruker .opd file
-%     filename = "sandblasting.opd"
+%     filename = "sandblasting.opd";
 %     S = SurfaceIO.read_opd(filename);
 %
 % See also: Surface, read

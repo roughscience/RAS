@@ -7,7 +7,7 @@ function [S, h, I] = read_plu(filename)
 %
 % Description
 %
-%     read_plus reads a topography file from a Sensofar .plu file 
+%     read_plu reads a topography file from a Sensofar .plu file 
 %     and imports data into a Surface instance.
 %
 % Input arguments
@@ -27,7 +27,7 @@ function [S, h, I] = read_plu(filename)
 % Example 1
 %
 %     % Read a Sensofar .plu file
-%     filename = "sandblasting.plu"
+%     filename = "sandblasting.plu";
 %     S = SurfaceIO.read_plu(filename);
 %
 % See also: Surface, read
