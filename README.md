@@ -93,7 +93,7 @@ git clone https://github.com/roughscience/RAS.git
 
 ## Data compatibility
 
-The following file formats are compatible with the **RAS framwork**, including data measured with common profilometers, such as interferometers, confocal microscopes, focus variation microscopes, tactile profilometers and atomic force microscopes.
+The following file formats are compatible with the **RAS framework**, including data measured with common profilometers, such as interferometers, confocal microscopes, focus variation microscopes, tactile profilometers and atomic force microscopes.
 
 ### `Surface` class
 
