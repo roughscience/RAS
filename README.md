@@ -17,7 +17,7 @@ Surface topography is an ever growing research and engineering field, but lacks 
 ## Key features
 
 - **Core classes**: `Surface`, `Profile` and `Reflectance` to analyze surface topography efficiently.
-- **Data compatibility**: **RAS** can read .pro/.sur files (Digital Surf), .opd files (Bruker), .al3d files (Bruker Alicona), .dat files (Zygo).
+- **Data compatibility**: **RAS** can read `.pro`/`.sur` files (Digital Surf), `.opd` files (Bruker), `.al3d` files (Bruker Alicona), `.dat` files (Zygo), `.plu`/`.plux` files (Sensofar), `.x3p` files (OpenGPS).
 - **ISO standards**: Compute roughness parameters from **ISO 25178** (surface) and **ISO 21920** (profile).
 - **Fight the Parameter Rash**: Determine the relevant parameters for your analysis with the `RelevancyAnalyzer` class.
 - **Multiscale analysis**: Perform roughness multiscale analysis with a simple workflow.
@@ -104,6 +104,8 @@ The following file formats are compatible with the **RAS framwork**, including d
 | Bruker Alicona         | `.al3d`                | Yes             | No      |
 | Zygo                   | `.dat`                 | Yes             | No      |
 | Sensofar               | `.plu`                 | Yes             | No      |
+| Sensofar               | `.plux`                | Yes             | No      |
+| OpenGPS                | `.x3p`                 | Yes             | No      |
 | 3D Systems             | `.stl`                 | No              | Yes     |
 
 ### `Profile` class
@@ -128,7 +130,7 @@ The following file formats are compatible with the **RAS framwork**, including d
 
 ### Field parameters for the `Surface` class
 
-The following field parameters from the ISO 25 178-2 standard are available for the `Surface` class:
+The following field parameters from the ISO 25178-2 standard are available for the `Surface` class:
 
 | Category     | Parameter  | Full Parameter Name               | Validated Against |
 |--------------|------------|-----------------------------------|-------------------|
@@ -158,7 +160,7 @@ The following field parameters from the ISO 25 178-2 standard are available for 
 
 ### Field parameters for the `Profile` class
 
-The following field parameters from the ISO 21 920-2 standard are available for the `Profile` class:
+The following field parameters from the ISO 21920-2 standard are available for the `Profile` class:
 
 | Category     | Parameter  | Full Parameter Name               | Validated Against |
 |--------------|------------|-----------------------------------|-------------------|
