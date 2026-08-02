@@ -105,6 +105,7 @@ The following file formats are compatible with the **RAS framework**, including 
 | Zygo                   | `.dat`                 | Yes             | No      |
 | Sensofar               | `.plu`                 | Yes             | No      |
 | Sensofar               | `.plux`                | Yes             | No      |
+| Generic                | `.xyz`                 | Yes             | No      |
 | OpenGPS                | `.x3p`                 | Yes             | No      |
 | 3D Systems             | `.stl`                 | No              | Yes     |
 
