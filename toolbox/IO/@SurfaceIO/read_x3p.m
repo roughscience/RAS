@@ -150,6 +150,7 @@ S.Zunit = "µm";
 S.NMPpercent = 100 .* sum(isnan(S.Z), "all") ./ (S.Ny .* S.Nx);
 
 end
+
 %% Helper function
 function cleanUpTempDirectory(directoryPath)
     % Delete temporary directory

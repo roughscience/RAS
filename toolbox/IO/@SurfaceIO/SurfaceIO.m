@@ -43,6 +43,7 @@ classdef (Abstract) SurfaceIO
         [S, h] = read_al3d(filename)
         [S, h] = read_opd(filename, options)
         [S, h, I] = read_plu(filename)
+        [S, h, I] = read_plux(filename)
         [S, h] = read_x3p(filename)
 
         %% Specific writing functions

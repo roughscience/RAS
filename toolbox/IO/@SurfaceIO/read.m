@@ -75,6 +75,10 @@ switch extension
         % Read Sensorfar .plu file
         [S, h] = SurfaceIO.read_plu(filename);
 
+    case "plux"
+        % Read Sensorfar .plux file
+        [S, h] = SurfaceIO.read_plux(filename);
+
     case "x3p"
         % Read OpenGPS .x3p file
         [S, h] = SurfaceIO.read_x3p(filename);
