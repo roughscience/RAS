@@ -49,7 +49,7 @@ extension = string(lower(nameSplit{end}));
 % Select the suitable read method depending on detected file extension
 switch extension
     % Read surface
-    case {"sur"; "dat"; "al3d"; "opd"; "txt"}
+    case {"sur"; "dat"; "al3d"; "opd"; "plu"; "plux"; "x3p"}
         [S, h] = SurfaceIO.read(filename);
 
     % Read profile
