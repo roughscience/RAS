@@ -1,4 +1,4 @@
-function h = plot(P)
+function h = plot(P, options)
 % plot - Plot data from a Studiable2D instance
 %
 % Syntax
@@ -11,15 +11,21 @@ function h = plot(P)
 %
 % Input arguments
 %
-%     P     Studiable2D
+%     P                Studiable2D
 %
 % Parameter name/value pairs   {default}
 % 
-%     None
+%     Amplification    double           Z-axis length ratio. Must be a real
+%                                       positive value in percentage.
+%                                       If value is 0, the Z-axis length
+%                                       ratio is automatically computed
+%                                       depending on the Z-field data of
+%                                       the Studiable3D instance
+%                                       {80}
 %  
 % Output
 %
-%     h     plot_handle
+%     h                Plot handle
 %
 % Example 1
 %
@@ -38,6 +44,8 @@ function h = plot(P)
 
 arguments
     P Studiable2D
+    options.Amplification (1,1) double ...
+        {mustBeGreaterThanOrEqual(options.Amplification, 0)} = 80
 
 end
 
@@ -67,7 +75,8 @@ ha.YMinorTick = "on";
 
 % Display grids on plot
 grid on;
-grid minor;
+ha.XMinorGrid = "on";
+ha.YMinorGrid = "on";
 ha.GridLineWidth = 1;
 
 % Apply plot style
@@ -77,5 +86,13 @@ PS.apply();
 % Set plot box aspect ratio
 pbaspect([3 1 1]);
 
+if options.Amplification > 0
+    % Modify Z-axis length ratio is amplification is higher than 0
+    % For a Profile instance, the Z-axis is the second axis on the plot
+    zAmplitudeRatio = 1 ./ (options.Amplification ./ 100);
+    daspect(ha, [1 zAmplitudeRatio 1]);
+
+end
+
 % Only draw plot here for performance optimization
-drawnow
+drawnow;

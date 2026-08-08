@@ -64,7 +64,7 @@ classdef (Abstract) Studiable2D < Studiable
         P = update(P, Z)
 
         %% Plotting
-        h = plot(P)
+        h = plot(P, options)
 
         %% Conversion
         mat = toTensor(P)
