@@ -72,7 +72,7 @@ classdef (Abstract) Studiable3D < Studiable
         S = randomPick(S, npick, length, options)
 
         %% Plotting
-        h = plot(S)
+        h = plot(S, options)
         
         %% Conversion
         mat = toTensor(S)

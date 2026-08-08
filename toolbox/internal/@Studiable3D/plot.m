@@ -1,4 +1,4 @@
-function h = plot(S)
+function h = plot(S, options)
 % plot - Plot a 3D surface from a Studiable3D instance
 %
 % Syntax
@@ -11,15 +11,21 @@ function h = plot(S)
 %
 % Input arguments
 %
-%     S      Studiable3D
+%     S                Studiable3D
 %
 % Parameter name/value pairs   {default}
 % 
-%     None
+%     Amplification    double           Z-axis length ratio. Must be a real
+%                                       positive value in percentage.
+%                                       If value is 0, the Z-axis length
+%                                       ratio is automatically computed
+%                                       depending on the Z-field data of
+%                                       the Studiable3D instance
+%                                       {80}
 %  
 % Output
 %
-%     h     Plot handle
+%     h                Plot handle
 %
 % Example 1
 %
@@ -39,6 +45,8 @@ function h = plot(S)
 
 arguments
     S Studiable3D
+    options.Amplification (1,1) double ...
+        {mustBeGreaterThanOrEqual(options.Amplification, 0)} = 80
 
 end
 
@@ -73,12 +81,19 @@ ha.TickDir = "out";
 ha.XMinorTick = "on";
 ha.YMinorTick = "on";
 
+if options.Amplification > 0
+    % Modify Z-axis length ratio is amplification is higher than 0
+    zAmplitudeRatio = 1 ./ (options.Amplification ./ 100);
+    daspect(ha, [1 1 zAmplitudeRatio]);
+
+end
+
 % Apply plot style
 PS = DefaultStyle;
 PS.apply();
 
 % Apply colormap
-cmap = optimizeColorMap(S, 10);
+cmap = optimizeColorMap(S, 1.25);
 colormap(cmap);
 
 % Remove line display on surface and add shading
@@ -123,8 +138,28 @@ nInf = round(abs(hSpec(1) - min(S.Z)) ./ dC);
 
 % Configure the new colormap
 cmap = jet(ncmap);
-CoInf = repmat(0 .* ones(1,3), nInf, 1);
-CoSup = repmat(1* ones(1,3), nSup, 1);
+
+% Create linear vector to create color gradient evolution
+mappingInf = repmat(linspace(0, 1, nInf .* 2 + 1).', 1, 3);
+mappingSup = repmat(linspace(0, 1, nSup .* 2 + 1).', 1, 3);
+
+% Modify color gradient evolution with exponential evolution
+kAcceleration = 5;
+mappingInf = exp(-kAcceleration * mappingInf);
+mappingInf = mappingInf(end:-1:1,:);
+mappingSup = 1 - exp(-kAcceleration * mappingSup);
+
+% Apply color gradient evolution to colormap lower boundary
+CoInf = mappingInf .* cmap(1,:);
+CoInf = CoInf(1:end-1,:);
+
+% Apply color gradient evolution to colormap upper boundary
+CoSup = repmat(1 .* ones(1,3), nSup .* 2 + 1, 1);
+CoSup = mappingSup .* CoSup;
+CoSup(:,1) = CoSup(:,1) .* cmap(end,1) + cmap(end,1);
+CoSup = CoSup(2:end,:);
+
+% Join lower and upper boundary to original color map
 cmap = [CoInf; cmap; CoSup];
 
 end
