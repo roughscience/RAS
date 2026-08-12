@@ -21,7 +21,7 @@ function h = plot(P, options)
 %                                       ratio is automatically computed
 %                                       depending on the Z-field data of
 %                                       the Studiable3D instance
-%                                       {80}
+%                                       {0}
 %  
 % Output
 %
@@ -45,7 +45,7 @@ function h = plot(P, options)
 arguments
     P Studiable2D
     options.Amplification (1,1) double ...
-        {mustBeGreaterThanOrEqual(options.Amplification, 0)} = 80
+        {mustBeGreaterThanOrEqual(options.Amplification, 0)} = 0
 
 end
 
