@@ -110,20 +110,8 @@ for ii = 1:nBlocks - 1
 
         end
 
-        % Compute array scaling factor
-        if options.wavelengthScaling
-            scalingFactor = h.Wavelength ./ MULT;
-
-        else
-            scalingFactor = 1 ./ MULT;
-
-        end
-
         % Create a mask identifying measured points in the data array
         idxGoodValues = Z < defaultBadValue;
-
-        % Apply scaling factor on measured points
-        Z(idxGoodValues) = Z(idxGoodValues) .* scalingFactor;
 
         % Replace non-measured points by NaN
         Z(~idxGoodValues) = options.nonMeasuredPointValue;
@@ -149,6 +137,18 @@ end
 
 % Close file to read
 fclose(fid);
+
+% Compute array scaling factor
+if options.wavelengthScaling
+    scalingFactor = h.Wavelength ./ MULT;
+
+else
+    scalingFactor = 1 ./ MULT;
+
+end
+
+% Apply scaling factor on measured points
+Z = Z .* scalingFactor;
 
 % Get data array size
 arraySize = size(Z);
