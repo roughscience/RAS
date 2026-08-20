@@ -112,7 +112,7 @@ PS.apply();
 
 % Apply colormap
 cmap = optimizeColorMap(S, 1.25);
-colormap(cmap);
+colormap(ha, cmap);
 
 % Remove line display on surface and add shading
 h.FaceColor = "interp";
