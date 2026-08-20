@@ -22,6 +22,14 @@ function h = plot(S, options)
 %                                       depending on the Z-field data of
 %                                       the Studiable3D instance
 %                                       {80}
+%     Resampling       double           Resample the Studiable3D before
+%                                       plotting. Must be a
+%                                       integer positive value indicating
+%                                       number of points for resampling.
+%                                       If value is 0, the Studiable3D
+%                                       instance is not resampled before
+%                                       plotting.
+%                                       {1024}
 %  
 % Output
 %
@@ -47,6 +55,16 @@ arguments
     S Studiable3D
     options.Amplification (1,1) double ...
         {mustBeGreaterThanOrEqual(options.Amplification, 0)} = 80
+    options.Resampling (1,1) double ...
+        {mustBeInteger, ...
+        mustBeGreaterThanOrEqual(options.Resampling, 0)} = 1024
+
+end
+
+% Resample the Studiable3D instance before plotting to increase rendering
+% performance
+if options.Resampling > 0
+    S = S.resample(options.Resampling);
 
 end
 
