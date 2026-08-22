@@ -93,6 +93,3 @@ if options.Amplification > 0
     daspect(ha, [1 zAmplitudeRatio 1]);
 
 end
-
-% Only draw plot here for performance optimization
-drawnow;
