@@ -124,9 +124,6 @@ lighting gouraud;
 % Allow 3D rotation of the plot
 rotate3d on;
 
-% Draw plot with all previous settings
-drawnow;
-
 end
 
 %% Helpers function
@@ -167,17 +164,17 @@ mappingInf = exp(-kAcceleration * mappingInf);
 mappingInf = mappingInf(end:-1:1,:);
 mappingSup = 1 - exp(-kAcceleration * mappingSup);
 
-% Apply color gradient evolution to colormap lower boundary
+% Apply color gradient evolution to the colormap lower boundary
 CoInf = mappingInf .* cmap(1,:);
 CoInf = CoInf(1:end-1,:);
 
-% Apply color gradient evolution to colormap upper boundary
+% Apply color gradient evolution to the colormap upper boundary
 CoSup = repmat(1 .* ones(1,3), nSup .* 2 + 1, 1);
 CoSup = mappingSup .* CoSup;
 CoSup(:,1) = CoSup(:,1) .* cmap(end,1) + cmap(end,1);
 CoSup = CoSup(2:end,:);
 
-% Join lower and upper boundary to original color map
+% Join lower and upper boundary to the original color map
 cmap = [CoInf; cmap; CoSup];
 
 end
