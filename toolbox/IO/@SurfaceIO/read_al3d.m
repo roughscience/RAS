@@ -235,19 +235,7 @@ S.Ny = h.Rows;
 S.y0 = 0;
 S.dy = h.PixelSizeYMeter .* 1E6;
 S.Yunit = "µm";
-S.dz = determinedz(depth_data);
+S.dz = 1E-3;
 S.Z = depth_data;
 S.Zunit = "µm";
 S.NMPpercent = 100 .* sum(isnan(S.Z), 'all') ./ (S.Ny .* S.Nx);
-
-end
-
-%% Helper function
-function dz = determinedz(Z)
-% Determine the value of Z-resolution dz
-cumZ = sort(Z(:));
-cumdif = diff(cumZ);
-cumdif = cumdif(abs(cumdif) > 0);
-dz = min(cumdif);
-
-end
