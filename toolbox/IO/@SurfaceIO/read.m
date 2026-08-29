@@ -86,6 +86,10 @@ switch extension
     case "x3p"
         % Read OpenGPS .x3p file
         [S, h] = SurfaceIO.read_x3p(filename);
+
+    case "zmg"
+        % Read KLA Zeta .zmg file
+        [S, h] = SurfaceIO.read_zmg(filename);
         
     otherwise
         % Raise error if used file format is not supported
