@@ -127,6 +127,10 @@ if nargout >= 3
     m = h.yRes;
     p = nImageChannels;
     I = permute(reshape(I, p, n, m), [2,3,1]);
+
+    % Change color plane order from GRB to RGB
+    % Switch color planes 1 and 2
+    I = I(:,:, [2,1,3]);
     
     % Rotate map to get the correct orientation
     I = rot90(I, 1);
@@ -142,6 +146,9 @@ if nargout >= 3
 end
 
 if nargout >= 4
+    % Skip undefined bytes
+    fseek(fid, 4, "cof");
+
     % Read intensity map
     In = fread(fid, dataLength, "int16");
     In = In .* h.zStep;
