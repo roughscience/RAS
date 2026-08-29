@@ -130,7 +130,7 @@ if nargout >= 3
 
     % Change color plane order from GRB to RGB
     % Switch color planes 1 and 2
-    I = I(:,:, [2,1,3]);
+    I = I(:,:,[2,1,3]);
     
     % Rotate map to get the correct orientation
     I = rot90(I, 1);
