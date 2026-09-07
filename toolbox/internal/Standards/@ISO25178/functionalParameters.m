@@ -185,3 +185,9 @@ idx = Math.argClosest(heights, yLower);
 A2 = abs(trapz(heights(idx-1:end), ...
     100 - materialRatio(idx-1:end)));
 parameters.Svk = 2 * A2 / (100 - parameters.Smrk2);
+
+% Compute Spkx
+parameters.Spkx = max(heights) - yUpper;
+
+% Compute Svkx
+parameters.Svkx = yLower - min(heights);
