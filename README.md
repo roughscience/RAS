@@ -159,6 +159,10 @@ The following field parameters from the ISO 25178-2 standard are available for t
 | Functional   | `Svk`      | Reduced pit depth                 | MountainsMap      |
 | Functional   | `Smrk1`    | Upper bearing area                | MountainsMap      |
 | Functional   | `Smrk2`    | Lower bearing area                | MountainsMap      |
+| Functional   | `Sak1`     | Area of the hills                 | MountainsMap      |
+| Functional   | `Sak2`     | Area of the dales                 | MountainsMap      |
+| Functional   | `Spkx`     | Maximum peak height               | MountainsMap      |
+| Functional   | `Svkx`     | Maximum pit depth                 | MountainsMap      |
 
 ### Field parameters for the `Profile` class
 

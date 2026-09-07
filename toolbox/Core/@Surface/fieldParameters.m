@@ -21,7 +21,8 @@ function results = fieldParameters(S, parameters)
 %                            "sa"; "sp"; "sv"; "sz"; "sq"; "ssk"; "sku";  
 %                            "sdq"; "sdr";  "sal"; "str";  "sk"; "smr"; 
 %                            "smr"; "smc"; "sdc"; "smrk1"; "smrk2"; "spk";
-%                            "svk"; "vmp"; "vmc"; "vvv"; "vvc"]
+%                            "svk"; "spkx"; "svkx"; "sak1"; "sak2"; "vmp";
+%                            "vmc"; "vvv"; "vvc"]
 %                           {"All"}
 %
 % Parameter name/value pairs   {default}
