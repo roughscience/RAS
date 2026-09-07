@@ -82,15 +82,33 @@ materialRatioConsolidated = materialRatio;
 materialRatioConsolidated(materialRatioDeleteMask) = [];
 materialRatioConsolidated(1) = [];
 
-% Define mask to keep core height values
-mask = materialRatioConsolidated ...
-            >= (100 - options.equivalenceLineWidth) ./ 2 ...
-       & materialRatioConsolidated ...
-            <= 100 - ((100 - options.equivalenceLineWidth) ./ 2);
+% Search for core region
+mask60 = materialRatioConsolidated <= 100 - options.equivalenceLineWidth;
+materialRatioConsolidatedSub = materialRatioConsolidated(mask60);
+heightsConsolidatedSub = heightsConsolidated(mask60);
+
+% Interpolate the end value of the core region of the material ratio curve
+fitSmcCoreRegion = interp1(materialRatioConsolidated.', ...
+                           heightsConsolidated.' , ...
+                           materialRatioConsolidatedSub.' ...
+                           + options.equivalenceLineWidth, ...
+                           "spline");
+
+% Compute local slopes
+slopeFit = (fitSmcCoreRegion - heightsConsolidatedSub.') ...
+           ./ options.equivalenceLineWidth;
+
+% Find indexes of the core region of the material ratio curve
+[~, beginIndex] = max(slopeFit);
+endIndex = Math.argClosest(materialRatioConsolidated, ...
+    materialRatioConsolidated(beginIndex) + options.equivalenceLineWidth);
+
+% Define mask to keep core region of the material ratio curve
+maskSlopeRegion = beginIndex:endIndex;
 
 % Perform a linear fit on core height values
-fitSmc2 = polyfit(materialRatioConsolidated(mask).', ...
-    heightsConsolidated(mask).', 1);
+fitSmc2 = polyfit(materialRatioConsolidated(maskSlopeRegion).', ...
+                  heightsConsolidated(maskSlopeRegion).', 1);
 
 % Define query points at the edges of the linear fit
 xUpper = 0;
