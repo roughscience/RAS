@@ -141,7 +141,7 @@ end
 if any(ismember(parameters, ["all"; "functional"; "sk"; "smr"; ...
                              "smr"; "smc"; "sdc"; "smrk1"; ...
                              "smrk2"; "spk"; "svk"; "spkx"; "svkx"; ...
-                             "vmp"; "vmc"; "vvv"; "vvc"]))
+                             "sak1"; "sak2"; "vmp"; "vmc"; "vvv"; "vvc"]))
     functionalParametersValues = ISO25178.functionalParameters(S);
 
     if any(ismember(parameters, ["all"; "functional"; "smr"]))
@@ -201,6 +201,16 @@ if any(ismember(parameters, ["all"; "functional"; "sk"; "smr"; ...
 
     if any(ismember(parameters, ["all"; "functional"; "smrk2"]))
         results.Smrk2 = functionalParametersValues.Smrk2;
+
+    end
+
+    if any(ismember(parameters, ["all"; "functional"; "sak1"]))
+        results.Sak1 = functionalParametersValues.Sak1;
+
+    end
+
+    if any(ismember(parameters, ["all"; "functional"; "sak2"]))
+        results.Sak2 = functionalParametersValues.Sak2;
 
     end
 

@@ -186,6 +186,12 @@ A2 = abs(trapz(heights(idx-1:end), ...
     100 - materialRatio(idx-1:end)));
 parameters.Svk = 2 * A2 / (100 - parameters.Smrk2);
 
+% Compute Sak1
+parameters.Sak1 = 0.5 .* parameters.Spk .* parameters.Smrk1 ./ 100;
+
+% Compute Sak2
+parameters.Sak2 = 0.5 .* parameters.Svk .* (100 - parameters.Smrk2) ./ 100;
+
 % Compute Spkx
 parameters.Spkx = max(heights) - yUpper;
 
