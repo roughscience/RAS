@@ -168,8 +168,8 @@ h.totalNumberOfPoints = fread(fid, 1, 'int32');
 % Distance between two points in X(Y,Z) expressed in the X(Y,Z) Step unit 
 % (field xStepUnit, y...)
 % /120/
-h.xSpacing            = round(fread(fid, 1, 'float32') * 1e6) / 1e6;
-h.ySpacing            = round(fread(fid, 1, 'float32') * 1e6) / 1e6;
+h.xSpacing            = fread(fid, 1, 'float32');
+h.ySpacing            = fread(fid, 1, 'float32');
 h.zSpacing            = fread(fid, 1, 'float32');
 
 % Name of X(,Y,Z) Axis ( usually 'X' 'Y' 'Z')
