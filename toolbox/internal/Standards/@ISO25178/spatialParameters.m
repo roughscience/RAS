@@ -57,79 +57,10 @@ else
     % Autocorrelate the Z-field of the Surface instance
     S = S.autocorrelate();
     
-    % Get the coordinates of the center of the map
-    centerY = (S.Ny + 1) ./ 2;
-    centerX = (S.Nx + 1) ./ 2;
-
-    % Define a centered grid
-    [x, y] = meshgrid((1:S.Nx) - centerX, (1:S.Ny) - centerY);
-
-    % Scale the centered grid with lateral resolutions
-    X = x .* S.dx;
-    Y = y .* S.dy;
-
-    % Compute distance of each element to the center of the grid,
-    R = sqrt(X .^ 2 + Y .^ 2);
-    
-    % Define number of angles to explore in the central blob
-    nAngles = 360;
-
-    % Define number of points along the dimension with highest number of
-    % points
-    nR = max(S.Ny, S.Nx);
-
-    % Define angles to test in the central blob
-    angles = linspace(-pi, pi, nAngles);
-
-    % Create a polar grid
-    rLinear = linspace(0, max(R, [], "all"), nR);
-    [thetaGrid, rGrid] = meshgrid(angles, rLinear);
-    
-    % Interpolate the centered grid into the polar grid
-    ACFPolar = interp2(X, Y, S.Z, ...
-                    rGrid .* cos(thetaGrid), rGrid .* sin(thetaGrid), ...
-                    "linear");
-    
-    % Apply threshold to keep values below threshold
-    below = ACFPolar <= s;
-    
-    % Preallocate array to store minimum radius, i.e., potential Sal values
-    SalDirectional = nan(1, nAngles);
-    
-    % Loop through defined angles
-    for k = 1:nAngles
-        % Find the index of the first point below threshold for the current
-        % angle
-        idx = find(below(:,k), 1, "first");
-
-        if ~isempty(idx) && idx > 1
-            % If not empty and index higher than one, retrieve values for
-            % the current point and the previous one
-            r1 = rLinear(idx - 1);
-            r2 = rLinear(idx);
-            z1 = ACFPolar(idx - 1, k);
-            z2 = ACFPolar(idx, k);
-
-            if z2 ~= z1
-                % If Z1 and Z2 values are different, find interpolated
-                % value of rLinear
-                SalDirectional(k) = r1 ...
-                    + (s - z1) .* (r2 - r1) ./ (z2 - z1);
-
-            else
-                % Else, keep the current value of rLinear as the current
-                % and previous values are equal
-                SalDirectional(k) = r1;
-
-            end
-
-        end
-
-    end
-    
-    % Compute Sal and Str
-    parameters.Sal = min(SalDirectional, [], "omitnan");
-    parameters.Str = parameters.Sal ./ max(SalDirectional, [], "omitnan");
+    % Find extrema at threshold
+    [minT, maxT] = get_min_max_threshold(S, s);
+    parameters.Sal = minT;
+    parameters.Str = minT ./ maxT;
 
     % If Sal is empty, replace value with NaN
     if isempty(parameters.Sal)
@@ -144,3 +75,75 @@ else
     end
 
 end
+
+end
+
+%% Helper function
+function [minT, maxT] = get_min_max_threshold(S, s)
+
+% Get the coordinates of the center of the map
+centerY = floor((S.Ny + 1) ./ 2);
+centerX = floor((S.Nx + 1) ./ 2);
+
+% Define a centered grid
+[x, y] = meshgrid((1:S.Nx) - centerX, (1:S.Ny) - centerY);
+
+% Scale the centered grid with lateral resolutions
+X = x .* S.dx;
+Y = y .* S.dy;
+
+% Compute distance of each element to the center of the grid
+R = sqrt(X .^ 2 + Y .^ 2);
+
+centerPosition = round([centerY, centerX]);
+mask = S.Z <= s .* S.Z(centerPosition(1), centerPosition(2));
+mask = ~mask;
+[mask, blobAtBorder] = keepBlobAtPosition(mask, centerPosition);
+
+se = strel("disk", 1);
+mask = imdilate(mask, se);
+
+mask = bwperim(mask, 4);
+
+Rmask = R;
+Rmask(~mask) = NaN;
+
+minT = min(Rmask, [], "all", "omitnan");
+
+if blobAtBorder
+    maxT = NaN;
+
+else
+    maxT = max(Rmask, [], "all", "omitnan");
+
+end
+
+end
+
+function [BW, isBorder] = keepBlobAtPosition(BW, position)
+% Keep the blob in the binary image at a given position
+
+binaryLabels = bwlabel(BW);
+BWsize = size(BW);
+BWRegion = regionprops(BW, "BoundingBox");
+C = vertcat(BWRegion.BoundingBox);
+
+Ctable = table;
+Ctable.YLow = C(:,2);
+Ctable.YHigh  = Ctable.YLow + C(:, 4);
+Ctable.XLow = C(:,1);
+Ctable.XHigh  = Ctable.XLow + C(:, 3);
+Ctable.isCenter =   (position(1) >= Ctable.YLow) ...
+                  & (position(1) <= Ctable.YHigh) ...
+                  & (position(2) >= Ctable.XLow) ...
+                  & (position(2) <= Ctable.XHigh);
+
+Ctable.isBorder = (Ctable.YLow < 1) | (Ctable.YHigh > BWsize(1)) ...
+                  | (Ctable.XLow < 1) | (Ctable.XHigh > BWsize(2));
+
+idxBlobCenter = find(Ctable.isCenter);
+BW(~(binaryLabels == idxBlobCenter)) = 0;
+isBorder = Ctable.isBorder(idxBlobCenter);
+
+end
+

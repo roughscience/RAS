@@ -170,8 +170,10 @@ h.totalNumberOfPoints = fread(fid, 1, 'int32');
 % Distance between two points in X(Y,Z) expressed in the X(Y,Z) Step unit 
 % (field xStepUnit, y...)
 % /120/
-h.xSpacing            = round(fread(fid, 1, 'float32') * 1e6) / 1e6;
-h.ySpacing            = round(fread(fid, 1, 'float32') * 1e6) / 1e6;
+% h.xSpacing            = round(fread(fid, 1, 'float32') * 1e6) / 1e6; 
+% h.ySpacing            = round(fread(fid, 1, 'float32') * 1e6) / 1e6;
+h.xSpacing            = fread(fid, 1, 'float32');
+h.ySpacing            = fread(fid, 1, 'float32');
 h.zSpacing            = fread(fid, 1, 'float32');
 
 % Name of X(,Y,Z) Axis ( usually 'X' 'Y' 'Z')
@@ -372,14 +374,14 @@ S = Surface();
 S.File = string(filename);
 S.Nx = h.xPoints;
 S.x0 = h.xOffset;
-S.dx = h.xSpacing .* 1000;
+S.dx = h.xSpacing .* 1E3;
 S.Xunit = "µm";
 S.Ny = h.yPoints;
 S.y0 = h.yOffset;
-S.dy = h.ySpacing .* 1000;
+S.dy = h.ySpacing .* 1E3;
 S.Yunit = "µm";
-S.dz = h.zSpacing .* 1000;
-S.Z = Z .* 1000;
+S.dz = h.zSpacing .* 1E3;
+S.Z = Z .* 1E3;
 S.Zunit = "µm";
 S.NMPpercent = 100 .* sum(isnan(S.Z), 'all') ./ (S.Ny .* S.Nx);
 

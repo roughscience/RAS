@@ -44,78 +44,62 @@ end
 % Check if non-measured points exist
 if any(isnan(S.Z))
     % If yes, autocorrelation fails
-    error("Cannot compute autocorrelation " ...
-        + "due to presence of non-measured points");
+    error("RAS:Autocorrelation:NonMeasuredPoints", ...
+          "Cannot compute autocorrelation " ...
+        + "due to presence of non-measured points.");
     
 else
     % Else, compute autocorrelation
+
+    % Remove mean plane
+    S = S - mean(S.Z, "all");
+
+    [Ny, Nx] = size(S.Z);
+    paddedSize = 2 .^ nextpow2(2 .* [Ny Nx] - 1);
     
     % Go to frequency domain
-    S.Z = fft2(S.Z);
+    Z = fft2(S.Z, paddedSize(1), paddedSize(2));
 
     % Compute frequency autocorrelation
-    S.Z = S.Z .* conj(S.Z);
+    Z = Z .* conj(Z);
 
     % Go back to spatial domain
-    S.Z = ifft2(S.Z);
+    Z = ifft2(Z);
 
     % Center spectrum
-    S.Z = fftshift(S.Z);
+    Z = fftshift(Z);
+    
+    % Center position, i.e., lag = 0
+    padCenter = floor(paddedSize ./ 2) + 1;
+
+    % Determine normalization value linked to overlapping elements
+    % for each lag
+    [paddedY, paddedX] = ndgrid(1:paddedSize(1), 1:paddedSize(2));
+    overlapY = Ny - abs(paddedY - padCenter(1));
+    overlapX = Nx - abs(paddedX - padCenter(2));
+    overlapY(overlapY < 1) = NaN;
+    overlapX(overlapX < 1) = NaN;
+    overlapN = overlapY .* overlapX;
+
+    % Normalize by the number of overlapping elements for each lag
+    Z = Z ./ overlapN;
+    
+    % Normalize by the value at the center of the autocorrelated map
+    % so that Z(centerY, centerX) = 1
+    Z = Z ./ Z(padCenter(1), padCenter(2));
+
+    % Remove extra padding used by FFT
+    halfSize = floor([Ny Nx] ./ 2);
+    idxRow = padCenter(1) - halfSize(1):padCenter(1) + halfSize(1);
+    idxCol = padCenter(2) - halfSize(2):padCenter(2) + halfSize(2);
+    Z = Z(idxRow, idxCol);
 
     % Get real values from complex matrix
-    S.Z = real(S.Z);
+    Z = real(Z);
 
-    % Normalize
-    S.Z = S.Z ./ max(S.Z, [], "all");
-
-    % Z = S.Z;
-
-    % remove mean
-    % Z = Z - mean(Z(:));
-    
-    % [nx,ny] = size(Z);
-    % 
-    % % FFT autocorrelation
-    % F = fft2(Z,2*nx,2*ny);
-    % ACF = ifft2(F .* conj(F));
-    % 
-    % ACF = real(ACF);
-    % 
-    % % keep central part
-    % ACF = ACF(1:nx,1:ny);
-    % 
-    % % unbiased normalization (number of overlapping points)
-    % [X,Y] = meshgrid(0:ny-1,0:nx-1);
-    % N = (nx - Y) .* (ny - X);
-    % 
-    % ACF = ACF ./ N;
-    % 
-    % % normalize by variance
-    % ACF = ACF ./ var(Z(:));
-    % 
-    % % center
-    % ACF = fftshift(ACF);
-    % 
-    % S.Z = ACF;
-
-    % Z = S.Z - mean(S.Z(:));             % retirer la moyenne
-    % [nx,ny] = size(Z);
-    % F = fft2(Z);                         % FFT 2D
-    % ACF = real(ifft2(F .* conj(F)));     % autocorrélation
-    % ACF = fftshift(ACF);                 % centrer le pic
-    % ACF = ACF / max(ACF(:));
-    % S.Z = ACF;
-
-    % [nx,ny] = size(S.Z);
-    % wx = hann(nx); wy = hann(ny);
-    % W = wx * wy.';                % fenêtre 2D
-    % Z = S.Z .* W;                 % appliquer la fenêtre
-    % 
-    % %% 2️⃣ Calcul ACF via FFT
-    % Z = Z - mean(Z(:));           % retirer moyenne
-    % F = fft2(Z);
-    % ACF = real(ifft2(F .* conj(F))); % autocorrélation
-    % ACF = fftshift(ACF);             % centrer pic
-    % S.Z = ACF / max(ACF(:));         % normalisation par maximum
+    % Update Studiable3D instance
+    S = S.update(Z);
+    S.x0 = - (S.Nx - 1) .* S.dx ./ 2;
+    S.y0 = - (S.Ny - 1) .* S.dy ./ 2;
     
 end
