@@ -56,7 +56,7 @@ classdef Profile < Studiable2D
                 P.x0 = 0;
                 P.dx = 1;
                 P.Xunit = "µm";
-                P.dz = 1e-6;
+                P.dz = 1E-6;
                 P.Z = nan;
                 P.Zunit = "µm";
                 P.NMPpercent = 100 .* sum(isnan(P.Z), 'all') ./ P.Nx;
@@ -83,7 +83,7 @@ classdef Profile < Studiable2D
                     P.x0 = 0;
                     P.dx = 1;
                     P.Xunit = "µm";
-                    P.dz = 1e-6;
+                    P.dz = 1E-6;
                     P.Z = nan(P.Nx, 1);
                     P.Zunit = "µm";
                     P.NMPpercent = 100 .* sum(isnan(P.Z), 'all') ./ P.Nx;

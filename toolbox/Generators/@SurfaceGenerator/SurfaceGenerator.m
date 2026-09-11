@@ -48,7 +48,7 @@ classdef SurfaceGenerator < Studiable3DGenerator
             
             arguments
                 dimension (:,1) = [512 512]
-                resolution (:,1) = [1 1 1E-8]
+                resolution (:,1) = [1 1 1E-6]
 
             end
 
@@ -75,12 +75,12 @@ classdef SurfaceGenerator < Studiable3DGenerator
                 case 1
                     SG.dx = resolution;
                     SG.dy = resolution;
-                    SG.dz = 1E-8;
+                    SG.dz = 1E-6;
 
                 case 2
                     SG.dx = resolution(2);
                     SG.dy = resolution(1);
-                    SG.dz = 1E-8;
+                    SG.dz = 1E-6;
                     
                 case 3
                     SG.dx = resolution(2);
