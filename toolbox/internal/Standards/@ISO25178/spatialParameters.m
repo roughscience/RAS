@@ -58,7 +58,9 @@ else
     S = S.autocorrelate();
     
     % Find extrema at threshold
-    [minT, maxT] = get_min_max_threshold(S, s);
+    [minT, maxT] = getContourExtrema(S, s);
+
+    % Compute Sal and Str
     parameters.Sal = minT;
     parameters.Str = minT ./ maxT;
 
@@ -79,42 +81,58 @@ end
 end
 
 %% Helper function
-function [minT, maxT] = get_min_max_threshold(S, s)
+function [minContourDistance, maxContourDistance] = getContourExtrema(S, s)
+% Find the shortest and the furthest distance to center of the threshold
+% contour
 
 % Get the coordinates of the center of the map
-centerY = floor((S.Ny + 1) ./ 2);
-centerX = floor((S.Nx + 1) ./ 2);
+centerPosition = floor(size(S.Z) ./ 2) + 1;
 
-% Define a centered grid
-[x, y] = meshgrid((1:S.Nx) - centerX, (1:S.Ny) - centerY);
+% Find all points greater or equal to threshold
+mask = S.Z >= s;
 
-% Scale the centered grid with lateral resolutions
-X = x .* S.dx;
-Y = y .* S.dy;
-
-% Compute distance of each element to the center of the grid
-R = sqrt(X .^ 2 + Y .^ 2);
-
-centerPosition = round([centerY, centerX]);
-mask = S.Z <= s .* S.Z(centerPosition(1), centerPosition(2));
-mask = ~mask;
-[mask, blobAtBorder] = keepBlobAtPosition(mask, centerPosition);
-
+% Apply dilatation to keep points just after crossing the threshold
+% This is mandatory to compute the interpolated contour at the exact
+% threshold value later
 se = strel("disk", 1);
 mask = imdilate(mask, se);
 
-mask = bwperim(mask, 4);
+% Keep the central blob according to the ISO 25 178-2 standard and
+% check if central blob reaches map border
+[mask, blobAtBorder] = keepBlobAtPosition(mask, centerPosition);
 
-Rmask = R;
-Rmask(~mask) = NaN;
+% Only keep values in the central blob to avoid detection of multiple
+% contours linked to secondary blobs.
+S.Z(~mask) = NaN;
 
-minT = min(Rmask, [], "all", "omitnan");
+% Find the interpolated contour at the exact threshold value for better
+% precision
+contourData = contourc(S.Z, [s s]);
+
+% Format data to keep only XY positions of each point on the contour
+% See output format of the contourc function for more details
+contourMask = contourData(1,:) == s;
+contourData(:, contourMask) = [];
+
+% Compute the distance between the contour point and the central point
+contourDistanceToCenter = contourData ...
+                        - [centerPosition(2); centerPosition(1)];
+contourDistanceToCenter = contourDistanceToCenter .* [S.dx; S.dy];
+contourDistanceToCenter = sqrt(contourDistanceToCenter(1,:) .^ 2 ...
+                             + contourDistanceToCenter(2,:) .^ 2);
+
+% Get the contour point at the shortest distance to center
+minContourDistance = min(contourDistanceToCenter, [], "all", "omitnan");
 
 if blobAtBorder
-    maxT = NaN;
+    % If the central blob reaches the map border, the furthest distance is
+    % defined as NaN according to the ISO 25 178-2 standard
+    maxContourDistance = NaN;
 
 else
-    maxT = max(Rmask, [], "all", "omitnan");
+    % Else, get the contour point at the furthest distance to center
+    maxContourDistance = max(contourDistanceToCenter, [], "all", ...
+                             "omitnan");
 
 end
 
@@ -146,4 +164,3 @@ BW(~(binaryLabels == idxBlobCenter)) = 0;
 isBorder = Ctable.isBorder(idxBlobCenter);
 
 end
-
