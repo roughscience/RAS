@@ -53,11 +53,11 @@ if any(isnan(S.Z))
     parameters.Str = NaN;
 
 else
-
-    % Autocorrelate the Z-field of the Surface instance
+    % Autocorrelate the Surface instance
     S = S.autocorrelate();
     
     % Find extrema at threshold
+    % Threshold = 0.2 by default according to the ISO 25 178-2 standard
     [minT, maxT] = getContourExtrema(S, s);
 
     % Compute Sal and Str
@@ -80,7 +80,7 @@ end
 
 end
 
-%% Helper function
+%% Helper functions
 function [minContourDistance, maxContourDistance] = getContourExtrema(S, s)
 % Find the shortest and the furthest distance to center of the threshold
 % contour
@@ -88,7 +88,7 @@ function [minContourDistance, maxContourDistance] = getContourExtrema(S, s)
 % Get the coordinates of the center of the map
 centerPosition = floor(size(S.Z) ./ 2) + 1;
 
-% Find all points greater or equal to threshold
+% Find all points greater than or equal to threshold
 mask = S.Z >= s;
 
 % Apply dilatation to keep points just after crossing the threshold
@@ -102,7 +102,7 @@ mask = imdilate(mask, se);
 [mask, blobAtBorder] = keepBlobAtPosition(mask, centerPosition);
 
 % Only keep values in the central blob to avoid detection of multiple
-% contours linked to secondary blobs.
+% contours linked to secondary blobs
 S.Z(~mask) = NaN;
 
 % Find the interpolated contour at the exact threshold value for better
@@ -110,11 +110,11 @@ S.Z(~mask) = NaN;
 contourData = contourc(S.Z, [s s]);
 
 % Format data to keep only XY positions of each point on the contour
-% See output format of the contourc function for more details
+% See the output format of the contourc function for more details
 contourMask = contourData(1,:) == s;
 contourData(:, contourMask) = [];
 
-% Compute the distance between the contour point and the central point
+% Compute the distance between the contour points and the central point
 contourDistanceToCenter = contourData ...
                         - [centerPosition(2); centerPosition(1)];
 contourDistanceToCenter = contourDistanceToCenter .* [S.dx; S.dy];
@@ -138,29 +138,40 @@ end
 
 end
 
-function [BW, isBorder] = keepBlobAtPosition(BW, position)
+function [BW, borderStatus] = keepBlobAtPosition(BW, position)
 % Keep the blob in the binary image at a given position
 
+% Label binary blob in the binary mask
 binaryLabels = bwlabel(BW);
-BWsize = size(BW);
-BWRegion = regionprops(BW, "BoundingBox");
-C = vertcat(BWRegion.BoundingBox);
 
-Ctable = table;
-Ctable.YLow = C(:,2);
-Ctable.YHigh  = Ctable.YLow + C(:, 4);
-Ctable.XLow = C(:,1);
-Ctable.XHigh  = Ctable.XLow + C(:, 3);
-Ctable.isCenter =   (position(1) >= Ctable.YLow) ...
-                  & (position(1) <= Ctable.YHigh) ...
-                  & (position(2) >= Ctable.XLow) ...
-                  & (position(2) <= Ctable.XHigh);
+% Get bounding boxes for each blob
+BWProps = regionprops(BW, "BoundingBox");
+boundingBoxes = vertcat(BWProps.BoundingBox);
 
-Ctable.isBorder = (Ctable.YLow < 1) | (Ctable.YHigh > BWsize(1)) ...
-                  | (Ctable.XLow < 1) | (Ctable.XHigh > BWsize(2));
+% Get indes for each blob boundary box
+yBegin = boundingBoxes(:,2);
+yEnd = yBegin + boundingBoxes(:,4);
+xBegin = boundingBoxes(:,1);
+xEnd = xBegin + boundingBoxes(:,3);
 
-idxBlobCenter = find(Ctable.isCenter);
+% Check if the input index is included in the bounding boxes
+isCenter =   (position(1) >= yBegin) ...
+           & (position(1) <= yEnd) ...
+           & (position(2) >= xBegin) ...
+           & (position(2) <= xEnd);
+
+% Check if each blob reaches the binary mask border
+BWSize = size(BW);
+isBorder =   (yBegin < 1) | (yEnd > BWSize(1)) ...
+           | (xBegin < 1) | (xEnd > BWSize(2));
+
+% Extract label of the central blob
+idxBlobCenter = find(isCenter);
+
+% Keep only the central blob
 BW(~(binaryLabels == idxBlobCenter)) = 0;
-isBorder = Ctable.isBorder(idxBlobCenter);
+
+% Keep only the border status of the central blob
+borderStatus = isBorder(idxBlobCenter);
 
 end
