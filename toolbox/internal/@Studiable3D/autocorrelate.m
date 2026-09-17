@@ -1,4 +1,4 @@
-function S = autocorrelate(S)
+function S = autocorrelate(S, options)
 % autocorrelate - Compute autocorrelation of a Studiable3D instance
 %
 % Syntax
@@ -12,20 +12,28 @@ function S = autocorrelate(S)
 %
 % Input arguments
 %
-%     S     Studiable3D
+%     S           Studiable3D
 %
 % Parameter name/value pairs   {default}
 % 
-%     None
+%     Precision   string            Precision used during the FFT. Must be
+%                                   either "double" or "single"
+%                                   {"double"}
 %  
 % Output
 %
-%     S     Studiable3D
+%     S           Studiable3D
 %
 % Example 1
 %
 %     % Compute autocorrelation
 %     S = S.autocorrelate();
+%
+% Example 2
+%
+%     % Compute autocorrelation using single precision (32-bit float) for
+%     % the FFT
+%     S = S.autocorrelate(Precision = "single");
 %
 % See also: Studiable3D, Surface
 %
@@ -38,6 +46,8 @@ function S = autocorrelate(S)
 
 arguments
     S Studiable3D
+    options.Precision (1,1) ...
+        {mustBeMember(options.Precision, ["double", "single"])} = "double"
     
 end
 
@@ -54,17 +64,33 @@ else
     % Remove mean plane
     S = S - mean(S.Z, "all");
 
+    % Get the size of the Studiable3D instance
     [Ny, Nx] = size(S.Z);
-    paddedSize = 2 .^ nextpow2(2 .* [Ny Nx] - 1);
+
+    % To get a linear autocorrelation, zero-padding size must be
+    % at least 2 * size - 1
+    % Otherwise, ftt returns a circular autocorrelation, which is not
+    % desired
+    paddedSize = 2 .* [Ny Nx] - 1;
     
+    % Convert to single precision (32-bit float) depending on
+    % the Precision input argument value
+    if options.Precision == "double"
+        Z = S.Z;
+
+    elseif options.Precision == "single"
+        Z = single(S.Z);
+
+    end
+
     % Go to frequency domain
-    Z = fft2(S.Z, paddedSize(1), paddedSize(2));
+    Z = fft2(Z, paddedSize(1), paddedSize(2));
 
     % Compute frequency autocorrelation
     Z = Z .* conj(Z);
 
     % Go back to spatial domain
-    Z = ifft2(Z);
+    Z = ifft2(Z, "symmetric");
 
     % Center spectrum
     Z = fftshift(Z);
@@ -84,9 +110,8 @@ else
     % Normalize by the number of overlapping elements for each lag
     Z = Z ./ overlapN;
     
-    % Normalize by the value at the center of the autocorrelated map
-    % so that Z(centerY, centerX) = 1
-    Z = Z ./ Z(padCenter(1), padCenter(2));
+    % Get the value at the center of the autocorrelation
+    centerValue = Z(padCenter(1), padCenter(2));
 
     % Remove extra padding used by FFT
     halfSize = floor([Ny Nx] ./ 2);
@@ -94,8 +119,9 @@ else
     idxCol = padCenter(2) - halfSize(2):padCenter(2) + halfSize(2);
     Z = Z(idxRow, idxCol);
 
-    % Get real values from complex matrix
-    Z = real(Z);
+    % Normalize by the value at the center of the autocorrelated map
+    % so that Z(centerY, centerX) = 1
+    Z = Z ./ centerValue;
 
     % Update Studiable3D instance
     S = S.update(Z);

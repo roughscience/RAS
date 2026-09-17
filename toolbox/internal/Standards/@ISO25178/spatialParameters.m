@@ -16,7 +16,8 @@ function parameters = spatialParameters(S, s)
 %     S             Studiable3D
 %     s             double       Threshold for central blob detection in
 %                                the autocorrelated map (0 < value < 1)
-%                                {0.2} as defined in ISO 25 178-2 standard
+%                                {0.2} as defined in the ISO 25 178-2
+%                                standard
 %
 % Parameter name/value pairs   {default}
 % 
@@ -54,7 +55,7 @@ if any(isnan(S.Z))
 
 else
     % Autocorrelate the Surface instance
-    S = S.autocorrelate();
+    S = S.autocorrelate(Precision = "single");
     
     % Find extrema at threshold
     % Threshold = 0.2 by default according to the ISO 25 178-2 standard
@@ -99,11 +100,18 @@ mask = imdilate(mask, se);
 
 % Keep the central blob according to the ISO 25 178-2 standard and
 % check if central blob reaches map border
-[mask, blobAtBorder] = keepBlobAtPosition(mask, centerPosition);
+[mask, boundingBox, blobAtBorder] = keepBlobAtPosition(mask, ...
+                                                       centerPosition);
 
 % Only keep values in the central blob to avoid detection of multiple
 % contours linked to secondary blobs
 S.Z(~mask) = NaN;
+
+% Extract bounding box of the central blob
+S.Z = S.Z(boundingBox(1):boundingBox(2),boundingBox(3):boundingBox(4));
+
+% Determine new center position after central blob extraction
+centerPosition = centerPosition - [boundingBox(1) boundingBox(3)] + 1;
 
 % Find the interpolated contour at the exact threshold value for better
 % precision
@@ -138,7 +146,7 @@ end
 
 end
 
-function [BW, borderStatus] = keepBlobAtPosition(BW, position)
+function [BW, boundingBox, borderStatus] = keepBlobAtPosition(BW, position)
 % Keep the blob in the binary image at a given position
 
 % Label binary blob in the binary mask
@@ -148,11 +156,11 @@ binaryLabels = bwlabel(BW);
 BWProps = regionprops(BW, "BoundingBox");
 boundingBoxes = vertcat(BWProps.BoundingBox);
 
-% Get indes for each blob boundary box
+% Get indexes for each blob boundary box
 yBegin = boundingBoxes(:,2);
-yEnd = yBegin + boundingBoxes(:,4);
+yEnd = yBegin + boundingBoxes(:,4) - 1;
 xBegin = boundingBoxes(:,1);
-xEnd = xBegin + boundingBoxes(:,3);
+xEnd = xBegin + boundingBoxes(:,3) - 1;
 
 % Check if the input index is included in the bounding boxes
 isCenter =   (position(1) >= yBegin) ...
@@ -168,10 +176,14 @@ isBorder =   (yBegin < 1) | (yEnd > BWSize(1)) ...
 % Extract label of the central blob
 idxBlobCenter = find(isCenter);
 
-% Keep only the central blob
+% Keep the central blob
 BW(~(binaryLabels == idxBlobCenter)) = 0;
 
-% Keep only the border status of the central blob
+% Keep the bounding box indexes of the central blob
+boundingBox = round([yBegin(idxBlobCenter) yEnd(idxBlobCenter) ...
+                     xBegin(idxBlobCenter) xEnd(idxBlobCenter)]);
+
+% Keep the border status of the central blob
 borderStatus = isBorder(idxBlobCenter);
 
 end

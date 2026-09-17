@@ -65,7 +65,7 @@ classdef (Abstract) Studiable3D < Studiable
         [S, Sform, formCoeff] = removeForm(S, order)
         [SLP, SHP] = filterGaussian(S, scales, options)
         Soutput = patchwork(S, scales, options)
-        S = autocorrelate(S)
+        S = autocorrelate(S, options)
 
         %% Data update
         S = update(S, Z)
