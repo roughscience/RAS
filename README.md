@@ -136,33 +136,33 @@ The following field parameters from the ISO 25178-2 standard are available for t
 
 | Category     | Parameter  | Full Parameter Name               | Validated Against |
 |--------------|------------|-----------------------------------|-------------------|
-| Height       | `Sq`       | Root-mean-square height           | MountainsMap      |
-| Height       | `Ssk`      | Skewness                          | MountainsMap      |
-| Height       | `Sku`      | Kurtosis                          | MountainsMap      |
-| Height       | `Sp`       | Maximum peak height               | MountainsMap      |
-| Height       | `Sv`       | Maximum pit depth                 | MountainsMap      |
-| Height       | `Sz`       | Maximum height                    | MountainsMap      |
-| Height       | `Sa`       | Arithmetic mean height            | MountainsMap      |
-| Spatial      | `Sal`      | Autocorrelation length            | MountainsMap      |
-| Spatial      | `Str`      | Texture-aspect ratio              | MountainsMap      |
-| Hybrid       | `Sdq`      | Root-mean-square gradient         | MountainsMap      |
-| Hybrid       | `Sdr`      | Developed interfacial area ratio  | MountainsMap      |
-| Functional   | `Smr`      | Areal material ratio              | MountainsMap      |
-| Functional   | `Smc`      | Inverse areal material ratio      | MountainsMap      |
-| Functional   | `Sdc`      | Material ratio height difference  | MountainsMap      |
-| Functional   | `Vmp`      | Peak material volume              | MountainsMap      |
-| Functional   | `Vmc`      | Core material volume              | MountainsMap      |
-| Functional   | `Vvc`      | Core void volume                  | MountainsMap      |
-| Functional   | `Vvv`      | Pit void volume                   | MountainsMap      |
-| Functional   | `Sk`       | Core Height                       | MountainsMap      |
-| Functional   | `Spk`      | Reduced peak height               | MountainsMap      |
-| Functional   | `Svk`      | Reduced pit depth                 | MountainsMap      |
-| Functional   | `Smrk1`    | Upper bearing area                | MountainsMap      |
-| Functional   | `Smrk2`    | Lower bearing area                | MountainsMap      |
-| Functional   | `Sak1`     | Area of the hills                 | MountainsMap      |
-| Functional   | `Sak2`     | Area of the dales                 | MountainsMap      |
-| Functional   | `Spkx`     | Maximum peak height               | MountainsMap      |
-| Functional   | `Svkx`     | Maximum pit depth                 | MountainsMap      |
+| Height       | `Sq`       | Root-mean-square height           | MountainsMap 11   |
+| Height       | `Ssk`      | Skewness                          | MountainsMap 11   |
+| Height       | `Sku`      | Kurtosis                          | MountainsMap 11   |
+| Height       | `Sp`       | Maximum peak height               | MountainsMap 11   |
+| Height       | `Sv`       | Maximum pit depth                 | MountainsMap 11   |
+| Height       | `Sz`       | Maximum height                    | MountainsMap 11   |
+| Height       | `Sa`       | Arithmetic mean height            | MountainsMap 11   |
+| Spatial      | `Sal`      | Autocorrelation length            | MountainsMap 11   |
+| Spatial      | `Str`      | Texture-aspect ratio              | MountainsMap 11   |
+| Hybrid       | `Sdq`      | Root-mean-square gradient         | MountainsMap 11   |
+| Hybrid       | `Sdr`      | Developed interfacial area ratio  | MountainsMap 11   |
+| Functional   | `Smr`      | Areal material ratio              | MountainsMap 11   |
+| Functional   | `Smc`      | Inverse areal material ratio      | MountainsMap 11   |
+| Functional   | `Sdc`      | Material ratio height difference  | MountainsMap 11   |
+| Functional   | `Vmp`      | Peak material volume              | MountainsMap 11   |
+| Functional   | `Vmc`      | Core material volume              | MountainsMap 11   |
+| Functional   | `Vvc`      | Core void volume                  | MountainsMap 11   |
+| Functional   | `Vvv`      | Pit void volume                   | MountainsMap 11   |
+| Functional   | `Sk`       | Core Height                       | MountainsMap 11   |
+| Functional   | `Spk`      | Reduced peak height               | MountainsMap 11   |
+| Functional   | `Svk`      | Reduced pit depth                 | MountainsMap 11   |
+| Functional   | `Smrk1`    | Upper bearing area                | MountainsMap 11   |
+| Functional   | `Smrk2`    | Lower bearing area                | MountainsMap 11   |
+| Functional   | `Sak1`     | Area of the hills                 | MountainsMap 11   |
+| Functional   | `Sak2`     | Area of the dales                 | MountainsMap 11   |
+| Functional   | `Spkx`     | Maximum peak height               | MountainsMap 11   |
+| Functional   | `Svkx`     | Maximum pit depth                 | MountainsMap 11   |
 
 ### Field parameters for the `Profile` class
 
@@ -170,22 +170,22 @@ The following field parameters from the ISO 21920-2 standard are available for t
 
 | Category     | Parameter  | Full Parameter Name               | Validated Against |
 |--------------|------------|-----------------------------------|-------------------|
-| Height       | `Rq`       | Root-mean-square height           | MountainsMap      |
-| Height       | `Rsk`      | Skewness                          | MountainsMap      |
-| Height       | `Rku`      | Kurtosis                          | MountainsMap      |
-| Height       | `Rt`       | Total height                      | MountainsMap      |
-| Height       | `Rpt`      | Maximum hill height               | MountainsMap      |
-| Height       | `Rp`       | Mean hill height                  | MountainsMap      |
-| Height       | `Rvt`      | Maximum dale depth                | MountainsMap      |
-| Height       | `Rv`       | Mean dale depth                   | MountainsMap      |
-| Height       | `Rzx`      | Maximum height                    | MountainsMap      |
-| Height       | `Rz`       | Mean height                       | MountainsMap      |
-| Height       | `Ra`       | Arithmetic mean absolute height   | MountainsMap      |
-| Hybrid       | `Rdq`      | Root-mean-square gradient         | MountainsMap      |
-| Hybrid       | `Rda`      | Arithmetic mean absolute gradient | MountainsMap      |
-| Hybrid       | `Rdt`      | Maximum absolute gradient         | MountainsMap      |
-| Hybrid       | `Rdl`      | Developed length                  | MountainsMap      |
-| Hybrid       | `Rdr`      | Developed length ratio            | MountainsMap      |
+| Height       | `Rq`       | Root-mean-square height           | MountainsMap 11   |
+| Height       | `Rsk`      | Skewness                          | MountainsMap 11   |
+| Height       | `Rku`      | Kurtosis                          | MountainsMap 11   |
+| Height       | `Rt`       | Total height                      | MountainsMap 11   |
+| Height       | `Rpt`      | Maximum hill height               | MountainsMap 11   |
+| Height       | `Rp`       | Mean hill height                  | MountainsMap 11   |
+| Height       | `Rvt`      | Maximum dale depth                | MountainsMap 11   |
+| Height       | `Rv`       | Mean dale depth                   | MountainsMap 11   |
+| Height       | `Rzx`      | Maximum height                    | MountainsMap 11   |
+| Height       | `Rz`       | Mean height                       | MountainsMap 11   |
+| Height       | `Ra`       | Arithmetic mean absolute height   | MountainsMap 11   |
+| Hybrid       | `Rdq`      | Root-mean-square gradient         | MountainsMap 11   |
+| Hybrid       | `Rda`      | Arithmetic mean absolute gradient | MountainsMap 11   |
+| Hybrid       | `Rdt`      | Maximum absolute gradient         | MountainsMap 11   |
+| Hybrid       | `Rdl`      | Developed length                  | MountainsMap 11   |
+| Hybrid       | `Rdr`      | Developed length ratio            | MountainsMap 11   |
 
 ## Contributing
 
