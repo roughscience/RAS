@@ -247,6 +247,8 @@ for ii = 1:uniqueGroupsSize(1)
 
     end
 
+end
+
 % Clean relevancy table if relevancy could not be computed
 relevancyTable = relevancyTable(~isnan(relevancyTable.f), :);
 relevancyTable = relevancyTable(relevancyTable.f >= RA.fBoundary(1), :);
@@ -272,7 +274,5 @@ RA.relevancyTable = relevancyTable;
 if RA.verbose
     progressMessage = "Parameter relevancy ranking is complete.";
     disp(progressMessage);
-
-end
 
 end
