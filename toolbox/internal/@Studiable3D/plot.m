@@ -30,6 +30,16 @@ function h = plot(S, options)
 %                                       instance is not resampled before
 %                                       plotting.
 %                                       {1024}
+%     ScaleLimits      double           Two-element vector indication lower
+%                                       and upper boundaries for the color
+%                                       scale. If value is [0 0], the scale
+%                                       limit are automatically computed to
+%                                       [min(S.Z) max(S.Z)]
+%                                       {[0 0]}
+%     ScaleMode        string           Display mode for the color scale.
+%                                       Must be either ["absolute", ...
+%                                       "heights", "centered", "depths"]
+%                                       {"absolute"}
 %  
 % Output
 %
@@ -37,9 +47,27 @@ function h = plot(S, options)
 %
 % Example 1
 %
-%     % Plot a Surface instance
+%     % Plot a Studiable3D instance
 %     S = Surface("Abrasion.sur");
 %     S.plot();
+%
+% Example 2
+%
+%     % Plot a Studiable3D instance with amplified Z-axis
+%     S = Surface("Abrasion.sur");
+%     S.plot(Amplification = 500);
+%
+% Example 3
+%
+%     % Plot a Studiable3D instance with user-defined scale limits
+%     S = Surface("Abrasion.sur");
+%     S.plot(ScaleLimits = [-10 30]);
+%
+% Example 4
+%
+%     % Plot a Studiable3D instance where lowest point is set to 0
+%     S = Surface("Abrasion.sur");
+%     S.plot(ScaleMode = "heights");
 %
 % See also: Studiable3D, Surface
 %
@@ -58,6 +86,11 @@ arguments
     options.Resampling (1,1) double ...
         {mustBeInteger, ...
         mustBeGreaterThanOrEqual(options.Resampling, 0)} = 1024
+    options.ScaleLimits (1,2) double {mustBeNumeric} = [0 0]
+    options.ScaleMode (1,1) string ...
+        {mustBeMember(options.ScaleMode, ...
+                      ["absolute", "heights", "centered", "depths"])} ...
+                                   = "absolute"
 
 end
 
@@ -65,6 +98,23 @@ end
 % performance
 if options.Resampling > 0
     S = S.resample(options.Resampling);
+
+end
+
+% Modify data in the temporary Studiable3D instance to adjust the scale
+% display mode for the plot
+switch options.ScaleMode
+    case "heights"
+        % Set the lowest point to 0
+        S.Z = S.Z - min(S.Z, [], "all");
+
+    case "centered"
+        % Set the mean plane to 0
+        S.Z = S.Z - mean(S.Z, "all");
+
+    case "depths"
+        % Set the highest point to 0
+        S.Z = S.Z - max(S.Z, [], "all");
 
 end
 
@@ -88,6 +138,13 @@ ylim([yy(1) yy(end)]);
 % Add a colorbar to plot
 cb = colorbar;
 cb.LineWidth = 1;
+
+% Modify the colorbar scale limits if options.ScaleLimits input argument
+% is used
+if ~(all(options.ScaleLimits == [0 0]))
+    cb.Limits = options.ScaleLimits;
+
+end
 
 % Set axes labels
 xlabel(S.Xunit);
@@ -128,6 +185,7 @@ end
 
 %% Helpers function
 function cmap = optimizeColorMap(S, percentages)
+% Create an optimized colormap depending on the Studiable3D instance data
 
 arguments
     S Studiable3D
@@ -158,7 +216,7 @@ cmap = jet(ncmap);
 mappingInf = repmat(linspace(0, 1, nInf .* 2 + 1).', 1, 3);
 mappingSup = repmat(linspace(0, 1, nSup .* 2 + 1).', 1, 3);
 
-% Modify color gradient evolution with exponential evolution
+% Modify color gradient with exponential color evolution
 kAcceleration = 5;
 mappingInf = exp(-kAcceleration * mappingInf);
 mappingInf = mappingInf(end:-1:1,:);
