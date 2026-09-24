@@ -40,7 +40,10 @@ function h = plot(S, options)
 %                                       Must be either ["absolute", ...
 %                                       "heights", "centered", "depths"]
 %                                       {"absolute"}
-%  
+%     OptimizeColors   logical          If true, optimize the colorbar to
+%                                       highlight morphogical structures
+%                                       {true}
+%
 % Output
 %
 %     h                Plot handle
@@ -91,6 +94,7 @@ arguments
         {mustBeMember(options.ScaleMode, ...
                       ["absolute", "heights", "centered", "depths"])} ...
                                    = "absolute"
+    options.OptimizeColors (1,1) logical = true
 
 end
 
@@ -144,6 +148,12 @@ cb.LineWidth = 1;
 if ~(all(options.ScaleLimits == [0 0]))
     cb.Limits = options.ScaleLimits;
 
+else
+    % Set the height limits for the colorbar
+    zLimits = [min(S.Z, [], "all", "omitnan") ...
+               max(S.Z, [], "all", "omitnan")];
+    cb.Limits = zLimits;
+
 end
 
 % Set axes labels
@@ -168,71 +178,28 @@ PS = DefaultStyle;
 PS.apply();
 
 % Apply colormap
-cmap = optimizeColorMap(S, 1.25);
+cmap = Colormap.rainbow;
 colormap(ha, cmap);
+
+if options.OptimizeColors
+    % Get limits of the core height values of the Studiable3D instance
+    heightPercentiles = 1.25;
+    coreHeightLimits = quantile(S.Z(:), ...
+        [heightPercentiles/100 1 - heightPercentiles/100]);
+
+    % Set the color limits for the colorbar
+    clim(ha, coreHeightLimits);
+    
+end
 
 % Remove line display on surface and add shading
 h.FaceColor = "interp";
 h.LineStyle = "None";
-view(2);
 camlight;
 lighting gouraud;
 
+% Set view to top view
+view(2);
+
 % Allow 3D rotation of the plot
 rotate3d on;
-
-end
-
-%% Helpers function
-function cmap = optimizeColorMap(S, percentages)
-% Create an optimized colormap depending on the Studiable3D instance data
-
-arguments
-    S Studiable3D
-    percentages (1,1) double 
-
-end
-
-% Remove non-measured points from the Studiable3D instance values
-S.Z = S.Z(~isnan(S.Z));
-
-% Get height values at required percentages
-hSpec = quantile(S.Z, [percentages/100 1-percentages/100]);
-
-% Determine resolution of the color map cmap
-ncmap = 128;
-
-% Find number of elements of the color map inside percentages
-dC = (hSpec(2) - hSpec(1)) ./ ncmap;
-
-% Find number of elements of the color map outside percentages
-nSup = round(abs(max(S.Z) - hSpec(2)) ./ dC);
-nInf = round(abs(hSpec(1) - min(S.Z)) ./ dC);
-
-% Configure the new colormap
-cmap = jet(ncmap);
-
-% Create linear vector to create color gradient evolution
-mappingInf = repmat(linspace(0, 1, nInf .* 2 + 1).', 1, 3);
-mappingSup = repmat(linspace(0, 1, nSup .* 2 + 1).', 1, 3);
-
-% Modify color gradient with exponential color evolution
-kAcceleration = 5;
-mappingInf = exp(-kAcceleration * mappingInf);
-mappingInf = mappingInf(end:-1:1,:);
-mappingSup = 1 - exp(-kAcceleration * mappingSup);
-
-% Apply color gradient evolution to the colormap lower boundary
-CoInf = mappingInf .* cmap(1,:);
-CoInf = CoInf(1:end-1,:);
-
-% Apply color gradient evolution to the colormap upper boundary
-CoSup = repmat(1 .* ones(1,3), nSup .* 2 + 1, 1);
-CoSup = mappingSup .* CoSup;
-CoSup(:,1) = CoSup(:,1) .* cmap(end,1) + cmap(end,1);
-CoSup = CoSup(2:end,:);
-
-% Join lower and upper boundary to the original color map
-cmap = [CoInf; cmap; CoSup];
-
-end
