@@ -7,7 +7,7 @@ function [S, h, I, In] = read_zmg(filename)
 %
 % Description
 %
-%     read_plux reads a topography file from a KLA Zeta .zmg file 
+%     read_zmg reads a topography file from a KLA Zeta .zmg file 
 %     and imports data into a Surface instance.
 %
 % Input arguments
@@ -126,7 +126,7 @@ if nargout >= 3
     n = h.xRes;
     m = h.yRes;
     p = nImageChannels;
-    I = permute(reshape(I, p, n, m), [2,3,1]);
+    I = permute(reshape(I, p, n, m), [2, 3, 1]);
 
     % Change color plane order from GRB to RGB
     % Switch color planes 1 and 2

@@ -27,7 +27,7 @@ function [S, h] = read_x3p(filename)
 %
 %     % Read an OpenGPS .x3p file
 %     filename = "sandblasting.x3p";
-%     S = SurfaceIO.read_plu(filename);
+%     S = SurfaceIO.read_x3p(filename);
 %
 % See also: Surface, read
 %
@@ -107,10 +107,10 @@ if Nz > 1
 end
 
 % Get the filename of the file containing the height map
-dataFile = filenames(contains(filenames, "data.bin"));
+dataFilename = filenames(contains(filenames, "data.bin"));
 
 % Open file to read
-fid = fopen(dataFile, "rb");
+fid = fopen(dataFilename, "rb");
 
 % Check if file is opened
 if ~fid

@@ -87,6 +87,10 @@ switch extension
         % Read OpenGPS .x3p file
         [S, h] = SurfaceIO.read_x3p(filename);
 
+    case {"vk3"; "vk4"; "vk6"; "vk7"}
+        % Read Keyence .vk3, .vk4, .vk6, or .vk7 files
+        [S, h] = SurfaceIO.read_vk(filename);
+
     case "zmg"
         % Read KLA Zeta .zmg file
         [S, h] = SurfaceIO.read_zmg(filename);
