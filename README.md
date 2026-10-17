@@ -111,6 +111,7 @@ The following file formats are compatible with the **RAS framework**, including 
 | Keyence                | `.vk4`                 | Yes             | No      |
 | Keyence                | `.vk6`                 | Yes             | No      |
 | Keyence                | `.vk7`                 | Yes             | No      |
+| TrueMap                | `.tmd`                 | Yes             | No      |
 | KLA Zeta               | `.zmg`                 | Yes             | No      |
 | 3D Systems             | `.stl`                 | No              | Yes     |
 
