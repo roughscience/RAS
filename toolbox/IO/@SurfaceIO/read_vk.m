@@ -41,8 +41,8 @@ function [S, h, I, ILaser, Laser] = read_vk(filename)
 %
 % Example 2
 %
-%     % Read a Keyence .vk7 file (including image I, image + laser map IL,
-%     laser map L)
+%     % Read a Keyence .vk7 file (including image I, image + laser map IL
+%     and laser map L)
 %     filename = "sandblasting.vk7";
 %     [S, h, I, IL, L] = SurfaceIO.read_vk(filename);
 %
@@ -66,18 +66,22 @@ end
 % Route file to suitable file reader
 if ismember(lower(extension), [".vk3", ".vk4"])
     if nargout >= 3
+        % Read all data from data file
         [S, h, I, ILaser, Laser] = readVK3VK4(filename);
 
     else
+        % Read only height map data and metadata from data file
         [S, h] = readVK3VK4(filename);
 
     end
 
 elseif ismember(lower(extension), [".vk6", ".vk7"])
     if nargout >= 3
+        % Read all data from data file
         [S, h, I, ILaser, Laser] = readVK6VK7(filename);
     
     else
+        % Read only height map data and metadata from data file
         [S, h] = readVK6VK7(filename);
     
     end
@@ -103,31 +107,38 @@ if ~fid
 
 end
 
+% Create header structure
 h = struct;
 
 % Skip bytes reserved for header ID
 fseek(fid, HEADER_SIZE, "bof");
 
+% Get the list of offsets of each section in the file
 offsets = readOffset(fid);
 
-fseek(fid, offsets.measurementConditions, "bof");
+% Read measurement conditions metadata
+h.measurementConditions = readMeasurementConditions(fid, ...
+                                        offsets.measurementConditions);
 
-h.measurementConditions = readMeasurementConditions(fid);
+% Read string data metadata
+h.stringData = readStringData(fid, offsets.stringData);
 
+% Read height map data
 [Z, h.heightMap] = readHeightData(fid, offsets.height);
 
+% Rescale height map to µm
 heightScalingFactor = UNIT_SCALING_FACTOR ...
                       .* h.measurementConditions.zLengthPerDigit;
 Z = Z .* heightScalingFactor;
 
 if nargout >= 3
-    % Read image
+    % Read image and metadata
     [I, h.imageMap] = readImageData(fid, offsets.colorPeak);
     
-    % Read image with laser data
+    % Read image with laser data and metadata
     [ILaser, h.imageLaserMap] = readImageData(fid, offsets.colorLight);
     
-    % Read laser data
+    % Read laser data and metadata
     [Laser, h.laserMap] = readHeightData(fid, offsets.light, ...
                                          rescale = true);
 
@@ -193,10 +204,11 @@ end
 function offset = readOffset(fid)
 % Read the byte offset to navigate the VK3 or VK4 file
 
+% Create header structure
 offset = struct;
 
+% Read file section offsets
 offset.measurementConditions = fread(fid, 1, "uint32");
-
 offset.colorPeak = fread(fid, 1, "uint32");
 offset.colorLight = fread(fid, 1, "uint32");
 offset.light = fread(fid, 1, "uint32");
@@ -204,11 +216,13 @@ offset.light = fread(fid, 1, "uint32");
 % Skip 8 bytes (reserved)
 fseek(fid, 8, "cof");
 
+% Read file section offsets
 offset.height = fread(fid, 1, "uint32");
 
 % Skip 8 bytes (reserved)
 fseek(fid, 8, "cof");
 
+% Read file section offsets
 offset.colorPeakThumb = fread(fid, 1, "uint32");
 offset.colorThumb = fread(fid, 1, "uint32");
 offset.lightThumb = fread(fid, 1, "uint32");
@@ -220,13 +234,18 @@ offset.stringData = fread(fid, 1, "uint32");
 
 end
 
-function measurementConditions = readMeasurementConditions(fid)
+function measurementConditions = readMeasurementConditions(fid, ...
+                                    measurementConditionsOffset)
 % Read the measurement conditions
 
+% Go the measurement conditions file section
+fseek(fid, measurementConditionsOffset, "bof");
+
+% Create header structure
 measurementConditions = struct;
 
+% Read measurement conditions metadata
 measurementConditions.size = fread(fid, 1, "uint32");
-
 measurementConditions.year = fread(fid, 1, "uint32");
 measurementConditions.month = fread(fid, 1, "uint32");
 measurementConditions.day = fread(fid, 1, "uint32");
@@ -251,6 +270,7 @@ measurementConditions.line0Position = fread(fid, 1, "uint32");
 % Skip 12 bytes (reserved)
 fseek(fid, 12, "cof");
 
+% Read measurement conditions metadata
 measurementConditions.lensMagnification = fread(fid, 1, "uint32");
 measurementConditions.PMTGainMode = fread(fid, 1, "uint32");
 measurementConditions.PMTGain = fread(fid, 1, "uint32");
@@ -260,6 +280,7 @@ measurementConditions.NDFilter = fread(fid, 1, "uint32");
 % Skip 4 bytes (reserved)
 fseek(fid, 4, "cof");
 
+% Read measurement conditions metadata
 measurementConditions.persistCount = fread(fid, 1, "uint32");
 measurementConditions.shutterSpeedMode = fread(fid, 1, "uint32");
 measurementConditions.shutterSpeed = fread(fid, 1, "uint32");
@@ -279,11 +300,13 @@ measurementConditions.zLengthPerDigit = fread(fid, 1, "uint32");
 % Skip 20 bytes (reserved)
 fseek(fid, 20, "cof");
 
+% Read measurement conditions metadata
 measurementConditions.lightLilterType = fread(fid, 1, "uint32");
 
 % Skip 4 bytes (reserved)
 fseek(fid, 4, "cof");
 
+% Read measurement conditions metadata
 measurementConditions.gammaReverse = fread(fid, 1, "uint32");
 measurementConditions.gamma = fread(fid, 1, "uint32");
 measurementConditions.gammaCorrectionOffset = fread(fid, 1, "uint32");
@@ -327,6 +350,7 @@ measurementConditions.timeStamp = datetime(...
 end
 
 function [Z, mapInfo] = readHeightData(fid, heightOffset, options)
+% Read height map data and metadata
 
 arguments
     fid (1,1) double {mustBePositive}
@@ -335,10 +359,16 @@ arguments
 
 end
 
+% Define constants
 MAP_DATA_TYPE = dictionary([16 32], ["uint16", "uint32"]);
 
+% Go the height map file section
 fseek(fid, heightOffset, "bof");
 
+% Create header structure
+mapInfo = struct;
+
+% Read height map metadata
 mapInfo.width = fread(fid, 1, "uint32");
 mapInfo.height = fread(fid, 1, "uint32");
 mapInfo.bitDepth = fread(fid, 1, "uint32");
@@ -350,17 +380,19 @@ mapInfo.paletteRangeMax = fread(fid, 1, "uint32");
 % Skip 768 bytes (reserved)
 fseek(fid, 768, "cof");
 
+% Get height map size and data type
 dataLength = mapInfo.width .* mapInfo.height;
 dataType = MAP_DATA_TYPE(mapInfo.bitDepth);
 
+% Read height map
 Z = fread(fid, dataLength, dataType);
 Z = reshape(Z, [mapInfo.width mapInfo.height]);
 
 % Rotate map to get the correct orientation
 Z = rot90(Z, 1);
-
 Z = flipud(Z);
 
+% Rescale height map if required
 if options.rescale
     Z = Z ./ double(intmax(dataType));
 
@@ -369,21 +401,27 @@ end
 end
 
 function [I, imageInfo] = readImageData(fid, imageOffset)
+% Read image data and metadata
 
+% Go the image file section
 fseek(fid, imageOffset, "bof");
 
+% Create header structure
 imageInfo = struct;
 
+% Read image metadata
 imageInfo.width = fread(fid, 1, "uint32");
 imageInfo.height = fread(fid, 1, "uint32");
 imageInfo.bitDepth = fread(fid, 1, "uint32");
 imageInfo.compression = fread(fid, 1, "uint32");
 imageInfo.dataByteSize = fread(fid, 1, "uint32");
 
+% Get height map size and data type
 numberOfImageLayers = 3;
 dataLength = imageInfo.width .* imageInfo.height .* numberOfImageLayers;
 dataType = "uint8=>uint8";
 
+% Read image data
 I = fread(fid, dataLength, dataType);
 
 % Reshape data in C-order (contrary to MATLAB default F-order)
@@ -398,8 +436,50 @@ I = I(:,:,[3, 2, 1]);
 
 % Rotate map to get the correct orientation
 I = rot90(I, 1);
-
 I = flipud(I);
+
+end
+
+function stringData = readStringData(fid, stringDataOffset)
+% Read the string data section of the file
+
+% Go the string data section
+fseek(fid, stringDataOffset, "bof");
+
+% Create header structure
+stringData = struct;
+
+% Variables in the stringData section are stored in two steps
+% First, read the size of the next string data
+% Second, read the string data based on the size obtained in step 1
+% Note: each character in the string data variable is ended by a NULL byte,
+% so the size of the string data needs to be doubled
+
+% Read the size of the title variable
+titleSize = fread(fid, 1, "uint32") * 2;
+
+% Read and format the title variable
+if titleSize > 0
+    stringData.title = fread(fid, titleSize, "*char");
+    stringData.title = string(stringData.title(1:2:end).');
+
+else
+    stringData.title = "";
+
+end
+
+% Read the size of the lens name variable
+lensNameSize = fread(fid, 1, "uint32") * 2;
+
+% Read and format the lens name variable
+if lensNameSize > 0
+    stringData.lensName = fread(fid, lensNameSize, "*char");
+    stringData.lensName = string(stringData.lensName(1:2:end).');
+
+else
+    stringData.lensName = "";
+
+end
 
 end
 

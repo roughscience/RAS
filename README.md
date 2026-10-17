@@ -107,6 +107,10 @@ The following file formats are compatible with the **RAS framework**, including 
 | Sensofar               | `.plux`                | Yes             | No      |
 | Generic                | `.xyz`                 | Yes             | No      |
 | OpenGPS                | `.x3p`                 | Yes             | No      |
+| Keyence                | `.vk3`                 | Yes             | No      |
+| Keyence                | `.vk4`                 | Yes             | No      |
+| Keyence                | `.vk6`                 | Yes             | No      |
+| Keyence                | `.vk7`                 | Yes             | No      |
 | KLA Zeta               | `.zmg`                 | Yes             | No      |
 | 3D Systems             | `.stl`                 | No              | Yes     |
 
