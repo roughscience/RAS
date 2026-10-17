@@ -50,7 +50,7 @@ extension = string(lower(nameSplit{end}));
 switch extension
     % Read surface
     case {"sur"; "dat"; "al3d"; "opd"; "plu"; "plux"; "xyz"; "x3p"; ...
-          "vk3"; "vk4"; "vk6"; "vk7"; "zmg"}
+          "vk3"; "vk4"; "vk6"; "vk7"; "tmd"; "zmg"}
         [S, h] = SurfaceIO.read(filename);
 
     % Read profile

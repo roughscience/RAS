@@ -76,7 +76,7 @@ h.Magic = string(fread(fid, [1, MAGIC_LENGTH], "*char"));
 % Check if magic code is correct
 if ~(h.Magic == MAGIC)
     error("RAS:FileReading:CorruptedFile", ...
-        "The file magic code is incorrect. File is corrupted.");
+          "The file magic code is incorrect. File is corrupted.");
 
 end
 

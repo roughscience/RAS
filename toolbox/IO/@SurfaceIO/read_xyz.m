@@ -47,6 +47,9 @@ end
 % Define constant value
 SCALING_FACTOR = 1E6; % From m to µm
 
+% Create header structure
+h = struct;
+
 % Fill metadata
 h.readingUnit = "m";
 h.conversionUnit = "µm";
@@ -67,7 +70,7 @@ end
 data = textscan(fid, "%f %f %f", collectOutput = true);
 data = data{1};
 
-% Close image file
+% Close file
 fclose(fid);
 
 % Get unique coordinates on X and Y axes

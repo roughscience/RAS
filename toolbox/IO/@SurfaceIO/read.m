@@ -91,6 +91,10 @@ switch extension
         % Read Keyence .vk3, .vk4, .vk6, or .vk7 files
         [S, h] = SurfaceIO.read_vk(filename);
 
+    case "tmd"
+        % Read TrueMap .tmd file
+        [S, h] = SurfaceIO.read_tmd(filename);
+
     case "zmg"
         % Read KLA Zeta .zmg file
         [S, h] = SurfaceIO.read_zmg(filename);
@@ -98,6 +102,6 @@ switch extension
     otherwise
         % Raise error if used file format is not supported
         error("RAS:FileReading:UnsupportedFileFormat", ...
-            "File format not supported for reading");
+              "File format not supported for reading");
 
 end
