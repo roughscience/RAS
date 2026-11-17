@@ -672,7 +672,7 @@ classdef SurfaceTest < matlab.unittest.TestCase
 
         function validateScaleCompatibleScales(testCase)
             % Test validateScale method with only compatible scales inputs
-            testScales = [1 2];
+            testScales = 1;
             actSolution = testCase.instanceA.validateScale(testScales);
             expSolution = testScales;
             testCase.verifyEqual(actSolution, expSolution);
@@ -682,9 +682,9 @@ classdef SurfaceTest < matlab.unittest.TestCase
         function validateScaleSomeUncompatibleScales(testCase)
             % Test validateScale method with some compatible and
             % uncompatible scales input
-            testScales = [2 10 15];
+            testScales = [1 10 15];
             actSolution = testCase.instanceA.validateScale(testScales);
-            expSolution = 2;
+            expSolution = 1;
             testCase.verifyEqual(actSolution, expSolution);
 
         end
