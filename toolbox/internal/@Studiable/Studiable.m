@@ -36,6 +36,7 @@ classdef (Abstract) Studiable
     methods
         %% Data modification
         S = rescale(S, a, b)
+        S = rename(S, newName)
 
         %% Logical tests
         result = hasNonMeasuredPoints(S)
