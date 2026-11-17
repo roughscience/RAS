@@ -66,8 +66,6 @@ classdef Surface < Studiable3D
                 S.dz = 1E-6;
                 S.Z = nan;
                 S.Zunit = "µm";
-                S.NMPpercent = 100 .* sum(isnan(S.Z), 'all') ...
-                        ./ (S.Ny .* S.Nx);
                 
             else
                 % Read data and store results in Surface instance if
@@ -105,8 +103,6 @@ classdef Surface < Studiable3D
                     S.dz = 1E-6;
                     S.Z = nan(S.Ny, S.Nx);
                     S.Zunit = "µm";
-                    S.NMPpercent = 100 .* sum(isnan(S.Z), 'all') ...
-                        ./ (S.Ny .* S.Nx);
 
                 end
             end

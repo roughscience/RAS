@@ -76,8 +76,6 @@ classdef Reflectance < Studiable3D
                 R.dz = 1e-6;
                 R.Z = nan;
                 R.Zunit = "µm";
-                R.NMPpercent = 100 .* sum(isnan(R.Z), 'all') ...
-                        ./ (R.Ny .* R.Nx);
 
                 % Set values specific to a Reflectance instance
                 R.Stheta = 0;
@@ -123,8 +121,6 @@ classdef Reflectance < Studiable3D
                     R.dz = 1e-6;
                     R.Z = nan(R.Ny, R.Nx);
                     R.Zunit = "µm";
-                    R.NMPpercent = 100 .* sum(isnan(R.Z), 'all') ...
-                        ./ (R.Ny .* R.Nx);
 
                     % Set values specific to a Reflectance instance
                     R.Stheta = 0;

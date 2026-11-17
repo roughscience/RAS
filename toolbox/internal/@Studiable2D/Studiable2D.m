@@ -41,7 +41,6 @@ classdef (Abstract) Studiable2D < Studiable
         dz (1,1) double
         Z (:,1) double
         Zunit (1,1) string
-        NMPpercent (1,1) double
         
     end
 

@@ -376,7 +376,6 @@ P.Xunit = "µm";
 P.dz = h.zSpacing .* 1000;
 P.Z = Z .* 1000;
 P.Zunit = "µm";
-P.NMPpercent = 100 .* sum(isnan(P.Z), "all") ./ P.Nx;
 
 end
 

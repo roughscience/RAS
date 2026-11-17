@@ -381,7 +381,6 @@ S.Yunit = "µm";
 S.dz = h.zSpacing .* 1E3;
 S.Z = Z .* 1E3;
 S.Zunit = "µm";
-S.NMPpercent = 100 .* sum(isnan(S.Z), 'all') ./ (S.Ny .* S.Nx);
 
 end
 

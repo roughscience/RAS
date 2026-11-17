@@ -43,6 +43,3 @@ end
 
 % Replace NaN with values depending on neighboring points
 P.Z = fillmissing(P.Z, 'spline');
-
-% Update non-measured points percentage
-P.NMPpercent = 100 .* sum(isnan(P.Z)) ./ P.Nx;

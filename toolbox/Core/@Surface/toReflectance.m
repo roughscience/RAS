@@ -86,7 +86,7 @@ if sizeAngles(1) > 1
 
 end
     
-for ii=1:sizeAngles(1)
+for ii = 1:sizeAngles(1)
     % Create Reflectance instance
     Rtemp = Reflectance([S.Ny, S.Nx]);
 
@@ -99,7 +99,6 @@ for ii=1:sizeAngles(1)
     Rtemp.dy = S.dy;
     Rtemp.Yunit = S.Yunit;
     Rtemp.dz = S.dz;
-    Rtemp.NMPpercent = 0;
     Rtemp.Zunit = "GL";
     Rtemp.Stheta = angles(ii, 1);
     Rtemp.Sphi = angles(ii, 2);

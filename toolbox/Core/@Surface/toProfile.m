@@ -104,9 +104,6 @@ for ii=options.index
 
     end
 
-    % Compute percentage of non-measured points
-    Ptemp.NMPpercent = 100 .* sum(isnan(Ptemp.Z), "all") ./ Ptemp.Nx;
-
     % Add angles to the File field of the Reflectance instance
     nPad = length(num2str(max(Ssize)));
     Ptemp.File = S.File ...

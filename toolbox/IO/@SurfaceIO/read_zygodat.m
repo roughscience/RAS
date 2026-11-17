@@ -208,7 +208,7 @@ h.rc_distance        = fread(fid, 1,  'float32', 0, 'l');
 h.rc_angle           = fread(fid, 1,  'float32', 0, 'l');
 h.rc_diameter        = fread(fid, 1,  'float32', 0, 'l');
 h.rem_fringes_mode   = fread(fid, 1,  'int16',   0, 'b');
-                       fread(fid, 1,  'int8'          ); % not used
+                       fread(fid, 1,  'int8'           ); % not used
 h.ftpsi_phase_res    = fread(fid, 1,  'int8'           );
 h.frames_acquired    = fread(fid, 1,  'int16',   0, 'l');
 h.cavity_type        = fread(fid, 1,  'int16',   0, 'l');
@@ -256,7 +256,8 @@ if ndata>0
 
     end
     
-    h.IntensityData = reshape(tmp, h.ac_width, h.ac_height, h.ac_n_buckets);
+    h.IntensityData = reshape(tmp, h.ac_width, h.ac_height, ...
+                                   h.ac_n_buckets);
     idx = h.IntensityData >= BAD;
     h.IntensityData(idx) = NaN;
 
@@ -354,5 +355,3 @@ S.dz = h.intf_scale_factor ...
     * h.obliquity_factor / res * h.wavelength_in .* 1E6;
 S.Z = phasemap .* 1E6;
 S.Zunit = "µm";
-S.NMPpercent = 100 .* sum(isnan(S.Z), 'all') ./ (S.Ny .* S.Nx);
-

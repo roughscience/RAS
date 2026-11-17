@@ -51,6 +51,3 @@ end
 
 % Update Z property of the Studiable2D instance
 P.Z = Z;
-
-% Update non-measured points percentage in the new Z data
-P.NMPpercent = 100 .* sum(isnan(P.Z), "all") ./ P.Nx;

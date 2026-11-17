@@ -90,7 +90,6 @@ classdef SurfaceTest < matlab.unittest.TestCase
             expSolution.dz = 1E-6;
             expSolution.Z = nan;
             expSolution.Zunit = "µm";
-            expSolution.NMPpercent = 100;
             testCase.verifyEqual(actSolution, expSolution);
 
         end
@@ -111,7 +110,6 @@ classdef SurfaceTest < matlab.unittest.TestCase
             expSolution.dz = 1E-6;
             expSolution.Z = nan(512, 512);
             expSolution.Zunit = "µm";
-            expSolution.NMPpercent = 100;
             testCase.verifyEqual(actSolution, expSolution);
 
         end
@@ -132,7 +130,6 @@ classdef SurfaceTest < matlab.unittest.TestCase
             expSolution.dz = 1E-6;
             expSolution.Z = nan(480, 640);
             expSolution.Zunit = "µm";
-            expSolution.NMPpercent = 100;
             testCase.verifyEqual(actSolution, expSolution);
 
         end
@@ -558,12 +555,8 @@ classdef SurfaceTest < matlab.unittest.TestCase
             % Test fill method
             actSolution = testCase.instanceA;
             actSolution.Z(:) = 1;
-            actSolution.NMPpercent = 0;
             expSolution = actSolution;
             actSolution.Z(1:2:end, 1:2:end) = NaN;
-            actSolution.NMPpercent = 100 ...
-                .* sum(isnan(actSolution.Z), 'all') ...
-                ./ (actSolution.Ny .* actSolution.Nx);
             actSolution = actSolution.fill();
             testCase.verifyEqual(actSolution.Z, expSolution.Z);
 

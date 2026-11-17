@@ -59,7 +59,6 @@ classdef Profile < Studiable2D
                 P.dz = 1E-6;
                 P.Z = nan;
                 P.Zunit = "µm";
-                P.NMPpercent = 100 .* sum(isnan(P.Z), 'all') ./ P.Nx;
                 
             else
                 % Read data and store results in Profile instance if
@@ -86,7 +85,6 @@ classdef Profile < Studiable2D
                     P.dz = 1E-6;
                     P.Z = nan(P.Nx, 1);
                     P.Zunit = "µm";
-                    P.NMPpercent = 100 .* sum(isnan(P.Z), 'all') ./ P.Nx;
 
                 end
                 

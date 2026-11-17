@@ -238,4 +238,3 @@ S.Yunit = "µm";
 S.dz = 1E-3;
 S.Z = depth_data;
 S.Zunit = "µm";
-S.NMPpercent = 100 .* sum(isnan(S.Z), 'all') ./ (S.Ny .* S.Nx);

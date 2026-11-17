@@ -107,7 +107,6 @@ R.Yunit = h.Yunit;
 R.dz = h.dz;
 R.Z = Z;
 R.Zunit = h.Zunit;
-R.NMPpercent = 100 .* sum(isnan(R.Z), 'all') ./ (R.Ny .* R.Nx);
 
 end
 
