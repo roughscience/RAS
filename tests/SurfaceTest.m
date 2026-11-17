@@ -82,14 +82,14 @@ classdef SurfaceTest < matlab.unittest.TestCase
             expSolution.Nx = 1;
             expSolution.x0 = 0;
             expSolution.dx = 1;
-            expSolution.Xunit = "µm";
+            expSolution.xUnit = "µm";
             expSolution.Ny = 1;
             expSolution.y0 = 0;
             expSolution.dy = 1;
-            expSolution.Yunit = "µm";
+            expSolution.yUnit = "µm";
             expSolution.dz = 1E-6;
             expSolution.Z = nan;
-            expSolution.Zunit = "µm";
+            expSolution.zUnit = "µm";
             testCase.verifyEqual(actSolution, expSolution);
 
         end
@@ -102,14 +102,14 @@ classdef SurfaceTest < matlab.unittest.TestCase
             expSolution.Nx = 512;
             expSolution.x0 = 0;
             expSolution.dx = 1;
-            expSolution.Xunit = "µm";
+            expSolution.xUnit = "µm";
             expSolution.Ny = 512;
             expSolution.y0 = 0;
             expSolution.dy = 1;
-            expSolution.Yunit = "µm";
+            expSolution.yUnit = "µm";
             expSolution.dz = 1E-6;
             expSolution.Z = nan(512, 512);
-            expSolution.Zunit = "µm";
+            expSolution.zUnit = "µm";
             testCase.verifyEqual(actSolution, expSolution);
 
         end
@@ -122,14 +122,14 @@ classdef SurfaceTest < matlab.unittest.TestCase
             expSolution.Nx = 640;
             expSolution.x0 = 0;
             expSolution.dx = 1;
-            expSolution.Xunit = "µm";
+            expSolution.xUnit = "µm";
             expSolution.Ny = 480;
             expSolution.y0 = 0;
             expSolution.dy = 1;
-            expSolution.Yunit = "µm";
+            expSolution.yUnit = "µm";
             expSolution.dz = 1E-6;
             expSolution.Z = nan(480, 640);
-            expSolution.Zunit = "µm";
+            expSolution.zUnit = "µm";
             testCase.verifyEqual(actSolution, expSolution);
 
         end

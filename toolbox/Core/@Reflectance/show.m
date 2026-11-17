@@ -71,9 +71,9 @@ cb = colorbar;
 cb.LineWidth = 1;
 
 % Set axes labels
-xlabel(R.Xunit);
-ylabel(R.Yunit);
-title(cb, R.Zunit);
+xlabel(R.xUnit);
+ylabel(R.yUnit);
+title(cb, R.zUnit);
 
 % Display axis
 axis on;

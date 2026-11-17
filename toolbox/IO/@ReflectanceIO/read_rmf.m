@@ -69,16 +69,16 @@ h.dx = fread(fid, 1, 'double');
 h.dy = fread(fid, 1, 'double');
 h.dz = fread(fid, 1, 'double');
 
-h.Stheta = fread(fid, 1, 'double');
-h.Sphi = fread(fid, 1, 'double');
-h.Vtheta = fread(fid, 1, 'double');
-h.Vphi = fread(fid, 1, 'double');
+h.STheta = fread(fid, 1, 'double');
+h.SPhi = fread(fid, 1, 'double');
+h.VTheta = fread(fid, 1, 'double');
+h.VPhi = fread(fid, 1, 'double');
 
 h.D = fread(fid, 1, 'int64');
 
-h.Xunit = deblank(convertMu(freadChar(fid, 16)));
-h.Yunit = deblank(convertMu(freadChar(fid, 16)));
-h.Zunit = deblank(convertMu(freadChar(fid, 16)));
+h.xUnit = deblank(convertMu(freadChar(fid, 16)));
+h.yUnit = deblank(convertMu(freadChar(fid, 16)));
+h.zUnit = deblank(convertMu(freadChar(fid, 16)));
 
 Z = fread(fid, h.Ny .* h.Nx, 'double');
 Z = reshape(Z, [h.Ny, h.Nx]);
@@ -90,23 +90,23 @@ R = Reflectance();
 [~, filename] = fileparts(filename);
 R.File = string(filename);
 
-R.Stheta = h.Stheta;
-R.Sphi = h.Sphi;
-R.Vtheta = h.Vtheta;
-R.Vphi = h.Vphi;
+R.STheta = h.STheta;
+R.SPhi = h.SPhi;
+R.VTheta = h.VTheta;
+R.VPhi = h.VPhi;
 R.spread = 2^R.D ./ 2^20;
 
 R.Nx = h.Nx;
 R.x0 = h.x0;
 R.dx = h.dx;
-R.Xunit = h.Xunit;
+R.xUnit = h.xUnit;
 R.Ny = h.Ny;
 R.y0 = h.y0;
 R.dy = h.dy;
-R.Yunit = h.Yunit;
+R.yUnit = h.yUnit;
 R.dz = h.dz;
 R.Z = Z;
-R.Zunit = h.Zunit;
+R.zUnit = h.zUnit;
 
 end
 

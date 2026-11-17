@@ -58,14 +58,14 @@ classdef Surface < Studiable3D
                 S.Nx = 1;
                 S.x0 = 0;
                 S.dx = 1;
-                S.Xunit = "µm";
+                S.xUnit = "µm";
                 S.Ny = 1;
                 S.y0 = 0;
                 S.dy = 1;
-                S.Yunit = "µm";
+                S.yUnit = "µm";
                 S.dz = 1E-6;
                 S.Z = nan;
-                S.Zunit = "µm";
+                S.zUnit = "µm";
                 
             else
                 % Read data and store results in Surface instance if
@@ -87,7 +87,7 @@ classdef Surface < Studiable3D
 
                     S.x0 = 0;
                     S.dx = 1;
-                    S.Xunit = "µm";
+                    S.xUnit = "µm";
 
                     if isscalar(varargin{1})
                         S.Ny = varargin{1};
@@ -99,10 +99,10 @@ classdef Surface < Studiable3D
 
                     S.y0 = 0;
                     S.dy = 1;
-                    S.Yunit = "µm";
+                    S.yUnit = "µm";
                     S.dz = 1E-6;
                     S.Z = nan(S.Ny, S.Nx);
-                    S.Zunit = "µm";
+                    S.zUnit = "µm";
 
                 end
             end

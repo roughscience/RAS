@@ -85,13 +85,13 @@ Ssize = [S.Nx S.Ny];
 Sresolution = [S.dx S.dy];
 Spos = [S.x0 S.y0];
 
-% Prepapre a template Profile instance
+% Prepare a template Profile instance
 Ptemp = Profile(Ssize(options.dim));
 Ptemp.x0 = Spos(options.dim);
 Ptemp.dx = Sresolution(options.dim);
-Ptemp.Xunit = S.Xunit;
+Ptemp.xUnit = S.xUnit;
 Ptemp.dz = S.dz;
-Ptemp.Zunit = S.Zunit;
+Ptemp.zUnit = S.zUnit;
 
 for ii=options.index
     if options.dim == 1

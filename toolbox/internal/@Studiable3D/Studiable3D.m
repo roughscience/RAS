@@ -37,14 +37,14 @@ classdef (Abstract) Studiable3D < Studiable
         Nx (1,1) double
         x0 (1,1) double
         dx (1,1) double
-        Xunit (1,1) string
+        xUnit (1,1) string
         Ny (1,1) double
         y0 (1,1) double
         dy (1,1) double
-        Yunit (1,1) string
+        yUnit (1,1) string
         dz (1,1) double
         Z (:,:) double
-        Zunit (1,1) string
+        zUnit (1,1) string
         
     end
 

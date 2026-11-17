@@ -94,28 +94,28 @@ for ii = 1:sizeAngles(1)
     Rtemp.spread = 2^Rtemp.D ./ 2^20;
     Rtemp.Nx = S.Nx;
     Rtemp.dx = S.dx;
-    Rtemp.Xunit = S.Xunit;
+    Rtemp.xUnit = S.xUnit;
     Rtemp.Ny = S.Ny;
     Rtemp.dy = S.dy;
-    Rtemp.Yunit = S.Yunit;
+    Rtemp.yUnit = S.yUnit;
     Rtemp.dz = S.dz;
-    Rtemp.Zunit = "GL";
-    Rtemp.Stheta = angles(ii, 1);
-    Rtemp.Sphi = angles(ii, 2);
-    Rtemp.Vtheta = angles(ii, 3);
-    Rtemp.Vphi = angles(ii, 4);
+    Rtemp.zUnit = "GL";
+    Rtemp.STheta = angles(ii, 1);
+    Rtemp.SPhi = angles(ii, 2);
+    Rtemp.VTheta = angles(ii, 3);
+    Rtemp.VPhi = angles(ii, 4);
 
     % Add angles to the File field of the Reflectance instance
     Rtemp.File = S.File ...
-        + "_" + pad(num2str(Rtemp.Stheta), 3, "left", "0") ...
-        + "_" + pad(num2str(Rtemp.Sphi), 3, "left", "0") ...
-        + "_" + pad(num2str(Rtemp.Vtheta), 3, "left", "0") ...
-        + "_" + pad(num2str(Rtemp.Sphi), 3, "left", "0");
+        + "_" + pad(num2str(Rtemp.STheta), 3, "left", "0") ...
+        + "_" + pad(num2str(Rtemp.SPhi), 3, "left", "0") ...
+        + "_" + pad(num2str(Rtemp.VTheta), 3, "left", "0") ...
+        + "_" + pad(num2str(Rtemp.SPhi), 3, "left", "0");
 
     % Compute reflectance map from surface normals
     % and source and view angles
-    Rtemp.Z = specular(Nx, Ny, Nz, [Rtemp.Stheta Rtemp.Sphi], ...
-        [Rtemp.Vtheta Rtemp.Vphi], Rtemp.spread);
+    Rtemp.Z = specular(Nx, Ny, Nz, [Rtemp.STheta Rtemp.SPhi], ...
+        [Rtemp.VTheta Rtemp.VPhi], Rtemp.spread);
 
     if sizeAngles(1) > 1
         % Add Rtemp to Series

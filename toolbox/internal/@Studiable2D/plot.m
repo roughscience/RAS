@@ -62,8 +62,8 @@ h = line(xx, P.Z);
 h.LineWidth = 1.0;
 
 % Set axes labels
-xlabel(P.Xunit);
-ylabel(P.Zunit);
+xlabel(P.xUnit);
+ylabel(P.zUnit);
 
 % Set X-axis limit
 xlim([0 P.dx*(P.Nx - 1)]);

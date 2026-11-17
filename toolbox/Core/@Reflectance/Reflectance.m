@@ -49,10 +49,10 @@ classdef Reflectance < Studiable3D
 % Date: 11/05/2025
 
     properties
-        Stheta (1,1) double
-        Sphi (1,1) double
-        Vtheta (1,1) double
-        Vphi (1,1) double
+        STheta (1,1) double
+        SPhi (1,1) double
+        VTheta (1,1) double
+        VPhi (1,1) double
         D (1,1) double = 18
         spread (1,1) double
         
@@ -68,25 +68,25 @@ classdef Reflectance < Studiable3D
                 R.Nx = 1;
                 R.x0 = 0;
                 R.dx = 1;
-                R.Xunit = "µm";
+                R.xUnit = "µm";
                 R.Ny = 1;
                 R.y0 = 0;
                 R.dy = 1;
-                R.Yunit = "µm";
+                R.yUnit = "µm";
                 R.dz = 1e-6;
                 R.Z = nan;
-                R.Zunit = "µm";
+                R.zUnit = "µm";
 
                 % Set values specific to a Reflectance instance
-                R.Stheta = 0;
-                R.Sphi = 0;
-                R.Vtheta = 0;
-                R.Vphi = 0;
+                R.STheta = 0;
+                R.SPhi = 0;
+                R.VTheta = 0;
+                R.VPhi = 0;
                 R.D = 18;
                 R.spread = 2^R.D ./ 2^20;
                 
             else
-                % Read data and store results in Reflance instance if
+                % Read data and store results in a Reflectance instance if
                 % input is a file name
                 if ischar(varargin{1}) || isstring(varargin{1})
                     filename = varargin{1};
@@ -105,7 +105,7 @@ classdef Reflectance < Studiable3D
 
                     R.x0 = 0;
                     R.dx = 1;
-                    R.Xunit = "µm";
+                    R.xUnit = "µm";
 
                     if isscalar(varargin{1})
                         R.Ny = varargin{1};
@@ -117,16 +117,16 @@ classdef Reflectance < Studiable3D
                     
                     R.y0 = 0;
                     R.dy = 1;
-                    R.Yunit = "µm";
+                    R.yUnit = "µm";
                     R.dz = 1e-6;
                     R.Z = nan(R.Ny, R.Nx);
-                    R.Zunit = "µm";
+                    R.zUnit = "µm";
 
                     % Set values specific to a Reflectance instance
-                    R.Stheta = 0;
-                    R.Sphi = 0;
-                    R.Vtheta = 0;
-                    R.Vphi = 0;
+                    R.STheta = 0;
+                    R.SPhi = 0;
+                    R.VTheta = 0;
+                    R.VPhi = 0;
                     R.D = 18;
                     R.spread = 2^R.D ./ 2^20;
 

@@ -55,10 +55,10 @@ classdef Profile < Studiable2D
                 P.Nx = 1;
                 P.x0 = 0;
                 P.dx = 1;
-                P.Xunit = "µm";
+                P.xUnit = "µm";
                 P.dz = 1E-6;
                 P.Z = nan;
-                P.Zunit = "µm";
+                P.zUnit = "µm";
                 
             else
                 % Read data and store results in Profile instance if
@@ -81,10 +81,10 @@ classdef Profile < Studiable2D
 
                     P.x0 = 0;
                     P.dx = 1;
-                    P.Xunit = "µm";
+                    P.xUnit = "µm";
                     P.dz = 1E-6;
                     P.Z = nan(P.Nx, 1);
-                    P.Zunit = "µm";
+                    P.zUnit = "µm";
 
                 end
                 

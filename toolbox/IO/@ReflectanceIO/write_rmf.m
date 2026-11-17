@@ -60,15 +60,15 @@ fwrite(fid, objName, 'char');
 fwrite(fid, [R.Nx R.Ny], 'int64');
 fwrite(fid, [R.x0 R.y0], 'double');
 fwrite(fid, [R.dx R.dy R.dz], 'double');
-fwrite(fid, [R.Stheta R.Sphi R.Vtheta R.Vphi], 'double');
+fwrite(fid, [R.STheta R.SPhi R.VTheta R.VPhi], 'double');
 fwrite(fid, R.D, 'int64');
 
-xStepUnit = [char(sanitizeMu(R.Xunit)) ...
-    char(ones(1, 16 - length(char(R.Xunit))) * 32)];
-yStepUnit = [char(sanitizeMu(R.Yunit)) ...
-    char(ones(1, 16 - length(char(R.Yunit))) * 32)];
-zStepUnit = [char(sanitizeMu(R.Zunit)) ...
-    char(ones(1, 16 - length(char(R.Zunit))) * 32)];
+xStepUnit = [char(sanitizeMu(R.xUnit)) ...
+    char(ones(1, 16 - length(char(R.xUnit))) * 32)];
+yStepUnit = [char(sanitizeMu(R.yUnit)) ...
+    char(ones(1, 16 - length(char(R.yUnit))) * 32)];
+zStepUnit = [char(sanitizeMu(R.zUnit)) ...
+    char(ones(1, 16 - length(char(R.zUnit))) * 32)];
 fwrite(fid, [xStepUnit, yStepUnit, zStepUnit], 'char');
 
 % Write Z data

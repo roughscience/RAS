@@ -44,7 +44,7 @@ arguments
 end
 
 % Define constant value
-SCALING_FACTOR = 1E6; % From m to µm
+SCALING_FACTOR = 1E6; % From m to Âµm
 
 % Get a unique temporary directory name
 [~, tempID] = fileparts(tempname);
@@ -139,14 +139,14 @@ S.File = filename;
 S.Nx = Nx;
 S.x0 = XAxis.Offset .* SCALING_FACTOR;
 S.dx = dx;
-S.Xunit = "µm";
+S.xUnit = "Âµm";
 S.Ny = Ny;
 S.y0 = YAxis.Offset .* SCALING_FACTOR;
 S.dy = dy;
-S.Yunit = "µm";
+S.yUnit = "Âµm";
 S.Z = Z;
 S.dz = 1E-6;
-S.Zunit = "µm";
+S.zUnit = "Âµm";
 
 end
 

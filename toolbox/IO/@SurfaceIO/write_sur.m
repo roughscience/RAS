@@ -55,9 +55,9 @@ Swrite.y0 = S.y0 ./ 1000;
 Swrite.dx = S.dx ./ 1000;
 Swrite.dy = S.dy ./ 1000;
 Swrite.dz = S.dz ./ 1000;
-Swrite.Xunit = 'mm';
-Swrite.Yunit = 'mm';
-Swrite.Zunit = 'mm';
+Swrite.xUnit = 'mm';
+Swrite.yUnit = 'mm';
+Swrite.zUnit = 'mm';
 Swrite.Z = S.Z ./ 1000;
 
 % Convert file name string to char
@@ -115,18 +115,18 @@ fwrite(fid, [Swrite.dx, Swrite.dy, Swrite.dz], 'float32');
 xName = ['X' char(ones(1, 15) * 32)];
 yName = ['Y' char(ones(1, 15) * 32)];
 zName = ['Z' char(ones(1, 15) * 32)];
-xStepUnit = [char(Swrite.Xunit) ...
-    char(ones(1, 16 - length(char(Swrite.Xunit))) * 32)];
-yStepUnit = [char(Swrite.Yunit) ...
-    char(ones(1, 16 - length(char(Swrite.Yunit))) * 32)];
-zStepUnit = [char(Swrite.Zunit) ...
-    char(ones(1, 16 - length(char(Swrite.Zunit))) * 32)];
+xStepUnit = [char(Swrite.xUnit) ...
+    char(ones(1, 16 - length(char(Swrite.xUnit))) * 32)];
+yStepUnit = [char(Swrite.yUnit) ...
+    char(ones(1, 16 - length(char(Swrite.yUnit))) * 32)];
+zStepUnit = [char(Swrite.zUnit) ...
+    char(ones(1, 16 - length(char(Swrite.zUnit))) * 32)];
 fwrite(fid,[xName, yName, zName, xStepUnit, yStepUnit, zStepUnit, ...
    xStepUnit, yStepUnit, zStepUnit], 'char');
 xyzUnitRatio = [1, 1, 1];
 fwrite(fid, xyzUnitRatio, 'float32');
 
-% Write imprint, inverted, levelled
+% Write imprint, inverted, leveled
 fwrite(fid, [0, 0, 0], 'int16');
 
 % Write obsolete blank

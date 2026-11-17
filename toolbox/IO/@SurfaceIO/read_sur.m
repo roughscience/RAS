@@ -373,14 +373,14 @@ S.File = string(filename);
 S.Nx = h.xPoints;
 S.x0 = h.xOffset;
 S.dx = h.xSpacing .* 1E3;
-S.Xunit = "µm";
+S.xUnit = "µm";
 S.Ny = h.yPoints;
 S.y0 = h.yOffset;
 S.dy = h.ySpacing .* 1E3;
-S.Yunit = "µm";
+S.yUnit = "µm";
 S.dz = h.zSpacing .* 1E3;
 S.Z = Z .* 1E3;
-S.Zunit = "µm";
+S.zUnit = "µm";
 
 end
 

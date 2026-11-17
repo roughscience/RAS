@@ -153,7 +153,7 @@ Z = Z .* scalingFactor;
 % Get data array size
 arraySize = size(Z);
 
-% Convert pixel size (i.e., lateral resolution) to µm
+% Convert pixel size (i.e., lateral resolution) to Âµm
 h.Pixel_size = h.Pixel_size .* 1E3;
 
 % Create Surface instance
@@ -165,13 +165,13 @@ S.File = filename;
 S.Nx = arraySize(2);
 S.x0 = 0;
 S.dx = h.Pixel_size;
-S.Xunit = "µm";
+S.xUnit = "Âµm";
 S.Ny = arraySize(1);
 S.y0 = 0;
 S.dy = h.Aspect * h.Pixel_size;
-S.Yunit = "µm";
+S.yUnit = "Âµm";
 S.Z = 1E-3 .* Z;
 S.dz = (max(S.Z, [], "all", "omitnan") ...
         - min(S.Z, [], "all", "omitnan")) ...
         ./ 16000;
-S.Zunit = "µm";
+S.zUnit = "Âµm";

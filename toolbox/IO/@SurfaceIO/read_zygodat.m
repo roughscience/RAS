@@ -346,12 +346,12 @@ S.File = string(filename);
 S.Nx = h.ac_width;
 S.x0 = h.ac_org_x .* 1E6;
 S.dx = h.lateral_res .* 1E6;
-S.Xunit = "µm";
+S.xUnit = "µm";
 S.Ny = h.ac_height;
 S.y0 = h.ac_org_y .* 1E6;
 S.dy = h.lateral_res .* 1E6;
-S.Yunit = "µm";
+S.yUnit = "µm";
 S.dz = h.intf_scale_factor ...
     * h.obliquity_factor / res * h.wavelength_in .* 1E6;
 S.Z = phasemap .* 1E6;
-S.Zunit = "µm";
+S.zUnit = "µm";

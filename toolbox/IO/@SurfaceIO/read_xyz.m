@@ -45,14 +45,14 @@ arguments
 end
 
 % Define constant value
-SCALING_FACTOR = 1E6; % From m to µm
+SCALING_FACTOR = 1E6; % From m to Âµm
 
 % Create header structure
 h = struct;
 
 % Fill metadata
 h.readingUnit = "m";
-h.conversionUnit = "µm";
+h.conversionUnit = "Âµm";
 h.scalingFactorX = SCALING_FACTOR;
 h.scalingFactorY = SCALING_FACTOR;
 h.scalingFactorZ = SCALING_FACTOR;
@@ -113,11 +113,11 @@ S.File = filename;
 S.Nx = Nx;
 S.x0 = minUniqueX;
 S.dx = dx;
-S.Xunit = "µm";
+S.xUnit = "Âµm";
 S.Ny = Ny;
 S.y0 = - maxUniqueY;
 S.dy = dy;
-S.Yunit = "µm";
+S.yUnit = "Âµm";
 S.Z = Z;
 S.dz = 1E-6;
-S.Zunit = "µm";
+S.zUnit = "Âµm";

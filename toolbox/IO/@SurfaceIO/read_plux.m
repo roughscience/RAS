@@ -160,14 +160,14 @@ S.File = filename;
 S.Nx = Nx;
 S.x0 = tree.LAYER_0.POSITION_X;
 S.dx = dx;
-S.Xunit = "µm";
+S.xUnit = "Âµm";
 S.Ny = Ny;
 S.y0 = tree.LAYER_0.POSITION_Y - (S.Ny -  1) .* dy;
 S.dy = dy;
-S.Yunit = "µm";
+S.yUnit = "Âµm";
 S.Z = Z;
 S.dz = 1E-7;
-S.Zunit = "µm";
+S.zUnit = "Âµm";
 
 end
 

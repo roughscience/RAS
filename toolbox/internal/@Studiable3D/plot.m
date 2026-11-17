@@ -157,9 +157,9 @@ else
 end
 
 % Set axes labels
-xlabel(S.Xunit);
-ylabel(S.Yunit);
-title(cb, S.Zunit);
+xlabel(S.xUnit);
+ylabel(S.yUnit);
+title(cb, S.zUnit);
 
 % Display axis ticks
 ha.TickDir = "out";

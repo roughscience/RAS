@@ -71,10 +71,10 @@ classdef ProfileTest < matlab.unittest.TestCase
             expSolution.Nx = 1;
             expSolution.x0 = 0;
             expSolution.dx = 1;
-            expSolution.Xunit = "µm";
+            expSolution.xUnit = "µm";
             expSolution.dz = 1E-6;
             expSolution.Z = nan;
-            expSolution.Zunit = "µm";
+            expSolution.zUnit = "µm";
             testCase.verifyEqual(actSolution, expSolution);
 
         end
@@ -87,10 +87,10 @@ classdef ProfileTest < matlab.unittest.TestCase
             expSolution.Nx = 512;
             expSolution.x0 = 0;
             expSolution.dx = 1;
-            expSolution.Xunit = "µm";
+            expSolution.xUnit = "µm";
             expSolution.dz = 1E-6;
             expSolution.Z = nan(512, 1);
-            expSolution.Zunit = "µm";
+            expSolution.zUnit = "µm";
             testCase.verifyEqual(actSolution, expSolution);
 
         end

@@ -37,10 +37,10 @@ classdef (Abstract) Studiable2D < Studiable
         Nx (1,1) double
         x0 (1,1) double
         dx (1,1) double
-        Xunit (1,1) string
+        xUnit (1,1) string
         dz (1,1) double
         Z (:,1) double
-        Zunit (1,1) string
+        zUnit (1,1) string
         
     end
 

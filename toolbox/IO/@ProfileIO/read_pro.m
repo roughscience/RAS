@@ -372,10 +372,10 @@ P.File = string(filename);
 P.Nx = h.xPoints;
 P.x0 = h.xOffset;
 P.dx = h.xSpacing .* 1000;
-P.Xunit = "µm";
+P.xUnit = "µm";
 P.dz = h.zSpacing .* 1000;
 P.Z = Z .* 1000;
-P.Zunit = "µm";
+P.zUnit = "µm";
 
 end
 
