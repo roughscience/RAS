@@ -37,6 +37,10 @@ classdef (Abstract) Studiable
         %% Data modification
         S = rescale(S, a, b)
 
+        %% Logical tests
+        result = hasNonMeasuredPoints(S)
+        result = hasOnlyNonMeasuredPoints(S)
+
     end
 
 end
