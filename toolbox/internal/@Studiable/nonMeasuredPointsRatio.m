@@ -8,7 +8,7 @@ function ratio = nonMeasuredPointsRatio(S)
 %
 % Description
 %
-%     nonMeasuredPointsRatio returns the ratio (%) of non-measured
+%     nonMeasuredPointsRatio returns the ratio in % [0-100] of non-measured
 %     points in a Studiable-derived instance.
 %
 % Input arguments
@@ -45,4 +45,4 @@ end
 
 % Get the ratio of non-measured points in a Studiable-derived class in
 % percentage
-ratio = sum(isnan(S.Z), "all") ./ numel(S.Z);
+ratio = 100 .* sum(isnan(S.Z), "all") ./ numel(S.Z);

@@ -42,5 +42,5 @@ arguments
 
 end
 
-% Modify the File filed of the Studiable instance
+% Modify the File field of the Studiable instance
 S.File = newName;
