@@ -1,14 +1,14 @@
-function ratio = nonMeasuredPointsPercentage(S)
-% nonMeasuredPointsPercentage - get the ratio of non-measured points in a
+function ratio = nonMeasuredPointsRatio(S)
+% nonMeasuredPointsRatio - get the ratio of non-measured points in a
 % Studiable-derived instance
 %
 % Syntax
 %
-%     result = S.nonMeasuredPointsPercentage()
+%     result = S.nonMeasuredPointsRatio()
 %
 % Description
 %
-%     nonMeasuredPointsPercentage returns the ratio (%) of non-measured
+%     nonMeasuredPointsRatio returns the ratio (%) of non-measured
 %     points in a Studiable-derived instance.
 %
 % Input arguments
@@ -27,7 +27,7 @@ function ratio = nonMeasuredPointsPercentage(S)
 %
 %     % Get the ratio of non-measured points in a Surface instance
 %     S = Surface("Abrasion.sur");
-%     ratio = S.nonMeasuredPointsPercentage();
+%     ratio = S.nonMeasuredPointsRatio();
 %
 % See also: Studiable, hasNonMeasuredPoints, hasOnlyNonMeasuredPoints
 %

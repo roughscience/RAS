@@ -43,7 +43,7 @@ classdef (Abstract) Studiable
         result = hasOnlyNonMeasuredPoints(S)
 
         %% Instance metadata
-        ratio = nonMeasuredPointsPercentage(S)
+        ratio = nonMeasuredPointsRatio(S)
 
     end
 

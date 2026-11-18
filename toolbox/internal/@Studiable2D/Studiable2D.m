@@ -44,6 +44,11 @@ classdef (Abstract) Studiable2D < Studiable
         
     end
 
+    properties (Dependent)
+        NMPointsRatio (1,1) double
+
+    end
+
     methods
         %% Arithmetic Operators
         P = plus(P, value)
@@ -71,6 +76,13 @@ classdef (Abstract) Studiable2D < Studiable
         %% Data validation
         scales = scaleRange(P, options)
         scales = validateScale(P, scales)
+
+        %% Dependent properties
+        function ratio = get.NMPointsRatio(S)
+            % Compute non-measured points ratio on query
+            ratio = S.nonMeasuredPointsRatio();
+
+        end
 
     end
 
