@@ -28,7 +28,7 @@ function [S, h] = read_xyz(filename)
 %
 %     % Read a generic .xyz file
 %     filename = "sandblasting.xyz";
-%     S = SurfaceIO.read_plu(filename);
+%     S = SurfaceIO.read_xyz(filename);
 %
 % See also: Surface, read
 %

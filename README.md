@@ -10,14 +10,14 @@
 
 **RAS** (stands for **Roughness Analysis System**) is an object-oriented MATLAB framework for the analysis of surface topography.
 
-Surface topography is an ever growing research and engineering field, but lacks a dedicated framework. Often, in-house codes are rebuilt entirely, rewriting complex math operations and software architecture. **RAS** solves these problems by providing a vectorized MATLAB framework so that researchers and engineers focus on science, instead of software implementation.
+Surface topography is an ever growing research and engineering field, but lacks a dedicated framework for roughness multiscale analysis. Often, in-house codes are rebuilt entirely, rewriting complex math operations and software architecture. **RAS** solves these problems by providing a vectorized MATLAB framework so that researchers and engineers focus on science, instead of software implementation.
 
 **RAS** can help you with hot topics, such as **tribological wear**, **materials science**, **measurement uncertainties** and **additive manufacturing**. But also, with emerging topics such as the study of **art pieces**. **RAS** gives you the roughness analysis **framework that turns surface data into meaningful physical insights**.
 
 ## Key features
 
 - **Core classes**: `Surface`, `Profile` and `Reflectance` to analyze surface topography efficiently.
-- **Data compatibility**: **RAS** can read `.pro`/`.sur` files (Digital Surf), `.opd` files (Bruker), `.al3d` files (Bruker Alicona), `.dat` files (Zygo), `.plu`/`.plux` files (Sensofar), `.x3p` files (OpenGPS).
+- **Data compatibility**: **RAS** can read `.pro`/`.sur` files (Digital Surf), `.opd` files (Bruker), `.al3d` files (Bruker Alicona), `.dat` files (Zygo), `.plu`/`.plux` files (Sensofar),`.vk3`/`.vk4`/`.vk6`/`.vk7` files (Keyence), `.x3p` files (OpenGPS) and much more.
 - **ISO standards**: Compute roughness parameters from **ISO 25178** (surface) and **ISO 21920** (profile).
 - **Fight the Parameter Rash**: Determine the relevant parameters for your analysis with the `RelevancyAnalyzer` class.
 - **Multiscale analysis**: Perform roughness multiscale analysis with a simple workflow.
@@ -99,21 +99,22 @@ The following file formats are compatible with the **RAS framework**, including 
 
 | Manufacturer           | File Format            | Reading         | Writing |
 |------------------------|------------------------|-----------------|---------|
-| Digital Surf           | `.sur`                 | Yes             | Yes     |
-| Bruker                 | `.opd`                 | Yes             | No      |
 | Bruker Alicona         | `.al3d`                | Yes             | No      |
 | Zygo                   | `.dat`                 | Yes             | No      |
+| Bruker                 | `.opd`                 | Yes             | No      |
 | Sensofar               | `.plu`                 | Yes             | No      |
 | Sensofar               | `.plux`                | Yes             | No      |
-| Generic                | `.xyz`                 | Yes             | No      |
-| OpenGPS                | `.x3p`                 | Yes             | No      |
+| ISO 25178-71           | `.sdf`                 | Yes             | No      |
+| 3D Systems             | `.stl`                 | No              | Yes     |
+| Digital Surf           | `.sur`                 | Yes             | Yes     |
+| TrueMap                | `.tmd`                 | Yes             | No      |
 | Keyence                | `.vk3`                 | Yes             | No      |
 | Keyence                | `.vk4`                 | Yes             | No      |
 | Keyence                | `.vk6`                 | Yes             | No      |
 | Keyence                | `.vk7`                 | Yes             | No      |
-| TrueMap                | `.tmd`                 | Yes             | No      |
+| OpenGPS                | `.x3p`                 | Yes             | No      |
+| Generic                | `.xyz`                 | Yes             | No      |
 | KLA Zeta               | `.zmg`                 | Yes             | No      |
-| 3D Systems             | `.stl`                 | No              | Yes     |
 
 ### `Profile` class
 

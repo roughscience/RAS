@@ -49,6 +49,7 @@ classdef (Abstract) SurfaceIO
         [S, h, I, In] = read_zmg(filename)
         [S, h, I, ILaser, Laser] = read_vk(filename)
         [S, h] = read_tmd(filename)
+        [S, h] = read_sdf(filename)
 
         %% Specific writing functions
         S = write_sur(S, filename)
