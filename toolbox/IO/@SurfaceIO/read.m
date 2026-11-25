@@ -71,6 +71,10 @@ switch extension
         % Read Bruker .opd file
         [S, h] = SurfaceIO.read_opd(filename);
 
+    case "os3d"
+        % Read Digital Metrology .os3d file
+        [S, h] = SurfaceIO.read_os3d(filename);
+
     case "plu"
         % Read Sensorfar .plu file
         [S, h] = SurfaceIO.read_plu(filename);
