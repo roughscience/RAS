@@ -110,15 +110,15 @@ end
 switch options.ScaleMode
     case "heights"
         % Set the lowest point to 0
-        S.Z = S.Z - min(S.Z, [], "all");
+        S.Z = S.Z - min(S.Z, [], "all", "omitnan");
 
     case "centered"
         % Set the mean plane to 0
-        S.Z = S.Z - mean(S.Z, "all");
+        S.Z = S.Z - mean(S.Z, "all", "omitnan");
 
     case "depths"
         % Set the highest point to 0
-        S.Z = S.Z - max(S.Z, [], "all");
+        S.Z = S.Z - max(S.Z, [], "all", "omitnan");
 
 end
 
