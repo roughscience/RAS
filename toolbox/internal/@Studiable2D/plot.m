@@ -22,6 +22,12 @@ function h = plot(P, options)
 %                                       depending on the Z-field data of
 %                                       the Studiable3D instance
 %                                       {0}
+%     ScaleLimits      double           Two-element vector indication lower
+%                                       and upper boundaries for the color
+%                                       scale. If value is [0 0], the scale
+%                                       limit are automatically computed to
+%                                       [min(P.Z) max(P.Z)]
+%                                       {[0 0]}
 %     ScaleMode        string           Display mode for the color scale.
 %                                       Must be either ["absolute", ...
 %                                       "heights", "centered", "depths"]
@@ -38,6 +44,19 @@ function h = plot(P, options)
 %     P.plot();
 %
 % Example 2
+%
+%     % Plot a Studiable2D instance with amplified Y-axis
+%     P = Profile("skin.pro");
+%     P.plot(Amplification = 500);
+%
+% Example 3
+%
+%     % Plot a Studiable2D instance with user-defined scale limits,
+%     % i.e., Y-axis limits
+%     P = Profile("skin.pro");
+%     P.plot(ScaleLimits = [-10 30]);
+%
+% Example 4
 %
 %     % Plot a Studiable2D instance where the lowest point is set to 0
 %     P = Profile("skin.pro");
@@ -56,6 +75,7 @@ arguments
     P Studiable2D
     options.Amplification (1,1) double ...
         {mustBeGreaterThanOrEqual(options.Amplification, 0)} = 0
+    options.ScaleLimits (1,2) double {mustBeNumeric} = [0 0]
     options.ScaleMode (1,1) string ...
         {mustBeMember(options.ScaleMode, ...
         ["absolute", "heights", "centered", "depths"])} ...
@@ -96,8 +116,21 @@ h.LineWidth = 1.0;
 xlabel(P.xUnit);
 ylabel(P.zUnit);
 
-% Set X-axis limit
+% Set X-axis limits
 xlim([0 P.dx*(P.Nx - 1)]);
+
+% Modify the Y-axis limits if options.ScaleLimits input argument
+% is used
+if ~(all(options.ScaleLimits == [0 0]))
+    ha.YLim = options.ScaleLimits;
+
+else
+    % Set the height limits for the colorbar
+    yLimits = [min(P.Z, [], "all", "omitnan") ...
+        max(P.Z, [], "all", "omitnan")];
+    ha.YLim = yLimits;
+
+end
 
 % Display axis ticks
 ha.TickDir = "out";
