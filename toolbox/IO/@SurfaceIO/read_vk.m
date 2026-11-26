@@ -156,15 +156,14 @@ S.File = filename;
 S.Nx = h.heightMap.width;
 S.x0 = 0;
 S.dx = h.measurementConditions.xLengthPerPixel .* UNIT_SCALING_FACTOR;
-S.Xunit = "µm";
+S.xUnit = "µm";
 S.Ny = h.heightMap.height;
 S.y0 = 0;
 S.dy = h.measurementConditions.yLengthPerPixel .* UNIT_SCALING_FACTOR;
-S.Yunit = "µm";
+S.yUnit = "µm";
 S.Z = Z;
 S.dz = h.measurementConditions.zLengthPerDigit .* UNIT_SCALING_FACTOR;
-S.Zunit = "µm";
-S.NMPpercent = 100 .* sum(isnan(S.Z), "all") ./ (S.Ny .* S.Nx);
+S.zUnit = "µm";
 
 end
 
