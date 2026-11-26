@@ -41,7 +41,7 @@ function h = plot(S, options)
 %                                       "heights", "centered", "depths"]
 %                                       {"absolute"}
 %     OptimizeColors   logical          If true, optimize the colorbar to
-%                                       highlight morphogical structures
+%                                       highlight morphological structures
 %                                       {true}
 %
 % Output
@@ -68,7 +68,7 @@ function h = plot(S, options)
 %
 % Example 4
 %
-%     % Plot a Studiable3D instance where lowest point is set to 0
+%     % Plot a Studiable3D instance where the lowest point is set to 0
 %     S = Surface("Abrasion.sur");
 %     S.plot(ScaleMode = "heights");
 %

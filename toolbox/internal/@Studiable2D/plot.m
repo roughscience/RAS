@@ -22,6 +22,10 @@ function h = plot(P, options)
 %                                       depending on the Z-field data of
 %                                       the Studiable3D instance
 %                                       {0}
+%     ScaleMode        string           Display mode for the color scale.
+%                                       Must be either ["absolute", ...
+%                                       "heights", "centered", "depths"]
+%                                       {"absolute"}
 %  
 % Output
 %
@@ -32,6 +36,12 @@ function h = plot(P, options)
 %     % Plot a Profile instance
 %     P = Profile("skin.pro");
 %     P.plot();
+%
+% Example 2
+%
+%     % Plot a Studiable2D instance where the lowest point is set to 0
+%     P = Profile("skin.pro");
+%     P.plot(ScaleMode = "heights");
 %
 % See also: Studiable2D, Profile
 %
@@ -46,6 +56,27 @@ arguments
     P Studiable2D
     options.Amplification (1,1) double ...
         {mustBeGreaterThanOrEqual(options.Amplification, 0)} = 0
+    options.ScaleMode (1,1) string ...
+        {mustBeMember(options.ScaleMode, ...
+        ["absolute", "heights", "centered", "depths"])} ...
+        = "absolute"
+
+end
+
+% Modify data in the temporary Studiable2D instance to adjust the scale
+% display mode for the plot
+switch options.ScaleMode
+    case "heights"
+        % Set the lowest point to 0
+        P.Z = P.Z - min(P.Z, [], "all", "omitnan");
+
+    case "centered"
+        % Set the mean plane to 0
+        P.Z = P.Z - mean(P.Z, "all", "omitnan");
+
+    case "depths"
+        % Set the highest point to 0
+        P.Z = P.Z - max(P.Z, [], "all", "omitnan");
 
 end
 
