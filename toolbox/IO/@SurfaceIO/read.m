@@ -66,6 +66,10 @@ switch extension
     case "al3d"
         % Read Alicona .al3D file
         [S, h] = SurfaceIO.read_al3d(filename);
+    
+    case "nms"
+        % Read NanoFocus .nms file
+        [S, h] = SurfaceIO.read_nms(filename);
 
     case "opd"
         % Read Bruker .opd file

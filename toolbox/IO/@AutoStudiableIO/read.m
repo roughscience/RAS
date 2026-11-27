@@ -49,8 +49,8 @@ extension = string(lower(nameSplit{end}));
 % Select the suitable read method depending on detected file extension
 switch extension
     % Read surface
-    case {"sur"; "dat"; "al3d"; "opd"; "os3d"; "plu"; "plux"; "sdf"; "xyz"; ...
-          "x3p"; "vk3"; "vk4"; "vk6"; "vk7"; "tmd"; "zmg"}
+    case {"sur"; "dat"; "al3d"; "nms"; "opd"; "os3d"; "plu"; "plux"; ...
+          "sdf"; "xyz"; "x3p"; "vk3"; "vk4"; "vk6"; "vk7"; "tmd"; "zmg"}
         [S, h] = SurfaceIO.read(filename);
 
     % Read profile
@@ -62,7 +62,7 @@ switch extension
         [S, h] = ReflectanceIO.read(filename);
 
     otherwise
-        % Raise error if used file format is not supported
+        % Raise error if file format is not supported
         error("File format not supported for reading");
 
 end

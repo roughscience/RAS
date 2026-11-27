@@ -51,6 +51,7 @@ classdef (Abstract) SurfaceIO
         [S, h] = read_tmd(filename)
         [S, h] = read_sdf(filename)
         [S, h, I] = read_os3d(filename)
+        [S, h, In] = read_nms(filename)
 
         %% Specific writing functions
         S = write_sur(S, filename)

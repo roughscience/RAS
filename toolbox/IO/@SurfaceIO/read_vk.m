@@ -3,7 +3,7 @@ function [S, h, I, ILaser, Laser] = read_vk(filename)
 %
 % Syntax
 %
-%     [S, h, I, ILaser, Laser] = read_vk(filename)
+%     [S, h, I, ILaser, Laser] = SurfaceIO.read_vk(filename)
 %
 % Description
 %
@@ -39,7 +39,7 @@ function [S, h, I, ILaser, Laser] = read_vk(filename)
 %     filename = "sandblasting.vk4";
 %     [S, h, I] = SurfaceIO.read_vk(filename);
 %
-% Example 2
+% Example 3
 %
 %     % Read a Keyence .vk7 file (including image I, image + laser map IL
 %     and laser map L)

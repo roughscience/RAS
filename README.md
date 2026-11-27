@@ -101,6 +101,7 @@ The following file formats are compatible with the **RAS framework**, including 
 |------------------------|------------------------|-----------------|---------|
 | Bruker Alicona         | `.al3d`                | Yes             | No      |
 | Zygo                   | `.dat`                 | Yes             | No      |
+| NanoFocus              | `.nms`                 | Yes             | No      |
 | Bruker                 | `.opd`                 | Yes             | No      |
 | Digital Metrology      | `.os3d`                | Yes             | No      |
 | Sensofar               | `.plu`                 | Yes             | No      |
