@@ -101,7 +101,8 @@ UNIT_SCALING_FACTOR = 1E-6; % From pm to µm
 fid = fopen(filename, "r");
 
 % Check if file is opened
-if ~fid
+if fid == -1
+    % Raise error if file is not opened
     error("RAS:File:FileCannotBeOpened", ...
         "Unable to open file " + filename + ".");
 

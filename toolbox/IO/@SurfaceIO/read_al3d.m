@@ -52,9 +52,20 @@ arguments
 
 end
 
-%% Core .sur file reading
+%% Core .al3d file reading
+% Get file path
 pathname = fileparts(filename);
+
+% Open file
 fid = fopen(filename, 'r');
+
+% Check if file is opened
+if fid == -1
+    % Raise error if file is not opened
+    error("RAS:File:FileCannotBeOpened", ...
+        "Unable to open file " + filename + ".");
+
+end
 
 % Initialize structure
 h = struct;

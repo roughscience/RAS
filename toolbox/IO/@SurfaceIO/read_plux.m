@@ -91,9 +91,11 @@ dataFile = filenames(contains(filenames, TOPOGRAPHY_FILENAME));
 fid = fopen(dataFile, "rb");
 
 % Check if file is opened
-if ~fid
-    error("Unable to open file " + filename + ".");
-    
+if fid == -1
+    % Raise error if file is not opened
+    error("RAS:File:FileCannotBeOpened", ...
+        "Unable to open file " + filename + ".");
+
 end
 
 % Determine data length for array reading
@@ -120,8 +122,10 @@ if nargout >= 3
     fid = fopen(dataFile, "rb");
 
     % Check if file is opened
-    if ~fid
-        error("Unable to open file " + filename + ".");
+    if fid == -1
+        % Raise error if file is not opened
+        error("RAS:File:FileCannotBeOpened", ...
+            "Unable to open file " + IMAGE_FILENAME + ".");
 
     end
 

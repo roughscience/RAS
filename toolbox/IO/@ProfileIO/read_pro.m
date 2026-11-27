@@ -48,8 +48,11 @@ end
 fid = fopen(filename, "r");
 
 % Check if file is opened
-if ~fid
-    error("Unable to open file " + filename + ".");
+if fid == -1
+    % Raise error if file is not opened
+    error("RAS:File:FileCannotBeOpened", ...
+        "Unable to open file " + filename + ".");
+
 end
 
 % Create header structure

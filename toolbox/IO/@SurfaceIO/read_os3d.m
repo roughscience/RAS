@@ -55,7 +55,8 @@ DATE_INPUT_FORMAT = "yyyyMMdd-HHmmss";
 fid = fopen(filename, "rb", "ieee-le", "UTF-8");
 
 % Check if file is opened
-if ~fid
+if fid == -1
+    % Raise error if file is not opened
     error("RAS:File:FileCannotBeOpened", ...
         "Unable to open file " + filename + ".");
 

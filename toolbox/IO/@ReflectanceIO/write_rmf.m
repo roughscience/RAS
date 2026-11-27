@@ -52,6 +52,14 @@ end
 % Open file to write
 fid = fopen(filename, 'w');
 
+% Check if file is opened
+if fid == -1
+    % Raise error if file is not opened
+    error("RAS:File:FileCannotBeOpened", ...
+        "Unable to open file " + filename + ".");
+
+end
+
 % Write Reflectance instance properties into file
 objName = [File(1:min(128, length(File))) ...
     char(ones(1, 128 - length(File)) * 32)];

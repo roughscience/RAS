@@ -74,6 +74,15 @@ Zint(ind) = zMin - 2;
 
 % Write beginning of file header
 fid = fopen(filename, 'w');
+
+% Check if file is opened
+if fid == -1
+    % Raise error if file is not opened
+    error("RAS:File:FileCannotBeOpened", ...
+        "Unable to open file " + filename + ".");
+
+end
+
 signature = 'DIGITAL SURF';
 fwrite(fid, signature, 'char');
 format = 0;

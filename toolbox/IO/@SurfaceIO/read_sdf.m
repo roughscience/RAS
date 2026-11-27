@@ -57,7 +57,8 @@ DEFAULT_Z_RESOLUTION = 1E-9; % In m
 fid = fopen(filename, "r");
 
 % Check if file is opened
-if ~fid
+if fid == -1
+    % Raise error if file is not opened
     error("RAS:File:FileCannotBeOpened", ...
         "Unable to open file " + filename + ".");
 

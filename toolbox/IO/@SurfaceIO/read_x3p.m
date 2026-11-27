@@ -113,9 +113,11 @@ dataFilename = filenames(contains(filenames, "data.bin"));
 fid = fopen(dataFilename, "rb");
 
 % Check if file is opened
-if ~fid
-    error("Unable to open file " + filename + ".");
-    
+if fid == -1
+    % Raise error if file is not opened
+    error("RAS:File:FileCannotBeOpened", ...
+        "Unable to open file " + dataFilename + ".");
+
 end
 
 % Read height map data

@@ -87,6 +87,14 @@ end
 %% Open file for writing
 fid = fopen(filename, 'w');
 
+% Check if file is opened
+if fid == -1
+    % Raise error if file is not opened
+    error("RAS:File:FileCannotBeOpened", ...
+        "Unable to open file " + filename + ".");
+
+end
+
 %% Core .sur file writing
 % Write all Studiable instances from the Series instance
 SE = recursiveWrite(fid, SE, nStudiables);

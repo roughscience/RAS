@@ -46,13 +46,21 @@ arguments
 
 end
 
-% Define usefule values
+% Define useful values
 DATA_BLOCK_SIZE = 24;
 MULT = 1;
 defaultBadValue = 1E38;
 
 % Open file in binary reading mode
 fid = fopen(filename, "rb", "ieee-le");
+
+% Check if file is opened
+if fid == -1
+    % Raise error if file is not opened
+    error("RAS:File:FileCannotBeOpened", ...
+        "Unable to open file " + filename + ".");
+
+end
 
 % Read file signature
 h.signature = fread(fid, 2, "char");
