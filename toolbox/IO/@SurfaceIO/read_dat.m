@@ -1,13 +1,13 @@
-function [S, h] = read_zygodat(filename)
-% read_zygodat - Read data from a Zygo .dat file
+function [S, h] = read_dat(filename)
+% read_dat - Read data from a Zygo .dat file
 %
 % Syntax
 %
-%     [S, h] = SurfaceIO.read_zygodat(filename)
+%     [S, h] = SurfaceIO.read_dat(filename)
 %
 % Description
 %
-%     read_zygodat reads a topography file from a Zygo .dat file 
+%     read_dat reads a topography file from a Zygo .dat file 
 %     and imports data into a Surface instance.
 %
 % Input arguments
@@ -27,7 +27,7 @@ function [S, h] = read_zygodat(filename)
 %
 %     % Read a Digital Surf .sur file
 %     filename = "sandblasting.dat";
-%     S = SurfaceIO.read_zygodat(filename);
+%     S = SurfaceIO.read_dat(filename);
 %
 % See also: Surface, read
 %
@@ -46,7 +46,7 @@ function [S, h] = read_zygodat(filename)
 %     Journal of Physics: Conference Series, vol. 228, IOP Publishing,
 %     May 2010, p. 012021, doi:10.1088/1742-6596/228/1/012021.
 %
-%     See the "read_zygodat_license.md" file for license notice
+%     See the "read_dat_license.md" file for license notice
 %
 % Author: R. Guibert
 % Date: 31/03/2025
@@ -56,7 +56,7 @@ arguments
 
 end
 
-%% Core zygo .dat file reading
+%% Core Zygo .dat file reading
 % Open file to read
 fid = fopen(filename, "r");
 

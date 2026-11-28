@@ -39,7 +39,7 @@ classdef (Abstract) SurfaceIO
 
         %% Specific reading functions
         [S, h] = read_sur(filename)
-        [S, h] = read_zygodat(filename)
+        [S, h] = read_dat(filename)
         [S, h] = read_al3d(filename)
         [S, h] = read_opd(filename, options)
         [S, h, I] = read_plu(filename)
