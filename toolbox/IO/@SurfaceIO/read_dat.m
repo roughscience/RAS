@@ -25,7 +25,7 @@ function [S, h] = read_dat(filename)
 %
 % Example 1
 %
-%     % Read a Digital Surf .sur file
+%     % Read a Zygo .dat file
 %     filename = "sandblasting.dat";
 %     S = SurfaceIO.read_dat(filename);
 %

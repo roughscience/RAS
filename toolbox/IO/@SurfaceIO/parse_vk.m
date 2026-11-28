@@ -1,13 +1,13 @@
-function [S, h, I, ILaser, Laser] = read_vk(filename)
-% read_vk - Read data from a Keyence .vk3, .vk4, .vk6, or .vk7 file
+function [S, h, I, ILaser, Laser] = parse_vk(filename)
+% parse_vk - Read data from a Keyence .vk3, .vk4, .vk6, or .vk7 file
 %
 % Syntax
 %
-%     [S, h, I, ILaser, Laser] = SurfaceIO.read_vk(filename)
+%     [S, h, I, ILaser, Laser] = SurfaceIO.parse_vk(filename)
 %
 % Description
 %
-%     read_vk reads a topography file from a Keyence .vk3, .vk4, .vk6,
+%     parse_vk reads a topography file from a Keyence .vk3, .vk4, .vk6,
 %     or .vk7 file and imports data into a Surface instance.
 %
 % Input arguments
@@ -31,20 +31,20 @@ function [S, h, I, ILaser, Laser] = read_vk(filename)
 %
 %     % Read a Keyence .vk3 file
 %     filename = "sandblasting.vk3";
-%     S = SurfaceIO.read_vk(filename);
+%     S = SurfaceIO.parse_vk(filename);
 %
 % Example 2
 %
 %     % Read a Keyence .vk4 file (including image I)
 %     filename = "sandblasting.vk4";
-%     [S, h, I] = SurfaceIO.read_vk(filename);
+%     [S, h, I] = SurfaceIO.parse_vk(filename);
 %
 % Example 3
 %
 %     % Read a Keyence .vk7 file (including image I, image + laser map IL
 %     and laser map L)
 %     filename = "sandblasting.vk7";
-%     [S, h, I, IL, L] = SurfaceIO.read_vk(filename);
+%     [S, h, I, IL, L] = SurfaceIO.parse_vk(filename);
 %
 % See also: Surface, read
 %
