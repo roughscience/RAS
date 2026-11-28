@@ -49,71 +49,33 @@ arguments
 
 end
 
-% Determine file extension
-nameSplit = strsplit(filename, '.');
-extension = string(lower(nameSplit{end}));
+% Get the file extension
+[~, ~, extension] = fileparts(filename);
+extension = string(lower(extractAfter(extension, ".")));
 
-% Select the suitable read method depending on detected file extension
-switch extension
-    case "sur"
-        % Read Digital Surf .sur file
-        [S, h] = SurfaceIO.read_sur(filename);
+% Determine the expected reader method name
+readerMethod = "read_" + extension;
 
-    case "dat"
-        % Read Zygo .dat file
-        [S, h] = SurfaceIO.read_zygodat(filename);
+% Get the names of all available reader methods
+metaclass = meta.class.fromName("SurfaceIO");
+classMethods = string({metaclass.MethodList.Name});
+readerMethods = classMethods(startsWith(classMethods, "read_"));
 
-    case "al3d"
-        % Read Alicona .al3D file
-        [S, h] = SurfaceIO.read_al3d(filename);
-    
-    case "nms"
-        % Read NanoFocus .nms file
-        [S, h] = SurfaceIO.read_nms(filename);
-
-    case "opd"
-        % Read Bruker .opd file
-        [S, h] = SurfaceIO.read_opd(filename);
-
-    case "os3d"
-        % Read Digital Metrology .os3d file
-        [S, h] = SurfaceIO.read_os3d(filename);
-
-    case "plu"
-        % Read Sensorfar .plu file
-        [S, h] = SurfaceIO.read_plu(filename);
-
-    case "plux"
-        % Read Sensorfar .plux file
-        [S, h] = SurfaceIO.read_plux(filename);
-    
-    case "sdf"
-        % Read ISO 25178-71 standard .sdf file
-        [S, h] = SurfaceIO.read_sdf(filename);
-
-    case "xyz"
-        % Read generic .xyz file
-        [S, h] = SurfaceIO.read_xyz(filename);
-
-    case "x3p"
-        % Read OpenGPS .x3p file
-        [S, h] = SurfaceIO.read_x3p(filename);
-
-    case {"vk3"; "vk4"; "vk6"; "vk7"}
-        % Read Keyence .vk3, .vk4, .vk6, or .vk7 files
-        [S, h] = SurfaceIO.read_vk(filename);
-
-    case "tmd"
-        % Read TrueMap .tmd file
-        [S, h] = SurfaceIO.read_tmd(filename);
-
-    case "zmg"
-        % Read KLA Zeta .zmg file
-        [S, h] = SurfaceIO.read_zmg(filename);
-        
-    otherwise
-        % Raise error if used file format is not supported
-        error("RAS:FileReading:UnsupportedFileFormat", ...
-              "File format not supported for reading");
+if ~any(readerMethods == readerMethod)
+    % Raise error if the file format is not supported
+    availableFileFormats = "." ...
+                         + sort(extractAfter(readerMethods, "read_"));
+    error("RAS:FileReading:UnsupportedFileFormat", ...
+          "File format not supported for reading. " ...
+        + newline ...
+        + "Supported formats: " ...
+        + strjoin(availableFileFormats, ", ") ...
+        + ".");
 
 end
+
+% Create a function handle for the suitable reader method
+readFile = str2func("SurfaceIO." + readerMethod);
+
+% Read file with the suitable reader method
+[S, h] = readFile(filename);
