@@ -87,7 +87,7 @@ elseif pickDim(1) > S.Ny && pickDim(2) > S.Nx
 end
 
 % Determine maximum position to pick inside the Studiable3D instance
-maxPos = [S.Ny S.dx] - pickDim;
+maxPos = [S.Ny S.Nx] - pickDim;
 
 % Copy original Studiable3D instance
 Sbase = S;
