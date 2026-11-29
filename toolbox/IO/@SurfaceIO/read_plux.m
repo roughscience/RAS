@@ -46,12 +46,11 @@ end
 
 % Get a unique temporary directory name
 [~, tempID] = fileparts(tempname);
-tempDirectory = "RAS_Temp_" + tempID;
+tempDirectory = fullfile(tempdir, "RAS_TEMP_" + tempID);
 
 % Unzip file into the temporary directory
 filenames = unzip(filename, tempDirectory);
 filenames = string(filenames).';
-filenames = fullfile(pwd, filenames);
 cleanup = onCleanup(@() cleanUpTempDirectory(tempDirectory));
 
 % Read and decode the .xml file
