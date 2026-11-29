@@ -105,7 +105,7 @@ for ii = 1:nPick
     rowEnd = rowBegin + pickDim(1) - 1;
 
     % Determine indexes for columns
-    colBegin = randi(maxPos(1));
+    colBegin = randi(maxPos(2));
     colEnd = colBegin + pickDim(2) - 1;
     
     % Pick randomly from original Studiable3D instance
