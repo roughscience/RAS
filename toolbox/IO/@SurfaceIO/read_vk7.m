@@ -61,4 +61,12 @@ arguments
 end
 
 % Read .vk7 file
-[S, h, I, ILaser, Laser] = parse_vk(filename);
+if nargout >= 3
+    % Read all data from data file
+    [S, h, I, ILaser, Laser] = SurfaceIO.parse_vk(filename);
+
+else
+    % Read only height map data and metadata from data file
+    [S, h] = SurfaceIO.parse_vk(filename);
+
+end
