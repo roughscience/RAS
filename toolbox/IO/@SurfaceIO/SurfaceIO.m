@@ -1,4 +1,4 @@
-classdef (Abstract) SurfaceIO
+classdef (Abstract) SurfaceIO < StudiableIO
 % SurfaceIO - Provide methods for surface topography file reading and
 % writing
 %
@@ -63,5 +63,13 @@ classdef (Abstract) SurfaceIO
         S = write_stl(S, filename, fileformat, options)
         S = write_sur(S, filename)
         
+        %% Helper functions
+        function extensions = supportedFormats()
+            % Get the list of supported file formats
+            extensions = StudiableIO.supportedFormatsOf("SurfaceIO");
+
+        end
+
     end
+
 end

@@ -1,4 +1,4 @@
-classdef (Abstract) ProfileIO
+classdef (Abstract) ProfileIO < StudiableIO
 % ProfileIO - Provide methods for profile topography file reading and
 % writing
 %
@@ -43,5 +43,13 @@ classdef (Abstract) ProfileIO
         %% Specific writing functions
         P = write_pro(P, filename)
 
+        %% Helper functions
+        function extensions = supportedFormats()
+            % Get the list of supported file formats
+            extensions = StudiableIO.supportedFormatsOf("ProfileIO");
+
+        end
+
     end
+
 end

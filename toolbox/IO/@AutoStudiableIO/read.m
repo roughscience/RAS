@@ -42,27 +42,44 @@ arguments
     
 end
 
-% Determine file extension
-nameSplit = strsplit(filename, '.');
-extension = string(lower(nameSplit{end}));
+% Get the file extension
+[~, ~, extension] = fileparts(filename);
+extension = string(lower(extractAfter(extension, ".")));
 
-% Select the suitable read method depending on detected file extension
-switch extension
-    % Read surface
-    case {"sur"; "dat"; "al3d"; "nms"; "opd"; "os3d"; "plu"; "plux"; ...
-          "sdf"; "xyz"; "x3p"; "vk3"; "vk4"; "vk6"; "vk7"; "tmd"; "zmg"}
-        [S, h] = SurfaceIO.read(filename);
+% List compatible classes for file reading
+compatibleIOClasses = ["SurfaceIO", "ProfileIO", "ReflectanceIO"];
 
-    % Read profile
-    case "pro"
-        [S, h] = ProfileIO.read(filename);
+% Initialize list of available formats
+availableFormats = [];
 
-    % Read reflectance map
-    case "rmf"
-        [S, h] = ReflectanceIO.read(filename);
+for IOClass = compatibleIOClasses
+    % Get the list of available formats for each IO class
+    getSupportedFormats = str2func(IOClass + ".supportedFormats");
+    compatibleExtensions = getSupportedFormats();
 
-    otherwise
-        % Raise error if file format is not supported
-        error("File format not supported for reading");
+    % Concatenate lists of available formats
+    availableFormats = [availableFormats, compatibleExtensions];
+
+    if ismember(extension, compatibleExtensions)
+        % Create a function handle for the suitable reader method
+        readFile = str2func(IOClass + ".read");
+
+        % Read file with the suitable reader method
+        [S, h] = readFile(filename);
+
+        % Get out of method if reading is successful
+        return;
+
+    end
 
 end
+
+% Raise error if the file format is not supported
+availableFormats = "." ...
+    + sort(availableFormats);
+error("RAS:FileReading:UnsupportedFileFormat", ...
+      "File format not supported for reading. " ...
+    + newline ...
+    + "Supported formats: " ...
+    + strjoin(availableFormats, ", ") ...
+    + ".");

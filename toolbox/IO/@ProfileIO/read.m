@@ -43,18 +43,33 @@ arguments
     
 end
 
-% Determine file extension
-nameSplit = strsplit(filename, '.');
-extension = string(lower(nameSplit{end}));
+% Get the file extension
+[~, ~, extension] = fileparts(filename);
+extension = string(lower(extractAfter(extension, ".")));
 
-% Select the suitable read method depending on detected file extension
-switch extension
-    case "pro"
-        % Read Digital Surf .pro file
-        [P, h] = ProfileIO.read_pro(filename);
-        
-    otherwise
-        % Raise error if used file format is not supported
-        error("File format not supported for reading");
+% Determine the expected reader method name
+readerMethod = "read_" + extension;
+
+% Get the names of all available reader methods
+metaclass = meta.class.fromName("ProfileIO");
+classMethods = string({metaclass.MethodList.Name});
+readerMethods = classMethods(startsWith(classMethods, "read_"));
+
+if ~any(readerMethods == readerMethod)
+    % Raise error if the file format is not supported
+    availableFileFormats = "." ...
+        + sort(extractAfter(readerMethods, "read_"));
+    error("RAS:FileReading:UnsupportedFileFormat", ...
+        "File format not supported for reading. " ...
+        + newline ...
+        + "Supported formats: " ...
+        + strjoin(availableFileFormats, ", ") ...
+        + ".");
 
 end
+
+% Create a function handle for the suitable reader method
+readFile = str2func("ProfileIO." + readerMethod);
+
+% Read file with the suitable reader method
+[P, h] = readFile(filename);

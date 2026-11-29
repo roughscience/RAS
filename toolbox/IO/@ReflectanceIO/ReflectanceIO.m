@@ -1,4 +1,4 @@
-classdef (Abstract) ReflectanceIO
+classdef (Abstract) ReflectanceIO < StudiableIO
 % Reflectance - Provide methods for surface topography file reading and
 % writing
 %
@@ -43,5 +43,13 @@ classdef (Abstract) ReflectanceIO
         %% Specific writing functions
         R = write_rmf(R, filename)
         
+        %% Helper functions
+        function extensions = supportedFormats()
+            % Get the list of supported file formats
+            extensions = StudiableIO.supportedFormatsOf("ReflectanceIO");
+
+        end
+
     end
+
 end
