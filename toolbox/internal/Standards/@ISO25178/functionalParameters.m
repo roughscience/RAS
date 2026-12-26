@@ -24,11 +24,17 @@ function parameters = functionalParameters(S, options)
 %                                 in the ISO 25 178-2 standard
 %                                 {40}
 %     p                    double Percentage indicating peak limit defined
-%                                 in the ISO 25 178-2 standar
+%                                 in the ISO 25 178-2 standard
 %                                 {10}
 %     q                    double Percentage indicating valley limit
-%                                 defined in the ISO 25 178-2 standar
+%                                 defined in the ISO 25 178-2 standard
 %                                 {80}
+%     pVm                  double Percentage indicating peak limit defined
+%                                 for the calculation of the Vm parameter
+%                                 {10}
+%     pVv                  double Percentage indicating peak limit defined
+%                                 for the calculation of the Vv parameter
+%                                 {10}
 % 
 % Output
 %
@@ -55,6 +61,8 @@ arguments
                                              % ISO 25 178-2
     options.p (1,1) double = 10 % Default value according to ISO 25 178-2
     options.q (1,1) double = 80 % Default value according to ISO 25 178-2
+    options.pVm (1,1) double = 10
+    options.pVv (1,1) double = 10
 
 end
 
@@ -73,7 +81,7 @@ materialRatio = [1, cumsum(histogramValues)];
 materialRatio = materialRatio ./ max(materialRatio) .* 100;
 
 %% Second step: compute functional parameters
-% Consolidata material ratio data to avoid duplicates
+% Consolidate material ratio data to avoid duplicates
 materialRatioDeleteMask = histogramValues == 0;
 heightsConsolidated = heights;
 heightsConsolidated(materialRatioDeleteMask) = [];
@@ -139,7 +147,7 @@ parameters.Smrk1 = fitSmr(2);
 parameters.Smrk2 = fitSmr(3);
 
 % Define query points for interpolation
-queryPoints = [options.p options.q 10 90];
+queryPoints = [options.p options.q 10 90 options.pVm options.pVv];
 
 % Perform interpolation at query points using spline
 fitSmc = interp1(materialRatioConsolidated.', heightsConsolidated.' , ...
@@ -150,6 +158,16 @@ parameters.Smc = fitSmc(1);
 
 % Compute Sdc between material ratio p = 10 and material ratio q = 90
 parameters.Sdc = fitSmc(3) - fitSmc(4);
+
+% Compute Vm
+idx = Math.argClosest(heights, fitSmc(5));
+parameters.Vm = abs(trapz(heights(1:idx), ....
+    materialRatio(1:idx)) / 100);
+
+% Compute Vv
+idx = Math.argClosest(heights, fitSmc(6));
+parameters.Vv = abs(trapz(heights(idx:end), ...
+    100 - materialRatio(idx:end)) / 100);
 
 % Compute Vmp
 idx = Math.argClosest(heights, parameters.Smc);

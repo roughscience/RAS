@@ -1,6 +1,6 @@
 function results = fieldParameters(S, parameters)
 % fieldParameters - Compute field parameters of a Surface instance, such as
-% Sa, Sq, Sdr, Sdq, Sal, Vmc
+% Sa, Sq, Sdr, Sdq, Sal, Vmc, Vmp, etc.
 %
 % Syntax
 %
@@ -21,8 +21,8 @@ function results = fieldParameters(S, parameters)
 %                            "sa"; "sp"; "sv"; "sz"; "sq"; "ssk"; "sku";  
 %                            "sdq"; "sdr";  "sal"; "str";  "sk"; "smr"; 
 %                            "smr"; "smc"; "sdc"; "smrk1"; "smrk2"; "spk";
-%                            "svk"; "spkx"; "svkx"; "sak1"; "sak2"; "vmp";
-%                            "vmc"; "vvv"; "vvc"]
+%                            "svk"; "spkx"; "svkx"; "sak1"; "sak2"; "vm";
+%                            "vv"; "vmp"; "vmc"; "vvv"; "vvc"]
 %                           {"All"}
 %
 % Parameter name/value pairs   {default}
@@ -142,7 +142,8 @@ end
 if any(ismember(parameters, ["all"; "functional"; "sk"; "smr"; ...
                              "smr"; "smc"; "sdc"; "smrk1"; ...
                              "smrk2"; "spk"; "svk"; "spkx"; "svkx"; ...
-                             "sak1"; "sak2"; "vmp"; "vmc"; "vvv"; "vvc"]))
+                             "sak1"; "sak2"; "vm"; "vv"; "vmp"; "vmc"; ...
+                             "vvv"; "vvc"]))
     functionalParametersValues = ISO25178.functionalParameters(S);
 
     if any(ismember(parameters, ["all"; "functional"; "smr"]))
@@ -160,7 +161,17 @@ if any(ismember(parameters, ["all"; "functional"; "sk"; "smr"; ...
 
     end
 
-     if any(ismember(parameters, ["all"; "functional"; "vmp"]))
+    if any(ismember(parameters, ["all"; "functional"; "vm"]))
+        results.Vm = functionalParametersValues.Vm;
+
+    end
+
+    if any(ismember(parameters, ["all"; "functional"; "vv"]))
+        results.Vv = functionalParametersValues.Vv;
+
+    end
+
+    if any(ismember(parameters, ["all"; "functional"; "vmp"]))
         results.Vmp = functionalParametersValues.Vmp;
 
     end
