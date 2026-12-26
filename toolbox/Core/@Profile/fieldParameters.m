@@ -20,7 +20,10 @@ function results = fieldParameters(P, parameters)
 %                            "height"; "hybrid"; 
 %                            "ra"; "rp"; "rpt"; "rv"; "rvt"; "rzx"; "rz";
 %                            "rt"; "rq"; "rsk"; "rku"; "rdq"; "rda"; "rdt";
-%                            "rdl"; "rdr"]
+%                            "rdl"; "rdr"; "rk"; "rmr"; "rmc"; "rdc";
+%                            "rmrk1"; "rmrk2"; "rpk"; "rvk"; "rpkx";
+%                            "rvkx"; "rak1"; "rak2"; "rvm"; "riv"; "rvmp";
+%                            "rvmc"; "rvvv"; "rvvc"]
 %                           {"All"}
 %
 % Parameter name/value pairs   {default}
@@ -154,6 +157,105 @@ if any(ismember(parameters, ["all"; "hybrid"; "rdq"; "rda"; "rdt"; ...
 
     if any(ismember(parameters, ["all"; "hybrid"; "rdr"]))
         results.Rdr = hybridParametersValues.Rdr;
+
+    end
+
+end
+
+% Compute functional parameters
+if any(ismember(parameters, ["all"; "functional"; "rk"; "rmr"; "rmc"; ...
+                             "rdc"; "rmrk1"; "rmrk2"; "rpk"; "rvk"; ...
+                             "rpkx"; "rvkx"; "rak1"; "rak2"; "rvm"; ...
+                             "rvv"; "rvmp"; "rvmc"; "rvvv"; "rvvc"]))
+    functionalParametersValues = ISO21920.functionalParameters(P);
+
+    if any(ismember(parameters, ["all"; "functional"; "rmr"]))
+        results.Rmr = functionalParametersValues.Rmr;
+
+    end
+
+    if any(ismember(parameters, ["all"; "functional"; "rmc"]))
+        results.Rmc = functionalParametersValues.Rmc;
+
+    end
+
+    if any(ismember(parameters, ["all"; "functional"; "rdc"]))
+        results.Rdc = functionalParametersValues.Rdc;
+
+    end
+
+    if any(ismember(parameters, ["all"; "functional"; "rvm"]))
+        results.Rvm = functionalParametersValues.Rvm;
+
+    end
+
+    if any(ismember(parameters, ["all"; "functional"; "rvv"]))
+        results.Rvv = functionalParametersValues.Rvv;
+
+    end
+
+    if any(ismember(parameters, ["all"; "functional"; "rvmp"]))
+        results.Rvmp = functionalParametersValues.Rvmp;
+
+    end
+
+    if any(ismember(parameters, ["all"; "functional"; "rvmc"]))
+        results.Rvmc = functionalParametersValues.Rvmc;
+
+    end
+
+    if any(ismember(parameters, ["all"; "functional"; "rvvc"]))
+        results.Rvvc = functionalParametersValues.Rvvc;
+
+    end
+
+    if any(ismember(parameters, ["all"; "functional"; "rvvv"]))
+        results.Rvvv = functionalParametersValues.Rvvv;
+
+    end
+
+    if any(ismember(parameters, ["all"; "functional"; "rk"]))
+        results.Rk = functionalParametersValues.Rk;
+
+    end
+
+    if any(ismember(parameters, ["all"; "functional"; "rpk"]))
+        results.Rpk = functionalParametersValues.Rpk;
+
+    end
+
+    if any(ismember(parameters, ["all"; "functional"; "rvk"]))
+        results.Rvk = functionalParametersValues.Rvk;
+
+    end
+
+    if any(ismember(parameters, ["all"; "functional"; "rmrk1"]))
+        results.Rmrk1 = functionalParametersValues.Rmrk1;
+
+    end
+
+    if any(ismember(parameters, ["all"; "functional"; "rmrk2"]))
+        results.Rmrk2 = functionalParametersValues.Rmrk2;
+
+    end
+
+    if any(ismember(parameters, ["all"; "functional"; "rak1"]))
+        results.Rak1 = functionalParametersValues.Rak1;
+
+    end
+
+    if any(ismember(parameters, ["all"; "functional"; "rak2"]))
+        results.Rak2 = functionalParametersValues.Rak2;
+
+    end
+
+    if any(ismember(parameters, ["all"; "functional"; "rpkx"]))
+        results.Rpkx = functionalParametersValues.Rpkx;
+
+    end
+
+    if any(ismember(parameters, ["all"; "functional"; "rvkx"]))
+        results.Rvkx = functionalParametersValues.Rvkx;
 
     end
 

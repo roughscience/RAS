@@ -36,6 +36,7 @@ classdef (Abstract) ISO21920
             %% Parameters calculation
             parameters = heightParameters(P, options)
             parameters = hybridParameters(P)
+            parameters = functionalParameters(P, options)
 
             %% Helpers
             sections = getSections(P, options)

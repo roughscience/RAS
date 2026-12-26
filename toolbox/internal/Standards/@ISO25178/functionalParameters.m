@@ -154,7 +154,7 @@ fitSmc = interp1(materialRatioConsolidated.', heightsConsolidated.' , ...
     queryPoints, "spline");
 
 % Compute Smc at material ratio p
-parameters.Smc = fitSmc(1);
+parameters.Smc = fitSmc(3);
 
 % Compute Sdc between material ratio p = 10 and material ratio q = 90
 parameters.Sdc = fitSmc(3) - fitSmc(4);
@@ -170,7 +170,7 @@ parameters.Vv = abs(trapz(heights(idx:end), ...
     100 - materialRatio(idx:end)) / 100);
 
 % Compute Vmp
-idx = Math.argClosest(heights, parameters.Smc);
+idx = Math.argClosest(heights, fitSmc(1));
 parameters.Vmp = abs(trapz(heights(1:idx), ....
     materialRatio(1:idx)) / 100);
 
@@ -185,7 +185,7 @@ parameters.Vvv = abs(trapz(heights(idx:end), ...
     100 - materialRatio(idx:end)) / 100);
 
 % Compute Vvc
-idx = Math.argClosest(heights, parameters.Smc);
+idx = Math.argClosest(heights, fitSmc(1));
 parameters.Vvc = abs(trapz(heights(idx:end), ...
     100 - materialRatio(idx:end)) / 100) - parameters.Vvv;
 

@@ -19,10 +19,10 @@ function results = fieldParameters(S, parameters)
 %                           ["all";
 %                            "height"; "hybrid"; "spatial"; "functional"; 
 %                            "sa"; "sp"; "sv"; "sz"; "sq"; "ssk"; "sku";  
-%                            "sdq"; "sdr";  "sal"; "str";  "sk"; "smr"; 
-%                            "smr"; "smc"; "sdc"; "smrk1"; "smrk2"; "spk";
-%                            "svk"; "spkx"; "svkx"; "sak1"; "sak2"; "vm";
-%                            "vv"; "vmp"; "vmc"; "vvv"; "vvc"]
+%                            "sdq"; "sdr";  "sal"; "str"; "sk"; "smr";
+%                            "smc"; "sdc"; "smrk1"; "smrk2"; "spk"; "svk";
+%                            "spkx"; "svkx"; "sak1"; "sak2"; "vm"; "vv";
+%                            "vmp"; "vmc"; "vvv"; "vvc"]
 %                           {"All"}
 %
 % Parameter name/value pairs   {default}
