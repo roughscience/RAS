@@ -4,16 +4,17 @@ function parameters = functionalParameters(P, options)
 %
 % Syntax
 %
-%     parameters = ISO21920.functionalParameters(S, options)
+%     parameters = ISO21920.functionalParameters(P, options)
 %
 % Description
 %
-%     functionalParameters computes roughness functional parameters
-%     according to ISO 21920-2 and stores results in a structure.
+%     functionalParameters computes roughness functional parameters of a
+%     Profile instance according to ISO 21920-2 and stores results in
+%     a structure.
 %
 % Input arguments {default}
 %
-%     P             Studiable3D
+%     P             Studiable2D
 %
 % Parameter name/value pairs   {default}
 %
@@ -42,8 +43,8 @@ function parameters = functionalParameters(P, options)
 %
 % Example 1
 %
-%     % Compute roughness functional parameters
-%     result = ISO 21920.functionalParameters(S);
+%     % Compute roughness functional parameters of a Profile instance
+%     result = ISO 21920.functionalParameters(P);
 %
 % See also: ISO21920, Profile, fieldParameters
 %
@@ -147,7 +148,7 @@ parameters.Rmrk1 = fitRmr(2);
 parameters.Rmrk2 = fitRmr(3);
 
 % Define query points for interpolation
-queryPoints = [options.p options.q 20 80 options.pRvm options.pRvv ];
+queryPoints = [options.p options.q 20 80 options.pRvm options.pRvv];
 
 % Perform interpolation at query points using spline
 fitRmc = interp1(materialRatioConsolidated.', heightsConsolidated.' , ...
