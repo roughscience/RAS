@@ -47,7 +47,7 @@ arguments
     
 end
 
-% Get sizes of all Studiable instances
+% Get the sizes of all Studiable instances
 studiableSizes = SE.getStudiableSize();
 
 % Check if all Studiable instances have the same size

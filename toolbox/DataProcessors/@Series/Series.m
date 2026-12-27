@@ -70,12 +70,12 @@ classdef Series
                 elseif isa(input, "string") || isa(input, "char")
                     files = FileSystem(input, fullPath = true).files;
                     SE.data = arrayfun(@(x) AutoStudiableIO.read(x), ...
-                        files, "UniformOutput", false);
+                        files, UniformOutput = false);
                 
                 % Create a Series instance from a FileSystem instance
                 elseif isa(input, "FileSystem")
                     SE.data = arrayfun(@(x) AutoStudiableIO.read(x), ...
-                        input.files, 'UniformOutput', false);
+                        input.files, UniformOutput = false);
 
                 end
 

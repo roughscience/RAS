@@ -65,7 +65,7 @@ info = tree.INFO;
 fields = string(fieldnames(info));
 fields = fields(contains(fields, "ITEM"));
 
-% Format name-value fiels and add it to metadata header
+% Format name-value fields and add it to metadata header
 for field = fields.'
     variableName = info.(field).NAME;
     variableName = matlab.lang.makeValidName(variableName);

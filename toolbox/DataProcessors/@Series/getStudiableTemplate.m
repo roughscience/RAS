@@ -46,47 +46,34 @@ arguments
     
 end
 
-% Get number of studiables to write
+% Get the number of Studiable instances in the Series instance
 nStudiables = SE.getStudiableNumber();
 
-% Check a Studiable instance is in the Series instance
+% Check if a Studiable instance is in the Series instance
 if nStudiables < 1
-    error("No Studiable instance in the Series instance.");
+    error("RAS:Series:Empty", ...
+          "No Studiable instances in the Series instance.");
 
 end
 
-% Check if all studiable instances have the same size
+% Check if all the Studiable instances have the same class
+if ~SE.isSameStudiableClass()
+    error("RAS:Series:DifferentStudiableClass", ...
+        "All the Studiable instances in the Series instance " ...
+        + "must share the same class.");
+
+end
+
+% Check if all the Studiable instances have the same size
 if ~SE.isSameStudiableSize()
-    error("All studiables must have the same size " ...
-        + "to be written into a file.");
+    error("RAS:Series:DifferentStudiableSize", ...
+          "All the Studiable instances in the Series instance " ...
+        + "must share the same size.");
 
 end
 
-for ii = 1:numel(SE.data)
-    % Check if data are a Surface instance
-    if isa(SE.data{ii}, "Studiable")
-        % Apply function to the Surface instance
-        S = SE.data{ii};
-        break
+% Get all the Studiable instances from the Series
+studiables = SE.walk();
 
-    % Recursive loop through data stored inside the Series instance
-    elseif isa(SE.data{ii}, "Series")
-        % Extract data in the Series instance
-        currentObj = SE.data{ii};
-        for jj = 1:numel(currentObj.data)
-            % Check if data are a Surface instance
-            if isa(currentObj.data{jj}, "Studiable")
-                % Apply function to the Studiable instance
-                S = SE.data{ii};
-                break
-
-            % Check if data are a Series instance
-            elseif isa(currentObj.data{jj}, "Series")
-                % Propagate function to the Series instance
-                S = currentObj.data{jj}.getStudiableTemplate();
-
-            end
-        end
-
-    end
-end
+% Keep the first Studiable instances as template
+S = studiables{1};

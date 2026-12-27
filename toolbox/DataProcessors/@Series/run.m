@@ -28,13 +28,13 @@ function SE = run(SE, func, varargin)
 %
 % Example 1
 %
-%     % Apply removeform to a Series instance containing Surface instances
+%     % Apply removeForm to a Series instance containing Surface instances
 %     S1 = Surface("Abrasion.sur");
 %     S2 = Surface("Skin.sur");
 %     SE = Series();
 %     SE = SE.push(S1);
 %     SE = SE.push(S2);
-%     f = @(x) x.removeform(3);
+%     f = @(x) x.removeForm(3);
 %     SE = SE.run(f);
 %
 % See also: Series, Surface, Profile
@@ -46,41 +46,16 @@ function SE = run(SE, func, varargin)
 % Author: R. Guibert
 % Date: 06/04/2025
 
-% Loop through data stored in the Series instance
-for ii = 1:numel(SE.data)
-    % Check if data are a Surface instance
-    if isa(SE.data{ii}, "Studiable")
-        % Apply function to the Surface instance
-        % SE.data{ii} = func(SE.data{ii}, varargin{:});
-        res = func(SE.data{ii}, varargin{:});
-        SE.data{ii} = res;
-
-    % Recursive loop through data stored inside the Series instance
-    elseif isa(SE.data{ii}, "Series")
-        % Extract data in the Series instance
-        currentObj = SE.data{ii};
-
-        for jj = 1:numel(currentObj.data)
-            % Check if data are a Surface instance
-            if isa(currentObj.data{jj}, "Studiable")
-                % Apply function to the Surface instance
-                currentObj.data{jj} = func(currentObj.data{jj}, ...
-                    varargin{:});
-                
-            % Check if data are a Series instance
-            elseif isa(currentObj.data{jj}, "Series")
-                % Propagate function to the Series instance
-                currentObj.data{jj} = currentObj.data{jj}.run(func, ...
-                    varargin);
-
-            end
-
-        end
-        
-        % Gather results
-        SE.data{ii} = currentObj;
-        
-    end
+arguments
+    SE Series
+    func function_handle
 
 end
 
+arguments (Repeating)
+    varargin
+
+end
+
+% Apply function to all the Studiable instances in the Series instance
+SE = SE.map(func, varargin{:});

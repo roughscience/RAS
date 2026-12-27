@@ -35,7 +35,7 @@ function S = uncertainties(SE)
 %     S2.Z = rand(512);
 %     SE = Series(S);
 %     SE = SE.push(S2);
-%     uncertaintymap = SE.uncertainties();
+%     uncertaintyMap = SE.uncertainties();
 %
 % See also: Series
 %
@@ -49,6 +49,29 @@ function S = uncertainties(SE)
 arguments
     SE Series
     
+end
+
+% Check if a Studiable instance is in the Series instance
+if numel(studiables) < 1
+    error("RAS:Series:Empty", ...
+          "No Studiable instances in the Series instance.");
+
+end
+
+% Check if all the Studiable instances have the same class
+if ~SE.isSameStudiableClass()
+    error("RAS:Series:DifferentStudiableClass", ...
+          "All the Studiables instances in the Series instance " ...
+        + "must share the same class.");
+
+end
+
+% Check if all the Studiable instances have the same size
+if ~SE.isSameStudiableSize()
+    error("RAS:Series:DifferentStudiableSize", ...
+          "All the Studiable instances in the Series instance " ...
+        + "must share the same size.");
+
 end
 
 % Get tensor from all Studiable instances in the Series instance

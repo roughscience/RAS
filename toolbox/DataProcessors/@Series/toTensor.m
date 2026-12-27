@@ -21,9 +21,9 @@ function T = toTensor(SE)
 %
 % Output
 %
-%     T    N-dimension array   New array containing a stack of all Z-fields
+%     T    N-dimension array   Array containing a stack of all Z-fields
 %                              of the Studiable instances contained in the
-%                              Series instances
+%                              Series instance
 %
 % Example 1
 %
@@ -31,6 +31,7 @@ function T = toTensor(SE)
 %     S = Surface(512);
 %     S.Z = rand(512);
 %     SE = Series(S);
+%     SE = SE.push(S);
 %     T = SE.toTensor();
 %
 % See also: Series
@@ -47,57 +48,26 @@ arguments
 
 end
 
-% Get number of studiables to write
+% Get the number of Studiable instance in the Series instance
 nStudiables = SE.getStudiableNumber();
 
-% Check a Studiable instance is in the Series instance
+% Check if a Studiable instance is in the Series instance
 if nStudiables < 1
-    error("No Studiable instance in the Series instance.");
+    error("RAS:Series:Empty", ...
+          "No Studiable instances in the Series instance.");
 
 end
 
-% Check if all studiable instances have the same size
+% Check if all the Studiable instances have the same size
 if ~SE.isSameStudiableSize()
-    error("All studiables must have the same size " ...
-        + "to be written into a file.");
+    error("RAS:Series:DifferentStudiableSize", ...
+          "All the Studiable instances in the Series instance " ...
+        + "must share the same size.");
 
 end
 
-
-
-% Create a cell for temporary storage
-Tgather = cell(0);
-
-
-for ii = 1:numel(SE.data)
-    % Check if data are a Surface instance
-    if isa(SE.data{ii}, "Studiable")
-        % Apply function to the Surface instance
-        Tgather =  [Tgather; SE.data{ii}.Z];
-
-    % Recursive loop through data stored inside the Series instance
-    elseif isa(SE.data{ii}, "Series")
-        % Extract data in the Series instance
-        currentObj = SE.data{ii};
-
-        for jj = 1:numel(currentObj.data)
-            % Check if data are a Surface instance
-            if isa(currentObj.data{jj}, "Studiable")
-                % Apply function to the Studiable instance
-                Tgather =  [Tgather; ...
-                    currentObj.data{jj}.Z];
-
-            % Check if data are a Series instance
-            elseif isa(currentObj.data{jj}, "Series")
-                % Propagate function to the Series instance
-                Tgather = [Tgather; ...
-                    currentObj.data{jj}.toTensor()];
-
-            end
-        end
-
-    end
-end
+% Get all the Studiable instances from the Series
+TGather = cellfun(@(S) S.Z, SE.walk(), UniformOutput = false);
 
 % Define tensor size
 sizeStudiable = SE.getStudiableSize();
@@ -109,6 +79,6 @@ T = NaN(sizeTensor);
 
 % Convert cell to tensor
 for ii = 1:nStudiables
-    T(:,:,ii) = Tgather{ii};
+    T(:,:,ii) = TGather{ii};
     
 end

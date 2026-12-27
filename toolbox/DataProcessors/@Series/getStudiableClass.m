@@ -45,41 +45,6 @@ arguments
     
 end
 
-% Initialize array containing the class of each Studiable instance in the
-% Series instance
-studiableClasses = [];
-
-for ii = 1:numel(SE.data)
-    % Check if data are a Surface instance
-    if isa(SE.data{ii}, "Studiable")
-        % Apply function to the Surface instance
-        studiableClasses = [studiableClasses; class(SE.data{ii})];
-
-    % Recursive loop through data stored inside the Series instance
-    elseif isa(SE.data{ii}, "Series")
-        % Extract data in the Series instance
-        currentObj = SE.data{ii};
-
-        for jj = 1:numel(currentObj.data)
-            % Check if data are a Surface instance
-            if isa(currentObj.data{jj}, "Studiable")
-                % Apply function to the Studiable instance
-                studiableClasses = [studiableClasses; ...
-                    class(currentObj.data{jj})];
-
-            % Check if data are a Series instance
-            elseif isa(currentObj.data{jj}, "Series")
-                % Propagate function to the Series instance
-                studiableClasses = [studiableClasses; ...
-                    currentObj.data{jj}.getstudiableclass()];
-
-            end
-
-        end
-
-    end
-    
-end
-
-% Convert to string array
+% Get the classes of all the Studiable instances in the Series instance
+studiableClasses = cellfun(@class, SE.walk(), UniformOutput = false);
 studiableClasses = string(studiableClasses);

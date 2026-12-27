@@ -4,7 +4,7 @@ function nStudiable = getStudiableNumber(SE)
 %
 % Syntax
 %
-%     nStudiable = SE.getstudiablenumber()
+%     nStudiable = SE.getStudiableNumber()
 %
 % Description
 %
@@ -46,35 +46,5 @@ arguments
     
 end
 
-% Initialize number of Studiable instances
-nStudiable = 0;
-for ii = 1:numel(SE.data)
-    % Check if data are a Surface instance
-    if isa(SE.data{ii}, "Studiable")
-        % Apply function to the Surface instance
-        nStudiable = nStudiable + 1;
-
-    % Recursive loop through data stored inside the Series instance
-    elseif isa(SE.data{ii}, "Series")
-        % Extract data in the Series instance
-        currentObj = SE.data{ii};
-
-        for jj = 1:numel(currentObj.data)
-            % Check if data are a Surface instance
-            if isa(currentObj.data{jj}, "Studiable")
-                % Apply function to the Studiable instance
-                nStudiable = nStudiable + 1;
-
-            % Check if data are a Series instance
-            elseif isa(currentObj.data{jj}, "Series")
-                % Propagate function to the Series instance
-                nStudiable = nStudiable + ...
-                    currentObj.data{jj}.getStudiableNumber();
-
-            end
-
-        end
-
-    end
-    
-end
+% Get the number of Studiable instances in the Series instance
+nStudiable = numel(SE.walk());

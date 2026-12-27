@@ -39,34 +39,11 @@ function SE = writeStudiable(SE)
 % Author: R. Guibert
 % Date: 17/10/2025
 
-for ii = 1:numel(SE.data)
-    % Check if data are a Surface instance
-    if isa(SE.data{ii}, "Studiable")
-        % Apply function to the Surface instance
-        SE.data{ii} = SE.data{ii}.write();
-
-    % Recursive loop through data stored inside the Series instance
-    elseif isa(SE.data{ii}, "Series")
-        % Extract data in the Series instance
-        currentObj = SE.data{ii};
-        
-        for jj = 1:numel(currentObj.data)
-            % Check if data are a Surface instance
-            if isa(currentObj.data{jj}, "Studiable")
-                % Apply function to the Surface instance
-                currentObj.data{jj} = ...
-                    currentObj.data{jj}.write();
-
-            % Check if data are a Series instance
-            elseif isa(currentObj.data{jj}, "Series")
-                % Propagate function to the Series instance
-                currentObj.data{jj} = ...
-                    currentObj.data{jj}.writeStudiable();
-
-            end
-        end
-
-
-    end
+arguments
+    SE Series
 
 end
+
+% Apply the write method to all the Studiable instances in the Series
+% instance
+SE = SE.map(@(S) S.write());

@@ -46,7 +46,7 @@ arguments
     
 end
 
-% Get classes of all Studiable instances
+% Get the classes of all Studiable instances
 classes = SE.getStudiableClass();
 
 % Check if all Studiable instances shares the same class

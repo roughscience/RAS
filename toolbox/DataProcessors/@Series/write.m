@@ -46,5 +46,5 @@ arguments
 
 end
 
-% Write Series instance into file
+% Write the Series instance into a file
 SE = SeriesIO.write(SE, filename);

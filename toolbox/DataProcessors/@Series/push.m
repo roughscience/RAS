@@ -3,7 +3,7 @@ function SE = push(SE, newData)
 %
 % Syntax
 %
-%     SE = SE.push(newdata)
+%     SE = SE.push(newData)
 %
 % Description
 %
@@ -13,7 +13,7 @@ function SE = push(SE, newData)
 % Input arguments
 %
 %     SE       Series
-%     newdata  Studiable instance or Series instance
+%     newData  Studiable instance or Series instance
 %
 % Parameter name/value pairs   {default}
 % 
@@ -52,5 +52,5 @@ arguments
     
 end
 
-% Append newdata to the Series data property
+% Append newData to the Series data property
 SE.data{end+1, 1} = newData;

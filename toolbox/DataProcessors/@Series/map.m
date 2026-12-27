@@ -58,11 +58,11 @@ arguments (Repeating)
 
 end
 
-% Loop through data stored in the Series instance
+% Loop through Studiable instances stored in the Series instance
 for ii = 1:numel(SE.data)
     % Check if data are a Surface instance
     if isa(SE.data{ii}, "Studiable")
-        % Apply function to the Surface instance
+        % Apply function to the current Studiable instance
         SE.data{ii} = func(SE.data{ii}, varargin{:});
 
     elseif isa(SE.data{ii}, "Series")

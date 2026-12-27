@@ -46,38 +46,5 @@ arguments
     
 end
 
-% Initialize cell of Studiable instance sizes contained in the Series
-% instance
-studiableSizes = cell(0);
-
-for ii = 1:numel(SE.data)
-    % Check if data are a Surface instance
-    if isa(SE.data{ii}, "Studiable")
-        % Apply function to the Surface instance
-        studiableSizes = [studiableSizes; size(SE.data{ii}.Z)];
-
-    % Recursive loop through data stored inside the Series instance
-    elseif isa(SE.data{ii}, "Series")
-        % Extract data in the Series instance
-        currentObj = SE.data{ii};
-
-        for jj = 1:numel(currentObj.data)
-            % Check if data are a Surface instance
-            if isa(currentObj.data{jj}, "Studiable")
-                % Apply function to the Studiable instance
-                studiableSizes = [studiableSizes; ...
-                    size(currentObj.data{jj}.Z)];
-
-            % Check if data are a Series instance
-            elseif isa(currentObj.data{jj}, "Series")
-                % Propagate function to the Series instance
-                studiableSizes = [studiableSizes; ...
-                    currentObj.data{jj}.getStudiableSize()];
-
-            end
-
-        end
-
-    end
-
-end
+% Get the sizes of all the Studiable instances in the Series instance
+studiableSizes = cellfun(@(S) size(S.Z), SE.walk(), UniformOutput = false);

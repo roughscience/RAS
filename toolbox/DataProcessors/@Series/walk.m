@@ -51,7 +51,7 @@ end
 studiables = {};
 
 for ii = 1:numel(SE.data)
-    % Check if data are a Surface instance
+    % Check if data are a Studiable instance
     if isa(SE.data{ii}, "Studiable")
         % Gather the Studiable instances into the cell array
         studiables{end+1,1} = SE.data{ii};

@@ -49,24 +49,45 @@ arguments
 
 end
 
-% Initialize a table to store results
-results = table;
+% Get all the Studiable instance in the Series instances
+studiables = SE.walk();
+
+% Check if a Studiable instance is in the Series instance
+if numel(studiables) < 1
+    error("RAS:Series:Empty", ...
+          "No Studiable instances in the Series instance.");
+
+end
+
+% Check if all the Studiable instances have the same class
+if ~SE.isSameStudiableClass()
+    error("RAS:Series:DifferentStudiableClass", ...
+          "All the Studiable instances in the Series instance " ...
+        + "must share the same class.");
+
+end
+
+% Initialize results as cell array
+results = {};
 
 % Loop through data stored in the Series instance
-for ii = 1:numel(SE.data)
+for ii = 1:numel(studiables)
     % Compute roughness parameters
-    temptable = SE.data{ii}.fieldParameters(parameters);
+    temptable = studiables{ii}.fieldParameters(parameters);
 
     % Add file name to the table
     if isprop(SE.data{ii}, "File")
-        temptable.File(:) = SE.data{ii}.File;
+        temptable.File(:) = studiables{ii}.File;
 
     end
 
     % Append data to the result table
-    results = [results; temptable];
-    
+    results{end+1,1} = temptable;
+
 end
+
+% Merge cell array into table
+results = vertcat(results{:});
 
 % Move File variable at the beginning of the result table
 results = movevars(results, "File", "before", 1);
