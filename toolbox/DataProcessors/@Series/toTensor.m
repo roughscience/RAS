@@ -63,8 +63,11 @@ if ~SE.isSameStudiableSize()
 
 end
 
+
+
 % Create a cell for temporary storage
 Tgather = cell(0);
+
 
 for ii = 1:numel(SE.data)
     % Check if data are a Surface instance
@@ -82,7 +85,7 @@ for ii = 1:numel(SE.data)
             if isa(currentObj.data{jj}, "Studiable")
                 % Apply function to the Studiable instance
                 Tgather =  [Tgather; ...
-                    currentObj.data{ii}.Z];
+                    currentObj.data{jj}.Z];
 
             % Check if data are a Series instance
             elseif isa(currentObj.data{jj}, "Series")
