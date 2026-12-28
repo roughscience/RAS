@@ -178,7 +178,7 @@ PS = DefaultStyle;
 PS.apply();
 
 % Apply colormap
-cmap = Colormap.rainbow;
+cmap = Colormap.rainbow();
 colormap(ha, cmap);
 
 if options.OptimizeColors
