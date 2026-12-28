@@ -93,7 +93,7 @@ fid = fopen(dataFile, "rb");
 if fid == -1
     % Raise error if file is not opened
     error("RAS:File:FileCannotBeOpened", ...
-        "Unable to open file " + filename + ".");
+          "Unable to open file " + filename + ".");
 
 end
 

@@ -76,21 +76,21 @@ if isa(request, "string") || isa(request, "char")
     % If string or char, use value to create a FileSystem instance
     FS = FileSystem(request, fullPath = true);
 
-elseif isa(input, "FileSystem")
+elseif isa(request, "FileSystem")
     % If FileSystem instance, use the FileSystem instance
     FS = request;
 
 else
     % Raise error if unsuitable type for the request input argument
-    error("Second input argument must be " ...
-        + "string, char or FileSystem type.");
+    error("RAS:Mountains:Combine:IncompatibleRequestArgumentType", ...
+        "Second input argument must be string, char or FileSystem type.");
 
 end
 
 % Get number of files to combine
 nFiles = numel(FS.files);
 
-% Initalize boolean specifying if header should be written for the current
+% Initialize boolean specifying if header should be written for the current
 % loop iteration
 writeHeader = true;
 
@@ -103,13 +103,14 @@ fid = fopen(resultFile, "Wt");
 
 % Raise error if export file cannot be opened
 if fid == -1
-    error("Export file cannot be opened.");
+    % Raise error if file is not opened
+    error("RAS:File:FileCannotBeOpened", ...
+          "Unable to open file " + resultFile + ".");
 
 end
 
 % Main do while conditions
 while true
-
     % Determine current file batch ending index
     batchEnd = batchBegin + options.batchSize - 1;
     if batchEnd > nFiles
@@ -220,9 +221,10 @@ function currentTable = decodeFile(filename)
 % Open file
 fid = fopen(filename, "r");
 
-% Raise error if file to processed cannot be opened
 if fid == -1
-    error("File to process cannot be opened.");
+    % Raise error if file to processed cannot be opened
+    error("RAS:File:FileCannotBeOpened", ...
+          "Unable to open file " + filename + ".");
 
 end
 
@@ -234,7 +236,7 @@ data = textscan(fid, "%*s%*s%*s%s%s%*s%*s%*s", ...
 % Open file
 fclose(fid);
 
-% Initiable currentTable and counterTable as tables
+% Initialize currentTable and counterTable as tables
 currentTable = table;
 counterTable = table;
 
@@ -257,7 +259,6 @@ variableNames = unique(parameterNames);
 
 % Loop on the variable names
 for variableName = variableNames.'
-
     % Get indexes for the current variable from data
     variableIndex = find(ismember(parameterNames, variableName));
 
@@ -299,25 +300,25 @@ end
 function value = cleanValue(value)
 % Sanitize missing parameter values
 
-% Sanitize motif type from french for MoutainsMap 7.4 and older
+% Sanitize motif type from french for MountainsMap 7.4 and older
 idx = ismember(value(:), "Motif intérieur");
 value(idx) = {"1"};
 idx = ismember(value(:), "Motif au bord");
 value(idx) = {"0"};
 
-% Sanitize motif type from french for MoutainsMap 8.0 and newer
+% Sanitize motif type from french for MountainsMap 8.0 and newer
 idx = ismember(value(:), "Intérieur");
 value(idx) = {"1"};
 idx = ismember(value(:), "Bord");
 value(idx) = {"0"};
 
-% Sanitize motif type from english for MoutainsMap 7.4 and older
+% Sanitize motif type from english for MountainsMap 7.4 and older
 idx = ismember(value(:), "Interior motif");
 value(idx) = {"1"};
 idx = ismember(value(:), "Edge motif");
 value(idx) = {"0"};
 
-% Sanitize motif type from english for MoutainsMap 8.0 and newer
+% Sanitize motif type from english for MountainsMap 8.0 and newer
 idx = ismember(value(:), "Interior");
 value(idx) = {"1"};
 idx = ismember(value(:), "Edge");
@@ -344,7 +345,7 @@ uniqueStr = unique(str);
 % Convert unique variable names to valid names
 newUniqueStr = matlab.lang.makeValidName(uniqueStr);
 
-% Create dictionary for name convertion
+% Create dictionary for name conversion
 strDict = dictionary(uniqueStr, newUniqueStr);
 
 % Convert variable names to valid names
@@ -370,10 +371,10 @@ languageStr = getLanguageParameter(subset);
 % Concatenate string arrays defining look-up tables
 convertStr = [commonStr; languageStr];
 
-% Get size of the convertion string arrays
+% Get size of the conversion string arrays
 convertStrSize = size(convertStr);
 
-% Loop over each convertion set from the look-up table
+% Loop over each conversion set from the look-up table
 for ii = 1:convertStrSize(1)
     % Convert variable names
     strIndex = contains(str, convertStr(ii,1));
