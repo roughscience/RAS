@@ -81,7 +81,7 @@ end
 T = SE.toTensor();
 
 % Get the Studiable template in the Series instance
-S = getStudiableTemplate(SE);
+S = SE.getStudiableTemplate();
 
 % Compute standard deviation along last dimension of the tensor
 lastDimension = numel(size(T));
