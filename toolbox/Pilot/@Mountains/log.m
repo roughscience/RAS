@@ -8,7 +8,7 @@ function MNT = log(MNT, options)
 % Description
 %
 %     log creates the command file ("mountains.log") for the Mountains
-%     softwate batch mode.
+%     software batch mode.
 %
 % Input arguments
 %
@@ -31,7 +31,7 @@ function MNT = log(MNT, options)
 %     mnt = Mountains(version = "9");
 %     mnt = mnt.addStudiable("*.sur");
 %     mnt = mnt.addTemplate("process.mnt");
-%     mnt = mnt.addOutput(StudiableOutput(studiableId = 4));
+%     mnt = mnt.addOutput(StudiableOutput(studiableID = 4));
 %     mnt.log();
 %
 % Example 2
@@ -41,7 +41,7 @@ function MNT = log(MNT, options)
 %     mnt = Mountains(version = "9") ...
 %               .addStudiable("*.sur") ...
 %               .addTemplate("process.mnt") ...
-%               .addOutput(StudiableOutput(studiableId = 4));
+%               .addOutput(StudiableOutput(studiableID = 4));
 %     mnt.log();
 %
 % See also: Mountains, StudiableOutput, ImageOutput, ResultOutput

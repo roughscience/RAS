@@ -45,7 +45,7 @@ classdef Mountains
 %     mnt = Mountains(version = "9");
 %     mnt = mnt.addStudiable("*.sur");
 %     mnt = mnt.addTemplate("process.mnt");
-%     mnt = mnt.addOutput(StudiableOutput(studiableId = 4));
+%     mnt = mnt.addOutput(StudiableOutput(studiableID = 4));
 %     mnt.run();
 %
 % Example 2
@@ -54,7 +54,7 @@ classdef Mountains
 %     mnt = Mountains(version = "9") ...
 %               .addStudiable("*.sur") ...
 %               .addTemplate("process.mnt") ...
-%               .addOutput(StudiableOutput(studiableId = 4));
+%               .addOutput(StudiableOutput(studiableID = 4));
 %     mnt.run();
 %
 % See also: StudiableOutput, ImageOutput, ResultOutput

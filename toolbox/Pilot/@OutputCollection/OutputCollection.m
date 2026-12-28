@@ -29,7 +29,7 @@ classdef OutputCollection
 %     mnt = mnt.addStudiable("*.sur");
 %     mnt = mnt.addTemplate("process.mnt");
 %     mnt.outputs = mnt.outputs.addOutput(...
-%                       StudiableOutput(studiableId = 4));
+%                       StudiableOutput(studiableID = 4));
 %     mnt.run();
 %
 % Example 2
@@ -39,7 +39,7 @@ classdef OutputCollection
 %               .addStudiable("*.sur") ...
 %               .addTemplate("process.mnt");
 %     mnt.outputs = mnt.outputs.addOutput(...
-%                       StudiableOutput(studiableId = 4));
+%                       StudiableOutput(studiableID = 4));
 %     mnt.run();
 %
 % See also: StudiableOutput, ImageOutput, ResultOutput, DocumentOutput,
