@@ -93,4 +93,3 @@ PS.apply();
 % Draw plot with all previous settings
 drawnow;
 
-end

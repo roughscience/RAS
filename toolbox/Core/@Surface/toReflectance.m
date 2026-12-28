@@ -70,7 +70,8 @@ sizeD = size(D);
 % Check if inputs first dimension has the same number of element
 if sizeAngles(1) ~= sizeD(1)
     % Raise error if false
-    error("First dimensions of angles and D arguments should be equal");
+    error("RAS:Surface:UnequalParameterDimensionsToReflectance", ...
+          "First dimensions of angles and D arguments should be equal");
     
 end
 
@@ -91,7 +92,6 @@ for ii = 1:sizeAngles(1)
     Rtemp = Reflectance([S.Ny, S.Nx]);
 
     Rtemp.D = D(ii);
-    Rtemp.spread = 2^Rtemp.D ./ 2^20;
     Rtemp.Nx = S.Nx;
     Rtemp.dx = S.dx;
     Rtemp.xUnit = S.xUnit;
@@ -110,7 +110,7 @@ for ii = 1:sizeAngles(1)
         + "_" + pad(num2str(Rtemp.STheta), 3, "left", "0") ...
         + "_" + pad(num2str(Rtemp.SPhi), 3, "left", "0") ...
         + "_" + pad(num2str(Rtemp.VTheta), 3, "left", "0") ...
-        + "_" + pad(num2str(Rtemp.SPhi), 3, "left", "0");
+        + "_" + pad(num2str(Rtemp.VPhi), 3, "left", "0");
 
     % Compute reflectance map from surface normals
     % and source and view angles
@@ -130,4 +130,3 @@ if sizeAngles(1) == 1
     R = Rtemp;
 
 end
-

@@ -54,8 +54,12 @@ classdef Reflectance < Studiable3D
         VTheta (1,1) double
         VPhi (1,1) double
         D (1,1) double = 18
-        spread (1,1) double
         
+    end
+
+    properties (Dependent)
+        spread (1,1) double
+
     end
 
     methods
@@ -73,8 +77,8 @@ classdef Reflectance < Studiable3D
                 R.y0 = 0;
                 R.dy = 1;
                 R.yUnit = "µm";
-                R.dz = 1e-6;
-                R.Z = nan;
+                R.dz = 1E-6;
+                R.Z = NaN;
                 R.zUnit = "µm";
 
                 % Set values specific to a Reflectance instance
@@ -83,7 +87,6 @@ classdef Reflectance < Studiable3D
                 R.VTheta = 0;
                 R.VPhi = 0;
                 R.D = 18;
-                R.spread = 2^R.D ./ 2^20;
                 
             else
                 % Read data and store results in a Reflectance instance if
@@ -118,8 +121,8 @@ classdef Reflectance < Studiable3D
                     R.y0 = 0;
                     R.dy = 1;
                     R.yUnit = "µm";
-                    R.dz = 1e-6;
-                    R.Z = nan(R.Ny, R.Nx);
+                    R.dz = 1E-6;
+                    R.Z = NaN(R.Ny, R.Nx);
                     R.zUnit = "µm";
 
                     % Set values specific to a Reflectance instance
@@ -128,7 +131,6 @@ classdef Reflectance < Studiable3D
                     R.VTheta = 0;
                     R.VPhi = 0;
                     R.D = 18;
-                    R.spread = 2^R.D ./ 2^20;
 
                 end
             end
@@ -140,6 +142,13 @@ classdef Reflectance < Studiable3D
 
         %% Export
         R  = write(R, filename)
+
+        %% Dependent properties
+        function spread = get.spread(R)
+            % Compute spread of the Reflectance instance
+            spread = 2.^R.D ./ 2.^20;
+
+        end
 
     end
 end
