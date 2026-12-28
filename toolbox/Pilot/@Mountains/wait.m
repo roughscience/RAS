@@ -7,7 +7,7 @@ function MNT = wait(MNT)
 %
 % Description
 %
-%     wait waits for the Mountains softwate batch to end reading  the
+%     wait waits for the Mountains software batch to end reading  the
 %     batch command file.
 %
 % Input arguments
@@ -25,22 +25,22 @@ function MNT = wait(MNT)
 % Example 1
 %
 %     % Configure a Mountains instance and run batch, then wait for the
-%     % commmand file reading process to complete
+%     % command file reading process to complete
 %     mnt = Mountains(version = "9");
 %     mnt = mnt.addStudiable("*.sur");
 %     mnt = mnt.addTemplate("process.mnt");
-%     mnt = mnt.addOutput(StudiableOutput(studiableId = 4));
+%     mnt = mnt.addOutput(StudiableOutput(studiableID = 4));
 %     mnt.run();
 %     mnt.wait();
 %
 % Example 2
 %
 %     % Configure a Mountains instance and run batch with method chaining,
-%     % then wait for the commmand file reading process to complete
+%     % then wait for the command file reading process to complete
 %     mnt = Mountains(version = "9") ...
 %               .addStudiable("*.sur") ...
 %               .addTemplate("process.mnt") ...
-%               .addOutput(StudiableOutput(studiableId = 4));
+%               .addOutput(StudiableOutput(studiableID = 4));
 %     mnt.run();
 %     mnt.wait();
 %
@@ -85,9 +85,10 @@ end
     % Nested function
     
     % Define watched file name
-    filename = "C:\Users\" ...
+    filename = fullfile("C:\Users\" ...
                + string(getenv("USERNAME")) ...
-               + "\AppData\Local\Temp\";
+               + "\AppData\Local\Temp\", ...
+                 "mountains.log");
     
     % If the file still exists, wait 1 second
     while isfile(filename)
@@ -95,7 +96,7 @@ end
     
     end
     
-    % Modify shared variable is file no longer exists
+    % Modify shared variable if file no longer exists
     unlock = true;
     
     end
