@@ -1,5 +1,5 @@
 function sections = getSections(P, options)
-% getSections - Split the Z field of a Studiable2D instance into multiple
+% getSections - Split the Z-field of a Studiable2D instance into multiple
 % sections
 %
 % Syntax
@@ -8,7 +8,7 @@ function sections = getSections(P, options)
 %
 % Description
 %
-%     getSections splits the Z field of a Studiable2D instance into
+%     getSections splits the Z-field of a Studiable2D instance into
 %     multiple according to ISO 21 920-2 and stores results in a cell.
 %
 % Input arguments
@@ -45,7 +45,7 @@ arguments
 end
 
 % Determine section length
-sectionLength = floor(P.Nx / 5);
+sectionLength = floor(P.Nx ./ options.evaluationSectionNumber);
 
 % Preallocate cell
 sections = cell(options.evaluationSectionNumber, 1);
