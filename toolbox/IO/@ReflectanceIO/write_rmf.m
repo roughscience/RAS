@@ -50,26 +50,26 @@ end
 [~, File] = fileparts(char(filename));
 
 % Open file to write
-fid = fopen(filename, 'w');
+fid = fopen(filename, "w");
 
 % Check if file is opened
 if fid == -1
     % Raise error if file is not opened
     error("RAS:File:FileCannotBeOpened", ...
-        "Unable to open file " + filename + ".");
+          "Unable to open file " + filename + ".");
 
 end
 
 % Write Reflectance instance properties into file
 objName = [File(1:min(128, length(File))) ...
     char(ones(1, 128 - length(File)) * 32)];
-fwrite(fid, objName, 'char');
+fwrite(fid, objName, "char");
 
-fwrite(fid, [R.Nx R.Ny], 'int64');
-fwrite(fid, [R.x0 R.y0], 'double');
-fwrite(fid, [R.dx R.dy R.dz], 'double');
-fwrite(fid, [R.STheta R.SPhi R.VTheta R.VPhi], 'double');
-fwrite(fid, R.D, 'int64');
+fwrite(fid, [R.Nx R.Ny], "int64");
+fwrite(fid, [R.x0 R.y0], "double");
+fwrite(fid, [R.dx R.dy R.dz], "double");
+fwrite(fid, [R.STheta R.SPhi R.VTheta R.VPhi], "double");
+fwrite(fid, R.D, "int64");
 
 xStepUnit = [char(sanitizeMu(R.xUnit)) ...
     char(ones(1, 16 - length(char(R.xUnit))) * 32)];
@@ -77,10 +77,10 @@ yStepUnit = [char(sanitizeMu(R.yUnit)) ...
     char(ones(1, 16 - length(char(R.yUnit))) * 32)];
 zStepUnit = [char(sanitizeMu(R.zUnit)) ...
     char(ones(1, 16 - length(char(R.zUnit))) * 32)];
-fwrite(fid, [xStepUnit, yStepUnit, zStepUnit], 'char');
+fwrite(fid, [xStepUnit, yStepUnit, zStepUnit], "char");
 
 % Write Z data
-fwrite(fid, R.Z(:), 'double');
+fwrite(fid, R.Z(:), "double");
 
 % Close file
 fclose(fid);
@@ -91,6 +91,6 @@ end
 function str = sanitizeMu(str)
 % Convert char "µm" to char "um"
 
-str = strrep(str, 'µm', 'um');
+str = strrep(str, "µm", "um");
 
 end
