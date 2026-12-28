@@ -49,5 +49,5 @@ end
 % Get the classes of all Studiable instances
 classes = SE.getStudiableClass();
 
-% Check if all Studiable instances shares the same class
-result = all(ismember(classes, classes(1)));
+% Check if all Studiable instances share the same class
+result = ~isempty(classes) && all(ismember(classes, classes(1)));

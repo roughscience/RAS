@@ -59,7 +59,7 @@ for ii = 1:numel(SE.data)
     % Check if data are a Series instance
     elseif isa(SE.data{ii}, "Series")
         % Walk recursively in the current Series instance
-        studiables = [studiables, SE.data{ii}.walk()];
+        studiables = [studiables; SE.data{ii}.walk()];
 
     end
 

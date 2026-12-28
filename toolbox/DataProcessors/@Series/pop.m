@@ -44,5 +44,12 @@ arguments
     
 end
 
+% Check if a Studiable instance exists in the Series instance
+if isempty(SE.data)
+    error("RAS:Series:Empty", ...
+          "No Studiable instances in the Series instance.");
+
+end
+
 % Remove the last element from the Series instance data property
 SE.data(end) = [];

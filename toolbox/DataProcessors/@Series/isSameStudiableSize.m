@@ -51,12 +51,6 @@ end
 studiableSizes = SE.getStudiableSize();
 
 % Check if all Studiable instances have the same size
-result = true;
-for ii = 1:numel(studiableSizes)
-    if ~isequal(studiableSizes{ii}, studiableSizes{1})
-        result = false;
-        break
-
-    end
-
-end
+result = ~isempty(studiableSizes) ...
+         && all(cellfun(@(s) isequal(s, studiableSizes{1})), ...
+                        studiableSizes);

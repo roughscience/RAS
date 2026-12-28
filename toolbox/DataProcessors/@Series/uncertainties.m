@@ -51,7 +51,10 @@ arguments
     
 end
 
-% Check if a Studiable instance is in the Series instance
+% Get all the Studiable instance in the Series instances
+studiables = SE.walk();
+
+% Check if a Studiable instance exists in the Series instance
 if numel(studiables) < 1
     error("RAS:Series:Empty", ...
           "No Studiable instances in the Series instance.");

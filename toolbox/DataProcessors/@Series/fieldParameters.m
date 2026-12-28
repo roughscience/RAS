@@ -76,10 +76,7 @@ for ii = 1:numel(studiables)
     temptable = studiables{ii}.fieldParameters(parameters);
 
     % Add file name to the table
-    if isprop(SE.data{ii}, "File")
-        temptable.File(:) = studiables{ii}.File;
-
-    end
+    temptable.File(:) = studiables{ii}.File;
 
     % Append data to the result table
     results{end+1,1} = temptable;
