@@ -20,7 +20,7 @@ classdef SurfaceTest < matlab.unittest.TestCase
         instanceC
         instanceD
         numericArray
-        numericArrayUncompatibleSize
+        numericArrayIncompatibleSize
 
     end
 
@@ -56,7 +56,7 @@ classdef SurfaceTest < matlab.unittest.TestCase
             testCase.numericArray = [1 NaN -2
                                      5  -3  0];
 
-            testCase.numericArrayUncompatibleSize ...
+            testCase.numericArrayIncompatibleSize ...
                                   = [ 1  NaN   -2  4
                                       5   -3    0 -1
                                       6    4   -5  3
@@ -329,12 +329,12 @@ classdef SurfaceTest < matlab.unittest.TestCase
 
         end
 
-        function matrixMultiplyArrayUncompatibleSize(testCase)
+        function matrixMultiplyArrayIncompatibleSize(testCase)
             % Test mtimes method with numeric array with different
-            % uncompatible size
+            % incompatible size
             A = testCase.instanceA;
             testCase.verifyError(...
-                @() A * testCase.numericArrayUncompatibleSize, ...
+                @() A * testCase.numericArrayIncompatibleSize, ...
                 "MATLAB:innerdim");
 
         end
@@ -361,7 +361,7 @@ classdef SurfaceTest < matlab.unittest.TestCase
 
         end
 
-        function matrixMultiplyInstanceDifferentUncompatibleSize(testCase)
+        function matrixMultiplyInstanceDifferentIncompatibleSize(testCase)
             % Test mtimes method with another Surface instance
             A = testCase.instanceA;
             B = testCase.instanceD;
@@ -456,13 +456,13 @@ classdef SurfaceTest < matlab.unittest.TestCase
 
         end
 
-        function matrixRDivideArrayUncompatibleSize(testCase)
+        function matrixRDivideArrayIncompatibleSize(testCase)
             % Test mrdivide method with numeric array with different
-            % uncompatible size
+            % incompatible size
             A = testCase.instanceA;
-            uncompatibleArray = [1 2 3].';
+            incompatibleArray = [1 2 3].';
             testCase.verifyError(...
-                @() A / uncompatibleArray, ...
+                @() A / incompatibleArray, ...
                 "MATLAB:dimagree");
 
         end
@@ -492,7 +492,7 @@ classdef SurfaceTest < matlab.unittest.TestCase
 
         end
 
-        function matrixRDivideInstanceDifferentUncompatibleSize(testCase)
+        function matrixRDivideInstanceDifferentIncompatibleSize(testCase)
             % Test mtimes method with another Surface instance
             A = testCase.instanceA;
             B = testCase.instanceD;
@@ -679,9 +679,9 @@ classdef SurfaceTest < matlab.unittest.TestCase
 
         end
 
-        function validateScaleSomeUncompatibleScales(testCase)
+        function validateScaleSomeIncompatibleScales(testCase)
             % Test validateScale method with some compatible and
-            % uncompatible scales input
+            % incompatible scales input
             testScales = [1 10 15];
             actSolution = testCase.instanceA.validateScale(testScales);
             expSolution = 1;
@@ -689,8 +689,8 @@ classdef SurfaceTest < matlab.unittest.TestCase
 
         end
 
-        function validateScaleAllUncompatibleScales(testCase)
-            % Test validateScale method with only uncompatible scales
+        function validateScaleAllIncompatibleScales(testCase)
+            % Test validateScale method with only incompatible scales
             % inputs
             testScales = [5 10 15];
             actSolution = testCase.instanceA;

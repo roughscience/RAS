@@ -20,7 +20,7 @@ classdef ProfileTest < matlab.unittest.TestCase
         instanceC
         instanceD
         numericArray
-        numericArrayUncompatibleSize
+        numericArrayIncompatibleSize
 
     end
 
@@ -51,7 +51,7 @@ classdef ProfileTest < matlab.unittest.TestCase
 
             testCase.numericArray = [1; NaN; -2];
 
-            testCase.numericArrayUncompatibleSize = [1 NaN -2 4];
+            testCase.numericArrayIncompatibleSize = [1 NaN -2 4];
 
         end
     end
@@ -121,7 +121,7 @@ classdef ProfileTest < matlab.unittest.TestCase
             actSolution = testCase.instanceA;
             testCase.verifyError(...
                 @() actSolution + ...
-                testCase.numericArrayUncompatibleSize, ...
+                testCase.numericArrayIncompatibleSize, ...
                 "MATLAB:validation:IncompatibleSize");
 
         end
@@ -291,12 +291,12 @@ classdef ProfileTest < matlab.unittest.TestCase
 
         end
 
-        function matrixMultiplyArrayUncompatibleSize(testCase)
+        function matrixMultiplyArrayIncompatibleSize(testCase)
             % Test mtimes method with numeric array with different
-            % uncompatible size
+            % incompatible size
             A = testCase.instanceA;
             testCase.verifyError(...
-                @() A * testCase.numericArrayUncompatibleSize, ...
+                @() A * testCase.numericArrayIncompatibleSize, ...
                 "MATLAB:validation:IncompatibleSize");
 
         end
@@ -383,13 +383,13 @@ classdef ProfileTest < matlab.unittest.TestCase
 
         end
 
-        function matrixRDivideArrayUncompatibleSize(testCase)
+        function matrixRDivideArrayIncompatibleSize(testCase)
             % Test mrdivide method with numeric array with different
-            % uncompatible size
+            % incompatible size
             A = testCase.instanceA;
-            uncompatibleArray = [1 2 3].';
+            incompatibleArray = [1 2 3].';
             testCase.verifyError(...
-                @() A / uncompatibleArray, ...
+                @() A / incompatibleArray, ...
                 "MATLAB:validation:IncompatibleSize");
 
         end
