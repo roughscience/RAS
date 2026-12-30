@@ -28,6 +28,15 @@ Surface topography is an ever growing research and engineering field, but lacks 
 - **First-class extensibility**: Build your own algorithms with **RAS** or create your custom studiable by inheriting the `Studiable3D` class or the `Studiable2D` class, such as thermal maps or force curves, and be instantly compatible with all **RAS** workflow tools.
 - **Modern MATLAB features**: **RAS** uses `OOP` classes, method chaining, argument validation with the `arguments` block and the `class-based unit test framework`.
 
+## Requirements
+
+The **RAS** framework requires the following MATLAB products:
+- **MATLAB R2023a or newer**
+- **Curve Fitting Toolbox**
+- **Image Processing Toolbox**
+- **Parallel Computing Toolbox**
+- **Statistics and Machine Learning Toolbox**
+
 ## Getting Started
 
 **RAS** adopts a simple workflow for the analysis of surface topography:
@@ -41,7 +50,7 @@ Here is a simple example to get started with RAS:
 ```matlab
 
 % Import data
-filename = fullfile("data", "abrasion.sur");
+filename = fullfile("toolbox", "examples", "data", "PEEK_0080.sur");
 S = Surface(filename);
 
 % Clean data
@@ -56,13 +65,11 @@ S.plot();
 
 ```
 
-To learn how to use the RAS framework, see also: 
-- the Getting Started Live Script: [GettingStarted.mlx](https://github.com/roughscience/RAS/blob/master/toolbox/doc)
+To learn how to use the **RAS** framework, see also: 
+- the Getting Started Live Script: [GettingStarted.mlx](https://github.com/roughscience/RAS/tree/master/toolbox/doc)
 - The example Live Scripts: [RAS examples](https://github.com/roughscience/RAS/tree/master/toolbox/examples)
 
 ## Installation
-
-RAS requires MATLAB R2023a or newer.
 
 `Option 1`: Installation from MATLAB Central File Exchange (Recommended)
 1. Download the latest `RAS.mltbx` file from the File Exchange page.
