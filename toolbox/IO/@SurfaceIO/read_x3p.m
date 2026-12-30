@@ -144,7 +144,17 @@ Z = fread(fid, Nx .* Ny, dataArrayType);
 Z = reshape(Z, Nx, Ny);
 Z = rot90(Z);
 Z = flipud(Z);
-Z = Z .* SCALING_FACTOR;
+
+% Scale height map data according to data type
+if ismember(dataArrayType, ["uint16", "uint32"])
+    % Scale integer-based height map
+    Z = Z .* ZAxis.Increment .* SCALING_FACTOR;
+
+else
+    % Scale float-based height map
+    Z = Z .* SCALING_FACTOR;
+
+end
 
 % Close file
 fclose(fid);
