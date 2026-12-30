@@ -74,7 +74,17 @@ elseif isstring(fileList) || ischar(fileList)
 
 else
     % Raise error if input is not from suitable type
-    error("Wrong input type.");
+    error("RAS:ResultIO:merge:WrongInputType", ...
+           "The fileList input argument must be " ...
+         + "a FileSystem instance, a string array or a char array.");
+
+end
+
+% Check if the files variable is empty
+if ~exist("files", "var") || isempty(files)
+    % Raise error if no files to merge have been detected
+    error("RAS:ResultIO:merge:NoFileToMerge", ...
+          "No file to merge. Check the fileList input argument.");
 
 end
 
