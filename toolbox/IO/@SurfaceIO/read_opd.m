@@ -58,7 +58,7 @@ fid = fopen(filename, "rb", "ieee-le");
 if fid == -1
     % Raise error if file is not opened
     error("RAS:File:FileCannotBeOpened", ...
-        "Unable to open file " + filename + ".");
+          "Unable to open file " + filename + ".");
 
 end
 
@@ -71,11 +71,12 @@ block = OPDBlock(fid);
 % Read the first block, i.e., the Directory block
 directoryBlock = block.readHeader();
 
-% If the Directory block is not found, file does not correspond to
+% If the Directory block is not found, the file does not match to
 % the .opd file structure and cannot be read
 if ~strcmp(directoryBlock.name, "Directory")
     % Raise error
-    error("Cannot read the Directory block in the .opd file.");
+    error("RAS:File:CannotReadDirectoryBlock", ...
+          "The Directory block cannot be read in the .opd file.");
 
 end
 
@@ -93,7 +94,6 @@ end
 
 % Loop through OPDBlock instances
 for ii = 1:nBlocks - 1
-
     % Get the current OPDBlock instance
     block = blockCollection{ii};
 
@@ -152,6 +152,14 @@ if options.wavelengthScaling
 
 else
     scalingFactor = 1 ./ MULT;
+
+end
+
+% Check if the height map Z has been assigned
+if ~exist("Z", "var")
+    % Raise error if the height map Z has not been assigned
+    error("RAS:File:NoHeightLayer", ...
+          "The file could not read a height layer");
 
 end
 
