@@ -51,7 +51,7 @@ nFiles = numel(FS.files);
 % Raise error if the number of splits is higher than number of files
 if nSplit > nFiles
     error("RAS:FileSystem:TooManySplits", ...
-          "Number of splits too high compared to the numbers " ...
+          "Number of splits too high compared to the number " ...
         + "of files in the FileSytem instance.")
 
 end
@@ -87,6 +87,9 @@ for ii = 1:nSplit
     end
 
 end
+
+% Remove empty splits
+FSArray = FSArray(~cellfun(@isempty, FSArray));
 
 % Format cell into array of FileSystem instances
 FSArray = vertcat(FSArray{:});
