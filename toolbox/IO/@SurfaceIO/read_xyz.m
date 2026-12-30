@@ -64,7 +64,7 @@ fid = fopen(filename);
 if fid == -1
     % Raise error if file is not opened
     error("RAS:File:FileCannotBeOpened", ...
-        "Unable to open file " + filename + ".");
+          "Unable to open file " + filename + ".");
 
 end
 
@@ -83,10 +83,12 @@ uniqueY = unique(data(:,2));
 Nx = numel(uniqueX);
 Ny = numel(uniqueY);
 
-% Check if the number of lines in the file match the dimension of
+% Check if the number of lines in the file matches the dimension of
 % the height map
 if size(data, 1) ~= Nx * Ny
-    error("Corrupted file");
+    % Raise error if data dimensions do not match
+    error("RAS:File:CorruptedFile", ...
+          "The file " + filename + " is corrupted.");
 
 end
 
@@ -113,11 +115,11 @@ S = Surface();
 [~, filename] = fileparts(filename);
 S.File = filename;
 S.Nx = Nx;
-S.x0 = minUniqueX;
+S.x0 = minUniqueX .* SCALING_FACTOR;
 S.dx = dx;
 S.xUnit = "µm";
 S.Ny = Ny;
-S.y0 = - maxUniqueY;
+S.y0 = - maxUniqueY .* SCALING_FACTOR;
 S.dy = dy;
 S.yUnit = "µm";
 S.Z = Z;
