@@ -49,55 +49,69 @@ arguments
 
 end
 
+% Define constant values
+MOUNTAINS_STUDIABLE_IMPORT_LIMIT = 32767;
+
 %% Get info from Series instance
 % Get number of studiables to write
 nStudiables = SE.getStudiableNumber();
-importLimitMountains = 32767;
 
-% Check a Studiable instance is in the Series instance
+% Check if a Studiable instance is in the Series instance
 if nStudiables < 1
-    error("No Studiable instance in the Series instance.");
+    error("RAS:Series:Empty", ...
+          "No Studiable instances in the Series instance.");
 
 end
 
 % Check if MountainsMap can import all studiables
-if nStudiables > importLimitMountains
-    warning("Number of studiables to save into the series file: " ...
-        + nStudiables ...
-        + " studiables is too high. MountainsMap only reads the first " ...
-        + importLimitMountains ...
-        + " studiables in the series.");
+if nStudiables > MOUNTAINS_STUDIABLE_IMPORT_LIMIT
+    warning("RAS:File:TooManyStudiablesToWriteInMountainsSeriesFile", ...
+            "Number of studiables to save into the series file: " ...
+            + nStudiables ...
+            + " studiables is too high. MountainsMap only reads the "...
+            + "first " ...
+            + MOUNTAINS_STUDIABLE_IMPORT_LIMIT ...
+            + " studiables in the series.");
 
 end
 
-% Check if studiables are instances of the same class
+% Check if all the Studiable instances have the same class
 if ~SE.isSameStudiableClass()
-    error("All studiables must have the same class " ...
-        + "to be written into a file.");
+    error("RAS:Series:DifferentStudiableClass", ...
+          "All the Studiable instances in the Series instance " ...
+        + "must share the same class.");
 
 end
 
-% Check if all studiable instances have the same size
+% Check if all the Studiable instances have the same size
 if ~SE.isSameStudiableSize()
-    error("All studiables must have the same size " ...
-        + "to be written into a file.");
+    error("RAS:Series:DifferentStudiableSize", ...
+          "All the Studiable instances in the Series instance " ...
+        + "must share the same size.");
 
 end
 
 %% Open file for writing
-fid = fopen(filename, 'w');
+fid = fopen(filename, "w");
 
 % Check if file is opened
 if fid == -1
     % Raise error if file is not opened
     error("RAS:File:FileCannotBeOpened", ...
-        "Unable to open file " + filename + ".");
+          "Unable to open file " + filename + ".");
 
 end
 
 %% Core .sur file writing
-% Write all Studiable instances from the Series instance
-SE = recursiveWrite(fid, SE, nStudiables);
+% Get all Studiable instances from the Series instance
+studiables = SE.walk();
+
+for ii = 1:numel(studiables)
+    % Write all Studiable instances into the Mountains Series file
+    SWrite = convertUnits(studiables{ii});
+    writeStudiablePart(fid, SWrite, nStudiables);
+
+end
 
 % Close file
 fclose(fid);
@@ -105,42 +119,6 @@ fclose(fid);
 end
 
 %% Helper functions
-function SE = recursiveWrite(fid, SE, nStudiables)
-
-for ii = 1:numel(SE.data)
-    % Check if data are a Surface instance
-    if isa(SE.data{ii}, "Studiable")
-        % Apply function to the Surface instance
-        Swrite = convertUnits(SE.data{ii});
-        writeStudiablePart(fid, Swrite, nStudiables);
-
-        % Recursive loop through data stored inside the Series instance
-    elseif isa(SE.data{ii}, "Series")
-        % Extract data in the Series instance
-        currentObj = SE.data{ii};
-        for jj = 1:numel(currentObj.data)
-            % Check if data are a Surface instance
-            if isa(currentObj.data{jj}, "Studiable")
-                % Apply function to the Surface instance
-                Swrite = convertUnits(currentObj.data{jj});
-                writeStudiablePart(fid, Swrite, nStudiables);
-
-                % Check if data are a Series instance
-            elseif isa(currentObj.data{jj}, "Series")
-                % Propagate function to the Series instance
-                currentObj.data{jj} = ...
-                    recursiveWrite(fid, currentObj.data{jj}, nStudiables);
-
-            end
-
-        end
-
-    end
-
-end
-
-end
-
 function writeStudiablePart(fid, Swrite, nStudiables)
 %% Write uncompressed binary Surf file.
 % Prepare Z data
@@ -239,24 +217,24 @@ fwrite(fid, Zint, 'int32');
 
 end
 
-function Swrite = convertUnits(S)
+function SWrite = convertUnits(S)
 % Convert the Studiable units from µm to mm
 
 % Create temporary Surface instance for unit conversion
-Swrite = S;
+SWrite = S;
 
 % Convert values from µm to mm for file writing
-Swrite.x0 = S.x0 ./ 1000;
-Swrite.y0 = S.y0 ./ 1000;
-Swrite.dx = S.dx ./ 1000;
-Swrite.dy = S.dy ./ 1000;
-Swrite.dz = S.dz ./ 1000;
-Swrite.xUnit = 'mm';
-Swrite.yUnit = 'mm';
-Swrite.zUnit = 'mm';
-Swrite.Z = S.Z ./ 1000;
+SWrite.x0 = S.x0 ./ 1000;
+SWrite.y0 = S.y0 ./ 1000;
+SWrite.dx = S.dx ./ 1000;
+SWrite.dy = S.dy ./ 1000;
+SWrite.dz = S.dz ./ 1000;
+SWrite.xUnit = 'mm';
+SWrite.yUnit = 'mm';
+SWrite.zUnit = 'mm';
+SWrite.Z = S.Z ./ 1000;
 
 % Convert file name string to char
-Swrite.File = char(S.File);
+SWrite.File = char(S.File);
     
 end
