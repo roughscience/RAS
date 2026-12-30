@@ -96,7 +96,7 @@ end
 % Determine number of scales to apply
 nScales = numel(scales);
 
-% Initialize first ouput argument
+% Initialize first output argument
 if nScales > 1
     % If multiple scales, output is a Series instance. Otherwise, output is
     % a Studiable3D instance
