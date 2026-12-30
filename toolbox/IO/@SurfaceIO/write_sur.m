@@ -72,8 +72,8 @@ Swrite.File = char(S.File);
 Zint = Swrite.Z' / Swrite.dz;
 Zint = round(Zint(:));
 ind = isnan(Zint);
-zMin = min(Zint);
-zMax = max(Zint);
+zMin = min(Zint, [], "omitnan");
+zMax = max(Zint, [], "omitnan");
 Zint(ind) = zMin - 2;
 
 % Write beginning of file header
@@ -83,7 +83,7 @@ fid = fopen(filename, 'w');
 if fid == -1
     % Raise error if file is not opened
     error("RAS:File:FileCannotBeOpened", ...
-        "Unable to open file " + filename + ".");
+          "Unable to open file " + filename + ".");
 
 end
 

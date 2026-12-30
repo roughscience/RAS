@@ -147,8 +147,8 @@ function writeStudiablePart(fid, Swrite, nStudiables)
 Zint = Swrite.Z' / Swrite.dz;
 Zint = round(Zint(:));
 ind = isnan(Zint);
-zMin = min(Zint);
-zMax = max(Zint);
+zMin = min(Zint, [], "omitnan");
+zMax = max(Zint, [], "omitnan");
 Zint(ind) = zMin - 2;
 
 % Convert file name string to char
@@ -203,7 +203,7 @@ fwrite(fid,[xName, yName, zName, xStepUnit, yStepUnit, zStepUnit, ...
 xyzUnitRatio = [1, 1, 1];
 fwrite(fid, xyzUnitRatio, 'float32');
 
-% Write imprint, inverted, levelled
+% Write imprint, inverted, leveled
 fwrite(fid, [0, 0, 0], 'int16');
 
 % Write obsolete blank
@@ -219,7 +219,7 @@ fwrite(fid, char(ones(1, 10) * 32), 'char');
 % Write comment and private size
 fwrite(fid, [0, 0], 'int16');
 
-% Write 128 bytes useable by the client
+% Write 128 bytes usable by the client
 fwrite(fid, char(ones(1, 128) * 32), 'char');
 
 % Write x, y, z offsets

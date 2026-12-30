@@ -68,8 +68,8 @@ Pwrite.File = char(P.File);
 Zint = Pwrite.Z' / Pwrite.dz;
 Zint = round(Zint(:));
 ind = isnan(Zint);
-zMin = min(Zint);
-zMax = max(Zint);
+zMin = min(Zint, [], "omitnan");
+zMax = max(Zint, [], "omitnan");
 Zint(ind) = zMin - 2;
 
 % Write beginning of file header
@@ -79,7 +79,7 @@ fid = fopen(filename, 'w');
 if fid == -1
     % Raise error if file is not opened
     error("RAS:File:FileCannotBeOpened", ...
-        "Unable to open file " + filename + ".");
+          "Unable to open file " + filename + ".");
 
 end
 
@@ -88,7 +88,7 @@ fwrite(fid, signature, 'char');
 format = 0;
 objNum = 1;
 version = 1;
-objType = 2;
+objType = 1;
 fwrite(fid, [format, objNum, version, objType], 'int16');
 objName = [File(1:min(30, length(File))) ...
     char(ones(1, 30 - length(File)) * 32)];
@@ -148,7 +148,7 @@ fwrite(fid, char(ones(1, 10) * 32), 'char');
 % Write comment and private size
 fwrite(fid, [0, 0], 'int16');
 
-% Write 128 bytes useable by the client
+% Write 128 bytes usable by the client
 fwrite(fid, char(ones(1, 128) * 32), 'char');
 
 % Write x, y, z offsets
