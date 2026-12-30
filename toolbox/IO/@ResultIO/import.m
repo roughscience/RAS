@@ -104,7 +104,7 @@ end
 fidExport = fopen(options.outputFile, "Wt");
 
 % Raise error if export file cannot be opened
-if fid == -1
+if fidExport == -1
     % Raise error if file is not opened
     error("RAS:File:FileCannotBeOpened", ...
           "Unable to open file " + options.outputFile + ".");
