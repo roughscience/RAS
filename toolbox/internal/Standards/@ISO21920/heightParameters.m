@@ -52,7 +52,7 @@ parameters.Rq = rms(P.Z, "omitnan");
 % Compute Rsk
 parameters.Rsk = skewness(P.Z);
 
-% Compute Rsku
+% Compute Rku
 parameters.Rku = kurtosis(P.Z);
 
 % Compute Rt
@@ -70,7 +70,7 @@ parameters.Rzx = sectionParameters.Rzx;
 parameters.Rz = sectionParameters.Rz;
 
 % Compute Ra
-parameters.Ra = mean(abs(P.Z - mean(P.Z)), "omitnan");
+parameters.Ra = mean(abs(P.Z - mean(P.Z, "omitnan")), "omitnan");
 
 end
 
@@ -100,7 +100,7 @@ maskValley = P.Z <= 0;
 peakIDs = zeros(P.Nx, 1);
 valleyIDs = peakIDs;
 
-% Initalize ID value for peaks and valleys
+% Initialize ID value for peaks and valleys
 % Starting at 0 allows to avoid counting the edge part of the profile as a
 % motif
 currentPeakID = 0;
