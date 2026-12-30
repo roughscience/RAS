@@ -12,17 +12,17 @@ function [S, h] = read_opd(filename, options)
 %
 % Input arguments
 %
-%     filename          string
+%     filename                 string
 %
 % Parameter name/value pairs   {default}
 % 
-%     badPixelValue     double   {NaN}
-%     scaleByWavelength logical  {true}
+%     nonMeasuredPointValue    double   {NaN}
+%     wavelengthScaling        logical  {true}
 %  
 % Output
 %
-%     S                 Surface
-%     h                 structure
+%     S                        Surface
+%     h                        structure
 %
 % Example 1
 %

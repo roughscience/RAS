@@ -21,9 +21,9 @@ classdef ResultOutput < IMountainsOutput
 %     suffix        string          Suffix to append to output file name
 %                                   {""}
 %     byLine        logical         Activate result export by line
-%                                   {true"}
+%                                   {true}
 %     extension     string          File format to export
-%                                   {"tif"}
+%                                   {"csv"}
 %  
 % Output
 %

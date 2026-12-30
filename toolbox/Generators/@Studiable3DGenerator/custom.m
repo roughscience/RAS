@@ -30,7 +30,7 @@ function S = custom(SG, f, domain)
 %     % Generate a custom Studiable3D instance
 %     SG = SurfaceGenerator(512, 0.1);
 %     f = @(x, y) sin(x) .* sin(y);
-%     S = SG.custom(200, f, [-pi pi -pi pi]);
+%     S = SG.custom(f, [-pi pi -pi pi]);
 %
 % See also: Studiable3DGenerator, Studiable3D, Surface
 %

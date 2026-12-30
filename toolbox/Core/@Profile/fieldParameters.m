@@ -22,7 +22,7 @@ function results = fieldParameters(P, parameters)
 %                            "rt"; "rq"; "rsk"; "rku"; "rdq"; "rda"; "rdt";
 %                            "rdl"; "rdr"; "rk"; "rmr"; "rmc"; "rdc";
 %                            "rmrk1"; "rmrk2"; "rpk"; "rvk"; "rpkx";
-%                            "rvkx"; "rak1"; "rak2"; "rvm"; "riv"; "rvmp";
+%                            "rvkx"; "rak1"; "rak2"; "rvm"; "rvv"; "rvmp";
 %                            "rvmc"; "rvvv"; "rvvc"]
 %                           {"All"}
 %

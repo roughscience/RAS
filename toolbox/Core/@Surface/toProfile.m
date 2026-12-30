@@ -8,7 +8,7 @@ function P = toProfile(S, options)
 % Description
 %
 %     toProfile extracts Profile instances from a Surface instance.
-%     If multiple indexes are provided, toProvide returns a Series
+%     If multiple indexes are provided, toProfile returns a Series
 %     instance containing the generated Profile instances.
 %
 % Input arguments

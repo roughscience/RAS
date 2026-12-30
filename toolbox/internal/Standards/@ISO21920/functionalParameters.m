@@ -44,7 +44,7 @@ function parameters = functionalParameters(P, options)
 % Example 1
 %
 %     % Compute roughness functional parameters of a Profile instance
-%     result = ISO 21920.functionalParameters(P);
+%     result = ISO21920.functionalParameters(P);
 %
 % See also: ISO21920, Profile, fieldParameters
 %
@@ -59,9 +59,9 @@ arguments
     P Studiable2D
     options.binsNumber (1,1) double {mustBeInteger} = 10000
     options.equivalenceLineWidth double = 40 % Default value according to
-                                             % ISO 25 178-2
-    options.p (1,1) double = 10 % Default value according to ISO 25 178-2
-    options.q (1,1) double = 80 % Default value according to ISO 25 178-2
+                                             % ISO 21 920-2
+    options.p (1,1) double = 10 % Default value according to ISO 21 920-2
+    options.q (1,1) double = 80 % Default value according to ISO 21 920-2
     options.pRvm (1,1) double = 10
     options.pRvv (1,1) double = 10
 

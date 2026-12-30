@@ -28,13 +28,13 @@ function result = merge(fileList, options)
 %
 %     % Merge data from .csv files
 %     fileRequest = "out*.csv";
-%     result = ResultIO.import(fileRequest);
+%     result = ResultIO.merge(fileRequest);
 %
 % Example 2
 %
 %     % Merge data from .csv files and do not add filenames to table
 %     fileRequest = "out*.csv";
-%     result = ResultIO.import(fileRequest, addFilename = false);
+%     result = ResultIO.merge(fileRequest, addFilename = false);
 %
 % See also: ResultIO 
 %
@@ -57,15 +57,15 @@ if isa(fileList, "FileSystem")
     files = FS.files;
 
 elseif isstring(fileList) || ischar(fileList)
-    % Check number of elements is 1
-    if numel(fileList) == 1
+    % Check if the number of elements is 1
+    if isscalar(fileList)
         % Search for files
         FS = FileSystem(fileList, fullPath = true);
 
         % Get file names from the FileSystem instance
         files = FS.files;
 
-        % Check number of elements is higher than 1
+        % Check the number of elements is higher than 1
     elseif numel(fileList) > 1
         % Copy file names from input
         files = fileList;

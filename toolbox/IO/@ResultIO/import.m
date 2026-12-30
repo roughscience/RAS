@@ -25,7 +25,7 @@ function result = import(filename, newVariableNames, options)
 %                               {"auto"}
 %     variableDelimiter string  Delimiter for variable decomposition
 %                               {"_"}
-%     outputFiler       string  Name of the exported tabular file
+%     outputFile        string  Name of the exported tabular file
 %                               {"result.csv"}
 %     verbose           logical Print message to follow the process
 %                               {false}    
