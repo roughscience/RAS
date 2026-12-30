@@ -69,7 +69,7 @@ elseif numel(targetSize) == 2
 else
     % Raise error the targetSize array does not contain 1 or 2 elements
     error("RAS:Resample:InvalidTargetSize", ...
-          "The targetSize input argument must be 1or 2-element array.");
+          "The targetSize input argument must be a 1 or 2-element array.");
 
 end
 

@@ -3,7 +3,7 @@ function S = randomPick(S, nPick, length, options)
 %
 % Syntax
 %
-%     S = S.randomPick(npick, length, options)
+%     S = S.randomPick(nPick, length, options)
 %
 % Description
 %
@@ -12,7 +12,7 @@ function S = randomPick(S, nPick, length, options)
 % Input arguments
 %
 %     S        Studiable3D
-%     npick    double
+%     nPick    double
 %     length   double (1 or 2-element vector)
 %     autosave logical
 %
@@ -49,22 +49,23 @@ function S = randomPick(S, nPick, length, options)
 arguments
     S Studiable3D
     nPick double {mustBePositive, mustBeInteger}
-    length double
+    length double {mustBePositive}
     options.autosave logical = false
 
 end
 
 % Check number of element of length array
-if numel(length) == 1
+if isscalar(length)
     % Apply length on X and Y axes
     length = [length length];
 
 elseif numel(length) == 2
-    % Do nothing, as length array is already in the corret format
+    % Do nothing, as length array is already in the correct format
 
 else
     % Raise error
-    error("Dimensions of length array must be 1 or two");
+    error("RAS:RandomPick:InvalidLengthArraySize", ...
+          "The length input argument must be a 1 or 2-element array.");
 
 end
 
@@ -74,15 +75,18 @@ pickDim = round(length ./ [S.dy S.dx]);
 % Check number of elements to pick on both axes
 if pickDim(1) > S.Ny
     % Raise error if number of elements to pick on Y-axis is too big
-    error("Dimensions are too big to extracts surface along Y-axis");
+    error("RAS:RandomPick:DimensionsTooBigOnYAxis", ...
+          "Dimensions are too big to extracts surface along Y-axis");
 
 elseif pickDim(2) > S.Nx
     % Raise error if number of elements to pick on X-axis is too big
-    error("Dimensions are too big to extracts surface along X-axis");
+    error("RAS:RandomPick:DimensionsTooBigOnXAxis", ...
+          "Dimensions are too big to extracts surface along X-axis");
 
 elseif pickDim(1) > S.Ny && pickDim(2) > S.Nx
     % Raise error if number of elements to pick on both axes is too big
-    error("Dimensions are too big to extracts surface along both axes");
+    error("RAS:RandomPick:DimensionsTooBigOnXYAxes", ...
+          "Dimensions are too big to extracts surface along both axes");
 
 end
 
