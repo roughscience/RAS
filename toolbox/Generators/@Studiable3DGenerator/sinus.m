@@ -42,7 +42,7 @@ function S = sinus(SG, amplitude, nPeak)
 arguments
     SG Studiable3DGenerator
     amplitude (1,1) double
-    nPeak (:,1) double
+    nPeak (1,:) double
 
 end
 
@@ -56,7 +56,10 @@ switch nPeakDimension
         k = [nPeak(1) nPeak(2)];
 
     otherwise
-        error("Number of elements in npeak input " ...
+        % Raise error if input argument dimensions are not
+        % compatible
+        error("RAS:InputArguments:IncompatibleDimensions", ...
+              "Number of elements in the nPeak input " ...
             + "argument must be 1 or 2.")
 
 end
@@ -73,5 +76,5 @@ domain = [0, pi, 0, pi];
 % Create Studiable3D instance
 S = SG.custom(f, domain);
 
-% Add File properties to Studiable3Dinstance
+% Add the File property to Studiable3D instance
 S.File = "SINUS_" + amplitude + "_" + (k(1) ./ 2) + "_" + (k(2) ./ 2);

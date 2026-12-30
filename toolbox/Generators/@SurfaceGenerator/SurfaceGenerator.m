@@ -45,10 +45,11 @@ classdef SurfaceGenerator < Studiable3DGenerator
     
     methods
         function SG = SurfaceGenerator(dimension, resolution)
-            
+            % Create a SurfaceGenerator instance
+
             arguments
-                dimension (:,1) = [512 512]
-                resolution (:,1) = [1 1 1E-6]
+                dimension (1,:) = [512 512]
+                resolution (1,:) = [1 1 1E-6]
 
             end
 
@@ -64,7 +65,10 @@ classdef SurfaceGenerator < Studiable3DGenerator
                     SG.Ny = dimension(1);
 
                 otherwise
-                    error("Number of elements in dimension input " ...
+                    % Raise error if input argument dimensions are not
+                    % compatible
+                    error("RAS:InputArguments:IncompatibleDimensions", ...
+                          "Number of elements in the dimension input " ...
                         + "argument must be 1 or 2.")
                     
             end
@@ -88,8 +92,11 @@ classdef SurfaceGenerator < Studiable3DGenerator
                     SG.dz = resolution(3);
 
                 otherwise
-                    error("Number of elements in resolution input " ...
-                        + "argument must be 1, 2 or 3.")
+                    % Raise error if input argument dimensions are not
+                    % compatible
+                    error("RAS:InputArguments:IncompatibleDimensions", ...
+                          "Number of elements in the dimension input " ...
+                        + "argument must be 1 or 2.")
                     
             end
             

@@ -52,7 +52,5 @@ domain = [-SG.Ny/2+1, SG.Ny/2, -SG.Nx/2+1, SG.Nx/2];
 % Create Studiable3D instance
 S = SG.custom(f, domain);
 
-% Add File properties to Studiable3Dinstance
+% Add the File property to Studiable3D instance
 S.File = "HALFSPHERE_" + radius;
-
-end

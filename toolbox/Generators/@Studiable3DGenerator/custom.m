@@ -44,7 +44,7 @@ function S = custom(SG, f, domain)
 arguments
     SG Studiable3DGenerator
     f function_handle
-    domain (4,1) = [0 1 0 1];
+    domain (1,4) = [0 1 0 1];
 
 end
 

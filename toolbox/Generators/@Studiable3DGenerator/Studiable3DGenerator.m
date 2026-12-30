@@ -8,8 +8,8 @@ classdef (Abstract) Studiable3DGenerator
 %
 % Description
 %
-%     Studiable3DGenerator is used for inheritance of 3D studible generator
-%     instance.
+%     Studiable3DGenerator is used for inheritance of 3D studiable
+%     generator instance.
 %
 % Input arguments
 %

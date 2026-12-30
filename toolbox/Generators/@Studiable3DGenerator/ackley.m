@@ -54,5 +54,5 @@ domain = [-pi, pi, -pi, pi];
 % Create Studiable3D instance
 S = SG.custom(f, domain);
 
-% Add File properties to Studiable3Dinstance
+% Add the File property to Studiable3D instance
 S.File = "ACKLEY";
