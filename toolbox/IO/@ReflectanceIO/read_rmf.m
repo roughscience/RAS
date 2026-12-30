@@ -96,6 +96,7 @@ R.STheta = h.STheta;
 R.SPhi = h.SPhi;
 R.VTheta = h.VTheta;
 R.VPhi = h.VPhi;
+R.D = h.D;
 
 R.Nx = h.Nx;
 R.x0 = h.x0;
