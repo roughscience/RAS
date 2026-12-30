@@ -1,5 +1,5 @@
 function S = resample(S, targetSize)
-% resample - Implement resample in Studiable3D instance
+% resample - Resample a Studiable3D instance
 %
 % Syntax
 %
@@ -7,8 +7,8 @@ function S = resample(S, targetSize)
 %
 % Description
 %
-%     Resample a Studiable3D instance to target size and update sampling
-%     intervals.
+%     Resample resamples a Studiable3D instance to target size and
+%     updates sampling intervals.
 %
 % Input arguments
 %
@@ -26,16 +26,16 @@ function S = resample(S, targetSize)
 % Example 1
 %
 %     % Resample a Studiable3D instance
-%     A = Surface('Abrasion.sur');
-%     Sresult = A.resample(512);
+%     S = Surface("Abrasion.sur");
+%     S = S.resample(512);
 %
 % Example 2
 %
 %     % Resample a Studiable3D instance
-%     A = Surface('Abrasion.sur');
-%     Sresult = A.resample([480, 640]);
+%     S = Surface("Abrasion.sur");
+%     S = S.resample([480 640]);
 %
-% See also: Studiable3D, Surface, removeform
+% See also: Studiable3D, Surface, removeForm
 %
 % References: 
 %
@@ -46,7 +46,8 @@ function S = resample(S, targetSize)
 
 arguments
     S Studiable3D
-    targetSize double
+    targetSize double {mustBePositive, mustBeInteger}
+
 end
 
 % Get current size of the Studiable3D data
@@ -59,11 +60,16 @@ if isscalar(targetSize)
     S.Ny = targetSize;
     S.Nx = targetSize;
 
-% Check if a 2-element matrix was given for targetSize
+% Check if a 2-element array was given for targetSize
 elseif numel(targetSize) == 2
     % Apply targetSize to rows and columns
     S.Ny = targetSize(1);
     S.Nx = targetSize(2);
+
+else
+    % Raise error the targetSize array does not contain 1 or 2 elements
+    error("RAS:Resample:InvalidTargetSize", ...
+          "The targetSize input argument must be 1or 2-element array.");
 
 end
 
