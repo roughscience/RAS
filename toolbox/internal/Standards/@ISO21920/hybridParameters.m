@@ -43,7 +43,7 @@ arguments
 end
 
 % Check if there are non-measured points
-if isnan(P.Z)
+if any(isnan(P.Z), "all")
     % If yes, hybrid parameters cannot be computed
     parameters.Rdq = NaN;
     parameters.Rda = NaN;

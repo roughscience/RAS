@@ -62,9 +62,10 @@ classdef AbbottFirestoneCurve
             end
             
             % Check if non-measured points exist
-            if isnan(S.Z)
+            if any(isnan(S.Z), "all")
                 % Raise error if non-measured points exist
-                error("Non measured points detected");
+                error("RAS:AbbottFirestoneCurve:NonMeasuredPoints", ...
+                      "Non measured points detected.");
 
             end
 

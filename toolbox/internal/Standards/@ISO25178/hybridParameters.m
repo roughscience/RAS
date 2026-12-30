@@ -43,7 +43,7 @@ arguments
 end
 
 % Check if there are non-measured points
-if isnan(S.Z)
+if any(isnan(S.Z), "all")
     % If yes, Sdq, Sdr cannot be computed
     parameters.Sdq = NaN;
     parameters.Sdr = NaN;
@@ -59,7 +59,7 @@ else
     Z3 = S.Z(2:end,1:end - 1);
     Z4 = S.Z(2:end,2:end);
 
-    % Compute slopes for first triangle % pentes triangle 1
+    % Compute slopes for first triangle
     dzdx1 = (Z2 - Z1) ./ S.dx;
     dzdy1 = (Z3 - Z1) ./ S.dy;
     
