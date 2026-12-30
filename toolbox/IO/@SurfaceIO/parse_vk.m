@@ -104,7 +104,7 @@ fid = fopen(filename, "r");
 if fid == -1
     % Raise error if file is not opened
     error("RAS:File:FileCannotBeOpened", ...
-        "Unable to open file " + filename + ".");
+          "Unable to open file " + filename + ".");
 
 end
 
@@ -171,6 +171,9 @@ end
 function [S, h, I, ILaser, Laser] = readVK6VK7(filename)
 % Read a .vk6 or .vk7 file
 
+% Define constant value
+TOPOGRAPHY_FILENAME = "Vk4File";
+
 % Get a unique temporary directory name
 [~, tempID] = fileparts(tempname);
 tempDirectory = fullfile(tempdir, "RAS_TEMP_" + tempID);
@@ -181,16 +184,24 @@ filenames = string(filenames).';
 cleanup = onCleanup(@() cleanUpTempDirectory(tempDirectory));
 
 % Get the filename of the file containing the height map
-dataFilename = filenames(contains(filenames, "Vk4File"));
+idx = find(contains(filenames, TOPOGRAPHY_FILENAME), 1);
+if isempty(idx)
+    % Raise error if no internal file name matches
+    error("RAS:File:MissingFileInArchive", ...
+          " File """ + TOPOGRAPHY_FILENAME + ...
+          """ not found in the archive " + filename + ".");
+
+end
+dataFile = filenames(idx);
 
 % Check number of output arguments for performance purposes
 if nargout >= 3
     % Read all data from data file
-    [S, h, I, ILaser, Laser] = readVK3VK4(dataFilename);
+    [S, h, I, ILaser, Laser] = readVK3VK4(dataFile);
 
 else
     % Read only height map data and metadata from data file
-    [S, h] = readVK3VK4(dataFilename);
+    [S, h] = readVK3VK4(dataFile);
 
 end
 
