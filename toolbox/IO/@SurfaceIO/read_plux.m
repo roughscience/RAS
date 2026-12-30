@@ -47,6 +47,7 @@ end
 % Define constant values
 METADATA_FILENAME = "index.xml";
 TOPOGRAPHY_FILENAME = "LAYER_0.raw";
+IMAGE_FILENAME = "LAYER_0.stack.raw";
 
 % Get a unique temporary directory name
 [~, tempID] = fileparts(tempname);
@@ -133,8 +134,15 @@ fclose(fid);
 
 if nargout >= 3
     % Get the filename of the file containing the image map
-    IMAGE_FILENAME = "LAYER_0.stack.raw";
-    dataFile = filenames(contains(filenames, IMAGE_FILENAME));
+    idx = find(contains(filenames, IMAGE_FILENAME), 1);
+    if isempty(idx)
+        % Raise error if no internal file name matches
+        error("RAS:File:MissingFileInArchive", ...
+              " File """ + IMAGE_FILENAME + ...
+              """ not found in the archive " + filename + ".");
+
+    end
+    dataFile = filenames(idx);
 
     % Open image file to read
     fid = fopen(dataFile, "rb");
