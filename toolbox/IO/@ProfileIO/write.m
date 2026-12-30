@@ -56,7 +56,8 @@ switch extension
         P = ProfileIO.write_pro(P, filename);
 
     otherwise
-        % Raise error if used file format is not supported
-        error("File format not supported for writing");
+        % Raise error if export file format is not supported
+        error("RAS:FileWriting:UnsupportedFormat", ...
+              "File format not supported for writing");
 
 end
