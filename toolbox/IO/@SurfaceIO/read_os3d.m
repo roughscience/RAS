@@ -58,7 +58,7 @@ fid = fopen(filename, "rb", "ieee-le", "UTF-8");
 if fid == -1
     % Raise error if file is not opened
     error("RAS:File:FileCannotBeOpened", ...
-        "Unable to open file " + filename + ".");
+          "Unable to open file " + filename + ".");
 
 end
 
@@ -71,7 +71,7 @@ h.Magic = string(fread(fid, [1, MAGIC_LENGTH], "*char"));
 if ~(h.Magic == MAGIC)
     % Raise error if the MAGIC code is not a listed MAGIC code
     error("RAS:File:CorruptedFile", ...
-        "MAGIC string is not correct. File is corrupted.");
+          "MAGIC string is not correct. File is corrupted.");
 
 end
 
@@ -123,6 +123,11 @@ if nargout >= 3
     if h.hasImage     
         % Read image map
         I = readImageLayer(fid);
+
+    else
+        % Raise error if the file does not contain image layer
+        error("RAS:File:NoImageLayer", ...
+              "The file does not contain an image layer");
 
     end
 
