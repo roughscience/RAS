@@ -1,9 +1,9 @@
 function FSArray = splitFiles(FS, nSplit)
-% splitfiles - Split a FileSystem instance into sub-instances
+% splitFiles - Split a FileSystem instance into sub-instances
 %
 % Syntax
 %
-%     FSArray = FS.splitfiles(nSplit)
+%     FSArray = FS.splitFiles(nSplit)
 %
 % Description
 %
@@ -50,7 +50,8 @@ nFiles = numel(FS.files);
 
 % Raise error if the number of splits is higher than number of files
 if nSplit > nFiles
-    error("Number of split too high compared to the numbers " ...
+    error("RAS:FileSystem:TooManySplits", ...
+          "Number of splits too high compared to the numbers " ...
         + "of files in the FileSytem instance.")
 
 end

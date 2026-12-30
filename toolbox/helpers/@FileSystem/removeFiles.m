@@ -8,7 +8,7 @@ function FS = removeFiles(FS, request)
 % Description
 %
 %     removeFiles lists files corresponding to request and removes list
-%     from a FileSytem instance.
+%     from a FileSystem instance.
 %
 % Input arguments
 %

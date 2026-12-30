@@ -8,7 +8,7 @@ function FS = addFiles(FS, request)
 % Description
 %
 %     addFiles lists files corresponding to request and adds list to a
-%     FileSytem instance.
+%     FileSystem instance.
 %
 % Input arguments
 %
@@ -44,7 +44,7 @@ arguments
     
 end
 
-% Add files corresponding to request to an existing FileSytem instance
+% Add files corresponding to request to an existing FileSystem instance
 FS.files = [FS.files; FS.search(request)];
 
 % Remove duplicate file names

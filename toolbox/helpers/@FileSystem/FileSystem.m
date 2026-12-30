@@ -54,7 +54,7 @@ classdef FileSystem
 % Date: 29/04/2025
 
     properties
-        files (:,1) string
+        files (:,1) string = string.empty(0,1)
 
     end
 
@@ -65,7 +65,7 @@ classdef FileSystem
 
     methods
         function FS = FileSystem(request, options)
-            % Initliaze a FileSystem instance
+            % Initialize a FileSystem instance
             arguments
                 request string = "";
                 options.fullPath logical = false

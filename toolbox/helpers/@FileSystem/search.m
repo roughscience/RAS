@@ -26,7 +26,7 @@ function filenames = search(FS, request)
 %
 %     % Looks for files
 %     FS = FileSystem;
-%     filelist = FS.search("*.sur");
+%     fileList = FS.search("*.sur");
 %
 % See also: Batch
 %
