@@ -38,15 +38,23 @@ function result = import(filename, newVariableNames, options)
 %
 %     % Import data from .csv file
 %     filename = "out.csv";
-%     newvariables = "calc_filtre_scale";
-%     result = ResultIO.import(filename, newvariables);
+%     newVariables = ["calc", "filtre", "scale"];
+%     result = ResultIO.import(filename, newVariables);
 %
 % Example 2
 %
 %     % Import data from .csv file with delimiter ";"
 %     filename = "out.csv";
-%     newvariables = "calc_filtre_scale";
-%     result = ResultIO.import(filename, newvariables, delimiter = ";");
+%     newVariables = ["calc", "filtre", "scale"];
+%     result = ResultIO.import(filename, newVariables, delimiter = ";");
+%
+% Example 3
+%
+%     % Import data from .csv file with alternative style new variable
+%     % names
+%     filename = "out.csv";
+%     newVariables = "calc_filtre_scale";
+%     result = ResultIO.import(filename, newVariables);
 %
 % See also: ResultIO 
 %
@@ -77,25 +85,29 @@ if strcmpi(options.delimiter, "auto")
 else
     % Use delimiter required by user
     importOptions = detectImportOptions(filename, ...
-        Delimiter = options.Delimiter);
+        Delimiter = options.delimiter);
 
 end
 
 % Open file to import
 fid = fopen(filename, "r");
 
-% Check if file to import has been opened
+% Raise error if import file cannot be opened
 if fid == -1
-    error("File to import cannot be opened.");
+    % Raise error if file is not opened
+    error("RAS:File:FileCannotBeOpened", ...
+          "Unable to open file " + filename + ".");
 
 end
 
 % Open file to export
 fidExport = fopen(options.outputFile, "Wt");
 
-% Check if file to export has been opened
-if fidExport == -1
-    error("Export file cannot be opened.");
+% Raise error if export file cannot be opened
+if fid == -1
+    % Raise error if file is not opened
+    error("RAS:File:FileCannotBeOpened", ...
+          "Unable to open file " + options.outputFile + ".");
 
 end
 
@@ -210,4 +222,3 @@ if nargout > 0
     result = readtable(options.outputFile);
 
 end
-

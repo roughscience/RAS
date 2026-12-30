@@ -124,7 +124,7 @@ if nargout >= 3
     if fid == -1
         % Raise error if file is not opened
         error("RAS:File:FileCannotBeOpened", ...
-            "Unable to open file " + IMAGE_FILENAME + ".");
+              "Unable to open file " + IMAGE_FILENAME + ".");
 
     end
 
