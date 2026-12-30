@@ -43,8 +43,10 @@ arguments
 
 end
 
-% Define constant value
+% Define constant values
 SCALING_FACTOR = 1E6; % From m to µm
+METADATA_FILENAME = "main.xml";
+TOPOGRAPHY_FILENAME = "data.bin";
 
 % Get a unique temporary directory name
 [~, tempID] = fileparts(tempname);
@@ -56,7 +58,15 @@ filenames = string(filenames).';
 cleanup = onCleanup(@() cleanUpTempDirectory(tempDirectory));
 
 % Read and decode the .xml file
-metadataFile = filenames(contains(filenames, "main.xml"));
+idx = find(contains(filenames, METADATA_FILENAME), 1);
+if isempty(idx)
+    % Raise error if no internal file name matches
+    error("RAS:File:MissingFileInArchive", ...
+          " File """ + METADATA_FILENAME + ...
+          """ not found in the archive " + filename + ".");
+
+end
+metadataFile = filenames(idx);
 tree = readstruct(metadataFile);
 
 % Read surface metadata
@@ -106,10 +116,18 @@ if Nz > 1
 end
 
 % Get the filename of the file containing the height map
-dataFilename = filenames(contains(filenames, "data.bin"));
+idx = find(contains(filenames, TOPOGRAPHY_FILENAME), 1);
+if isempty(idx)
+    % Raise error if no internal file name matches
+    error("RAS:File:MissingFileInArchive", ...
+          " File """ + TOPOGRAPHY_FILENAME + ...
+          """ not found in the archive " + filename + ".");
+
+end
+dataFile = filenames(idx);
 
 % Open file to read
-fid = fopen(dataFilename, "rb");
+fid = fopen(dataFile, "rb");
 
 % Check if file is opened
 if fid == -1

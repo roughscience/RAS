@@ -44,7 +44,7 @@ arguments
 
 end
 
-% Define constants
+% Define constant values
 METADATA_FILENAME = "index.xml";
 TOPOGRAPHY_FILENAME = "LAYER_0.raw";
 
