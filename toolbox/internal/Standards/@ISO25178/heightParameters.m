@@ -42,6 +42,9 @@ arguments
 
 end
 
+% Set reference line to zero
+S = S - mean(S.Z, "all", "omitnan");
+
 % Determine number of measured points
 nMeasuredPoints = numel(find(~isnan(S.Z)));
 
