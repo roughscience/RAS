@@ -44,6 +44,10 @@ arguments
 
 end
 
+% Define constants
+METADATA_FILENAME = "index.xml";
+TOPOGRAPHY_FILENAME = "LAYER_0.raw";
+
 % Get a unique temporary directory name
 [~, tempID] = fileparts(tempname);
 tempDirectory = fullfile(tempdir, "RAS_TEMP_" + tempID);
@@ -54,7 +58,15 @@ filenames = string(filenames).';
 cleanup = onCleanup(@() cleanUpTempDirectory(tempDirectory));
 
 % Read and decode the .xml file
-metadataFile = filenames(contains(filenames, "index.xml"));
+idx = find(contains(filenames, METADATA_FILENAME), 1);
+if isempty(idx)
+    % Raise error if no internal file name matches
+    error("RAS:File:MissingFileInArchive", ...
+          " File """ + METADATA_FILENAME + ...
+          """ not found in the archive " + filename + ".");
+
+end
+metadataFile = filenames(idx);
 tree = readstruct(metadataFile);
 
 % Store metadata from tree
@@ -83,8 +95,15 @@ dx = tree.GENERAL.FOV_X;
 dy = tree.GENERAL.FOV_Y;
 
 % Get the filename of the file containing the height map
-TOPOGRAPHY_FILENAME = "LAYER_0.raw";
-dataFile = filenames(contains(filenames, TOPOGRAPHY_FILENAME));
+idx = find(contains(filenames, TOPOGRAPHY_FILENAME), 1);
+if isempty(idx)
+    % Raise error if no internal file name matches
+    error("RAS:File:MissingFileInArchive", ...
+           " File """ + TOPOGRAPHY_FILENAME + ...
+           """ not found in the archive " + filename + ".");
+
+end
+dataFile = filenames(idx);
 
 % Open height map file to read
 fid = fopen(dataFile, "rb");
