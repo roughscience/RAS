@@ -173,8 +173,8 @@ for ii = 1:currentPeakID
 
 end
 
-% Find all minimum values on each peak
-for ii = 1:currentPeakID
+% Find all minimum values on each valley
+for ii = 1:currentValleyID
     currentValleyIdx = valleyIDs == ii;
     Ptemp = zeros(size(P.Z));
     Ptemp(currentValleyIdx) = P.Z(currentValleyIdx);
@@ -196,7 +196,7 @@ sectionAllZ = sectionPeakMax;
 for jj = 1:evaluationSectionNumber
     % Determine begin and end indexes for array indexing
     beginIdx = 1 + (jj - 1) .* sectionLength;
-    if ii ~= 5
+    if jj ~= evaluationSectionNumber
         endIdx = beginIdx + sectionLength - 1;
 
     else
