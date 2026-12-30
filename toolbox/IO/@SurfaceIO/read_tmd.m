@@ -47,6 +47,7 @@ end
 SCALING_FACTOR = 1E3; % From mm to µm
 MAGIC = "Binary TrueMap Data File v2.0";
 LINE_TERMINATION = "\r\n\x00";
+COMMENT_SIZE = 24;
 
 % Open height map file to read
 fid = fopen(filename);
@@ -75,8 +76,8 @@ if ~(h.MAGIC == MAGIC)
 end
 
 % Read metadata
-h.comment = fread(fid, 24, "*char");
-h.comment = string(h.MAGIC.');
+h.comment = fread(fid, [1 COMMENT_SIZE], "*char");
+h.comment = deblank(string(h.comment));
 h.width = fread(fid, 1, "uint32");
 h.height = fread(fid, 1, "uint32");
 h.xLength = fread(fid, 1, "float") .* SCALING_FACTOR;
