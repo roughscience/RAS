@@ -66,8 +66,8 @@ h.FeatureType = tree.Record1.FeatureType;
 
 % Check if feature type is compatible with a surface
 if ~ismember(h.FeatureType, "SUR")
-    error("RAS:FileReading:UnsuppportedFeatureType", ...
-        "The detected feature type of the .x3p file is not supported");
+    error("RAS:FileReading:UnsupportedFeatureType", ...
+          "The detected feature type of the .x3p file is not supported");
 
 end
 
@@ -101,7 +101,7 @@ Nz = tree.Record3.MatrixDimension.SizeZ;
 % Check the number of channels on the Z-axis
 if Nz > 1
     error("RAS:FileReading:NumberOfChannelsTooHigh", ...
-        "The .x3p file contains more than 1 channel for the height map");
+          "The .x3p file contains more than 1 channel for the height map");
 
 end
 
@@ -115,7 +115,7 @@ fid = fopen(dataFilename, "rb");
 if fid == -1
     % Raise error if file is not opened
     error("RAS:File:FileCannotBeOpened", ...
-        "Unable to open file " + dataFilename + ".");
+          "Unable to open file " + dataFilename + ".");
 
 end
 
