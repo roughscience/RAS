@@ -51,8 +51,8 @@ arguments
     
 end
 
-% Check if non-measured points exist
-if any(isnan(S.Z))
+% Check if non-measured points exist in the Studiable3D instance
+if any(isnan(S.Z), "all")
     % If yes, autocorrelation fails
     error("RAS:Autocorrelation:NonMeasuredPoints", ...
           "Cannot compute autocorrelation " ...
@@ -69,7 +69,7 @@ else
 
     % To get a linear autocorrelation, zero-padding size must be
     % at least 2 * size - 1
-    % Otherwise, ftt returns a circular autocorrelation, which is not
+    % Otherwise, the ftt returns a circular autocorrelation, which is not
     % desired
     paddedSize = 2 .* [Ny Nx] - 1;
     
@@ -119,7 +119,7 @@ else
     idxCol = padCenter(2) - halfSize(2):padCenter(2) + halfSize(2);
     Z = Z(idxRow, idxCol);
 
-    % Normalize by the value at the center of the autocorrelated map
+    % Normalize by the value at the center of the auto-correlated map
     % so that Z(centerY, centerX) = 1
     Z = Z ./ centerValue;
 
