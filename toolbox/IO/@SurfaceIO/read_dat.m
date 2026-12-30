@@ -64,7 +64,7 @@ fid = fopen(filename, "r");
 if fid == -1
     % Raise error if file is not opened
     error("RAS:File:FileCannotBeOpened", ...
-        "Unable to open file " + filename + ".");
+          "Unable to open file " + filename + ".");
 
 end
 
@@ -254,7 +254,9 @@ if ndata>0
 
     if count<ndata
         fclose(fid);
-        error('corrupted file in intensity data');
+        error("RAS:File:CorruptedFile", ...
+              "The file " + filename + " is corrupted " ...
+            + "regarding intensity data.");
 
     end
     
@@ -274,7 +276,9 @@ if ndata>0
     [tmp, count] = fread(fid, ndata, 'int32', 0, 'b');
     if count<ndata
         fclose(fid);
-        error('corrupted file in phase data');
+        error("RAS:File:CorruptedFile", ...
+              "The file " + filename + " is corrupted " ...
+              + "regarding phase data.");
 
     end
     
