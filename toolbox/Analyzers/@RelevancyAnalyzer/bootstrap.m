@@ -71,29 +71,34 @@ end
 if RA.class == ""
     % Raise error if the class property of the
     % RelevancyAnalyzer instance is ""
-    error("RAS:RelevancyAnalyzer:emptyClass", ...
-      "The class property in the RelevancyAnalyzer " + ...
-      "instance is empty.");
+    error("RAS:RelevancyAnalyzer:EmptyClass", ...
+          "The class property in the RelevancyAnalyzer " + ...
+          "instance is empty.");
 
 end
 
 if RA.groupingVariables == ""
     % Raise error if the groupingVariables property of the
     % RelevancyAnalyzer instance is ""
-    error("RAS:RelevancyAnalyzer:emptyGroupingVariables", ...
-      "The groupingVariables property in the RelevancyAnalyzer " + ...
-      "instance is empty.");
+    error("RAS:RelevancyAnalyzer:EmptyGroupingVariables", ...
+          "The groupingVariables property in the RelevancyAnalyzer " + ...
+          "instance is empty.");
 
 end
 
 % Open bootstrap file to export
 fid = fopen(RA.bootstrappedFile, "w");
 
-% Check if file to export has been opened
+% Check if file is opened
 if fid == -1
-    error("File to export cannot be opened.");
+    % Raise error if file is not opened
+    error("RAS:File:FileCannotBeOpened", ...
+          "Unable to open file " + RA.bootstrappedFile + ".");
 
 end
+
+% Close file in case of errors
+cleanup = onCleanup(@() fclose(fid));
 
 % If verbose is true, start timer
 if RA.verbose
@@ -161,7 +166,6 @@ bootstrapResults = cell(uniqueGroupsSize(1), 1);
 writeHeader = true;
 
 for ii = 1:uniqueGroupsSize(1)
-
     % If verbose is true, give information about the process
     if RA.verbose
         progressMessage = "    --> Working on bootstrap combination: " ...
@@ -170,7 +174,7 @@ for ii = 1:uniqueGroupsSize(1)
 
     end
 
-    % Succesive filtering depending on unique groups
+    % Successive filtering depending on unique groups
     for jj = 1:uniqueGroupsSize(2)
         groupingVariable = bootstrapGroups(jj);
 
@@ -301,22 +305,22 @@ for ii = 1:uniqueGroupsSize(1)
         repmat([char(RA.delimiter), '%f'], 1, ...
         variableNumber - nGroups - 1), '\n']);
         
-        % Set the writeHeader ot false to avoid this section for other
+        % Set the writeHeader to false to avoid this section for other
         % loop iterations
         writeHeader = false;
 
     end
 
-    % Turn boostrap value table to cell for file writing
+    % Turn bootstrap value table to cell for file writing
     data = table2cell(bootstrapTable);
     data = data.';
 
-    % Write boostrapped data into file
+    % Write bootstrapped data into file
     fprintf(fid, formatData, data{:});
 
 end
 
-% Concatenate boostrapped values into a single table
+% Concatenate bootstrapped values into a single table
 RA.bootstrapTable = vertcat(bootstrapResults{:});
 
 % Close bootstrap value file to export
@@ -328,6 +332,4 @@ if RA.verbose
         + toc + " seconds.";
     disp(progressMessage);
     
-end
-
 end
